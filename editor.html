@@ -3423,7 +3423,9 @@ const WZ_OPENINGS = [
 ];
 const WZ_KEY = 'myeinvitation-wizard-v4-sample'; /* v3: နမူနာအတုဖြင့် အသစ်စရန် — အဟောင်း autosave အစစ်ဒေတာ ပြန်မသုံးပါ */
 let wzSaveTimer = null;
+let wzAutosaveSuspended = false; /* ဖျက်နေစဉ် autosave က ပြန်မသိမ်းရန် */
 function wzSave(){
+  if(wzAutosaveSuspended) return;
   if(window.__noAccViewerOk || location.hash.indexOf('#i=') === 0) return; /* ဧည့်သည် link ဖွင့်ရင် autosave မထိပါ */
   clearTimeout(wzSaveTimer);
   wzSaveTimer = setTimeout(function(){
@@ -3681,22 +3683,51 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
   el.addEventListener('input', wzSave); el.addEventListener('change', wzSave);
 });
 
-/* LocalStorage ဖျက်ရန် */
+/* LocalStorage ဖျက်ရန် — form/photo/public URL အားလုံး ရှင်းပြီး နမူနာအလွတ်သို့ ပြန်ထားသည် */
 (function(){
   const btn = $('clearSavedBtn'); if(!btn) return;
-  btn.addEventListener('click', function(){
-    if(!window.confirm('ဒီ Browser ထဲမှာ သိမ်းထားတဲ့ ဖိတ်စာ အချက်အလက်အားလုံး ဖျက်မှာ သေချာပါသလား?')) return;
+  function removeSavedKeys(){
     try{
       const keys=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && (k===WZ_KEY || k.indexOf('myeinvitation-')===0 || k.indexOf('tiplab-einvitation-')===0)) keys.push(k); }
       keys.forEach(function(k){ localStorage.removeItem(k); });
     }catch(e){}
-    placeholderForm(currentTemplate);
-    ['f-photo-url','f-gallery-urls','f-site-url','f-public-url','f-guest-name','w-photo-url','w-gallery-urls','w-site-url','w-public-url','w-guest-name','public-link-out','wz-public-out','noacc-link-out','wz-noacc-out'].forEach(function(id){ const el=$(id); if(el) el.value=''; });
-    mainPhotoUrl=''; galleryPhotoUrls=[]; lastNoAccLink=''; lastQrUrl=''; noAccGuestLinks=[]; noAccRenderGuestList();
-    if(typeof syncPhotoUrls==='function') syncPhotoUrls('advanced');
-    if(typeof wzSyncFromForm==='function') wzSyncFromForm();
+  }
+  btn.addEventListener('click', function(){
+    if(!window.confirm('ဒီ Browser ထဲမှာ သိမ်းထားတဲ့ ဖိတ်စာ အချက်အလက်အားလုံး ဖျက်မှာ သေချာပါသလား?')) return;
+    /* autosave timer အဟောင်း/အသစ် တစ်ခုမှ ပြန်မသိမ်းနိုင်အောင် အရင် ပိတ်ထားသည် */
+    wzAutosaveSuspended = true;
+    clearTimeout(wzSaveTimer); clearTimeout(photoCheckTimer); clearTimeout(previewTimer);
+    removeSavedKeys();
+    /* ပွဲအမျိုးအစား/Design/အဖုံး/တီးလုံး မူရင်းသို့ ပြန်ထားသည် */
+    currentTemplate = 'wedding';
+    currentDesign = { wedding:'wedding-01', birthday:'birthday-01', party:'party-01', graduation:'graduation-01', donation:'donation-01', housewarming:'housewarming-01', shop:'shop-01' };
+    coverEnabled = true; openingStyle = 'envelope';
+    document.querySelectorAll('#templatePicker button').forEach(function(b){
+      b.classList.toggle('active', b.dataset.template === 'wedding');
+    });
+    /* Wizard + အသေးစိတ် input/textarea/select အားလုံး ရှင်းသည် */
+    document.querySelectorAll('#wizardPanel input, #wizardPanel textarea, #editorForm input, #editorForm textarea').forEach(function(el){
+      if(el.type === 'checkbox'){ el.checked = (el.id === 'f-music-on' || el.id === 'w-music-on'); }
+      else if(el.type === 'range'){ el.value = el.defaultValue || '70'; }
+      else el.value = '';
+    });
+    document.querySelectorAll('#wizardPanel select, #editorForm select').forEach(function(el){ el.selectedIndex = 0; });
+    if($('f-opening')) $('f-opening').value = 'envelope';
+    placeholderForm('wedding');
+    applyLabels('wedding');
+    mainPhotoUrl=''; galleryPhotoUrls=[]; photoUrlStatuses={}; photoCheckRun++;
+    lastNoAccLink=''; lastNoAccSig=''; lastQrUrl=''; noAccGuestLinks=[]; noAccRenderGuestList();
+    ['public-link-out','wz-public-out','noacc-link-out','wz-noacc-out','f-qr-event','f-qr-host','w-qr-event','w-qr-host'].forEach(function(id){ const el=$(id); if(el) el.value=''; });
+    if($('photoPreview')) $('photoPreview').src = THEMES.wedding.photo;
+    renderDesignPicker(); wzRenderCats(); wzRenderDesigns(); wzRenderCover();
+    wzSyncFromForm(); refreshAutoMusicName(); refreshPhotoUrlStatusViews();
+    wzStep = 1; wzSetMode('wizard');
     updatePreview(); refreshGuestQr();
-    const st=$('clearSavedStatus'); if(st) st.textContent='သိမ်းထားသော အချက်အလက် ဖျက်ပြီးပါပြီ ✅';
+    removeSavedKeys(); /* sync လုပ်စဉ် တစ်ခုခု သိမ်းမိရင်လည်း နောက်ဆုံးမှာ ထပ်ဖျက်သည် */
+    const st=$('clearSavedStatus'); if(st) st.textContent='သိမ်းထားသော အချက်အလက် ဖျက်ပြီးပါပြီ ✅ နမူနာအလွတ်မှ အသစ်စတင်နိုင်ပါပြီ။';
+    /* debounce timer များ ကုန်ပြီးမှ autosave ပြန်ဖွင့်ပြီး key မကျန်ကြောင်း ထပ်စစ်သည် */
+    setTimeout(function(){ removeSavedKeys(); wzAutosaveSuspended = false; }, 900);
+    window.scrollTo({ top:0, behavior:'smooth' });
   });
 })();
 /* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery မပါ) */
