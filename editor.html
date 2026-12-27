@@ -63,6 +63,8 @@ details.advanced-method summary{cursor:pointer;font-weight:700;color:#a7b4cc;min
 .noacc-list li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#0d1b33;border:1px solid #2a3d5c;border-radius:12px;padding:.5rem .8rem}
 .noacc-list button{font-family:inherit;cursor:pointer;border:2px solid #c9a227;background:transparent;color:#f3d98b;border-radius:999px;padding:.45rem 1rem;font-weight:700;min-height:48px;flex:none}
 .preview-wrap{position:sticky;top:1rem;text-align:center}
+body.wz-early .layout{grid-template-columns:minmax(320px,640px)}
+body.wz-early .preview-wrap{display:none}
 .preview-wrap h2{color:#f3d98b;font-size:1.15rem;margin-bottom:.8rem}
 .phone{width:min(390px,100%);height:min(760px,82svh);margin:0 auto;border:10px solid #050b18;border-radius:42px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .phone iframe{width:100%;height:100%;border:0;display:block}
@@ -71,7 +73,8 @@ footer{text-align:center;padding:0 1rem 2.5rem;color:#8fa1bf;font-size:.9rem}
 footer a{color:#f3d98b}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
-  .preview-wrap{position:static;order:-1}
+  .preview-wrap{position:static;order:2}
+  body.wz-final .preview-wrap{order:-1}
   .phone{height:70svh}
   .templates{grid-template-columns:repeat(2,1fr)}
 }
@@ -125,7 +128,8 @@ footer a{color:#f3d98b}
 <body>
 <header>
   <h1>💌 ဖိတ်စာ ပြင်ဆင်ရန် Editor</h1>
-  <p>Template နှင့် Design (စုစုပေါင်း ၁၃၃ မျိုး — မင်္ဂလာ ၂၈ မျိုး၊ မွေးနေ့/ပါတီ/ဘွဲ့ရပွဲ ၂၅ မျိုးစီ၊ အလှူ/အိမ်သစ်/ဆိုင်သစ် ၁၀ မျိုးစီ) ရွေးပါ၊ စာသားဖြည့်ပါ၊ ကိုယ့်ဓာတ်ပုံ ထည့်ပါ — ပြီးရင် အဆင်သင့် ဖိတ်စာ HTML ဖိုင်ကို ဒေါင်းလုဒ် ဆွဲယူပါ။ Code ပြင်ရန် မလိုပါ။</p>
+  <p><a href="https://tiplabmm.github.io/security/" target="_blank" rel="noopener" style="display:inline-block;background:#16263f;color:#f3d98b;border:1px solid #c9a227;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700">🛡 TIP Lab Official — စစ်ဆေးရန်</a></p>
+  <p>Template ရွေးပါ → အချက်အလက် ဖြည့်ပါ → ကိုယ့် Google Drive / iCloud / Website က Public ဓာတ်ပုံ link ထည့်ပါ → Preview ကြည့်ပါ → Standalone HTML ထုတ်ပြီး ကိုယ့် Website/Hosting မှာ တင်ပါ → ရလာတဲ့ Public link နဲ့ QR ထုတ်ပါ။ ဖုန်းထဲက ဓာတ်ပုံ/MP3 တိုက်ရိုက် မတင်ရပါ။</p>
 </header>
 
 
@@ -146,7 +150,7 @@ footer a{color:#f3d98b}
       <div class="wz-grid" id="wzCategoryGrid"></div>
     </div>
     <div class="wz-step" data-wz="2" hidden>
-      <h2>အရောင် / Design ရွေးပါ</h2><p class="hint">ကြိုက်တဲ့ ပုံစံကို နှိပ်ပါ။ ဘေးက နမူနာမှာ ချက်ချင်း မြင်ရပါမယ်။</p>
+      <h2>အရောင် / Design ရွေးပါ</h2><p class="hint">ကြိုက်တဲ့ ပုံစံကို နှိပ်ပါ။ နမူနာပုံကို နောက်ဆုံးအဆင့်မှာ ကြည့်ရပါမယ်။</p>
       <div class="wz-grid wz-designs" id="wzDesignGrid"></div>
     </div>
     <div class="wz-step" data-wz="3" hidden>
@@ -167,17 +171,22 @@ footer a{color:#f3d98b}
       <label for="w-maps">Google Maps link <span class="hint">(ရှိရင် ထည့်ပါ)</span></label><input type="url" id="w-maps" placeholder="https://maps.app.goo.gl/...">
     </div>
     <div class="wz-step" data-wz="6" hidden>
-      <h2>ဓာတ်ပုံ ထည့်မလား? (အများဆုံး ၅ ပုံ)</h2><p class="hint">တစ်ခါတည်း အများကြီး ရွေးနိုင်ပြီး နောက်မှ ထပ်ထည့်လို့လည်း ရပါတယ်။ ⭐ ပင်မပုံက ဖိတ်စာမှာ အကြီးဆုံး ပေါ်ပြီး ကျန်ပုံတွေက Gallery မှာ ပေါ်ပါမယ် (နှိပ်ရင် အကြီးကြည့်၊ ဆွဲရင် နောက်ပုံ)။ မထည့်ရင် နမူနာပုံကို သုံးပါမယ်။</p>
+      <h2>ဓာတ်ပုံ Public Link ထည့်ပါ</h2>
+      <p class="hint">ဖုန်းထဲက ပုံကို ဒီမှာ မတင်ရပါ။ ပုံကို ကိုယ့် Google Drive / iCloud / Website မှာ အရင်တင်ပြီး “link ရှိသူ အားလုံး ကြည့်နိုင်သည်” (Anyone with the link) ဖွင့်ထားတဲ့ Public link ကို ကူးထည့်ပါ။ Drive/iCloud မှာ မူရင်းဖိုင် backup သိမ်းထားနိုင်ပါတယ်။</p>
+      <label for="w-photo-url">ပင်မဓာတ်ပုံ Public link</label>
+      <input type="url" id="w-photo-url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" style="min-height:56px">
+      <label for="w-gallery-urls">Gallery ပုံ link များ <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၅ ပုံ — မထည့်ရင် မပေါ်ပါ)</span></label>
+      <textarea id="w-gallery-urls" rows="4" placeholder="https://...&#10;https://..."></textarea>
+      <div class="actions"><button type="button" class="btn ghost" id="wzPhotoTestBtn" style="min-height:56px">🖼️ ပုံ link စမ်းကြည့်ရန်</button></div>
+      <p class="status" id="wzPhotoStatus" role="status"></p>
       <div class="wz-photos" id="wzPhotoGrid"></div>
       <p class="hint" id="wzPhotoCount"></p>
-      <label for="w-photo">📷 ပုံများ ရွေးထည့်ရန်</label>
-      <input type="file" id="w-photo" accept="image/*" multiple style="font-size:1.05rem;max-width:100%;min-height:56px">
+      <p class="hint">⚠️ iCloud share link အချို့က ပုံတိုက်ရိုက် link မဟုတ်လို့ မပေါ်နိုင်ပါ — စမ်းကြည့်လို့ မပေါ်ရင် Drive သို့မဟုတ် ကိုယ့် Website က တိုက်ရိုက် ပုံ link သုံးပါ။</p>
     </div>
     <div class="wz-step" data-wz="7" hidden>
-      <h2>နောက်ခံ တီးလုံး ရွေးပါ</h2><p class="hint">ဧည့်သည်က "ဖိတ်စာ ဖွင့်ရန်" နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။ ဖိတ်စာထဲမှာ 🔊/🔇 ခလုတ်နဲ့ ပိတ်/ဖွင့် နိုင်ပါတယ်။</p>
-      <div class="wz-grid" id="wzMusicGrid"></div>
-      <label for="w-music-file">🎧 ကိုယ့် MP3 ဖိုင် တင်မည် <span class="hint">(3 MB အောက်သာ — မူပိုင်ခွင့် ရှိတဲ့ သီချင်း မသုံးပါနှင့်)</span></label>
-      <input type="file" id="w-music-file" accept="audio/mpeg,.mp3" style="font-size:1.05rem;max-width:100%;min-height:56px">
+      <h2>နောက်ခံ တီးလုံး (အလိုအလျောက်)</h2>
+      <p class="hint">ပွဲအမျိုးအစားအလိုက် ကြိုထည့်ထားတဲ့ တီးလုံးကို အလိုအလျောက် ရွေးပေးပါမယ် — <strong id="wzAutoMusicName"></strong>။ ကိုယ့် MP3 တင်စရာ မလိုပါ။ ဧည့်သည်က “ဖိတ်စာ ဖွင့်ရန်” နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။</p>
+      <label style="display:flex;align-items:center;gap:.6rem;font-weight:700;min-height:56px"><input type="checkbox" id="w-music-on" checked style="width:26px;height:26px"> 🎵 တီးလုံး ထည့်မည်</label>
       <label for="w-volume">အသံ အတိုး/အကျယ်</label>
       <input type="range" id="w-volume" min="0" max="100" value="55" style="width:100%;min-height:48px">
       <div class="actions"><button type="button" class="btn ghost" id="wzMusicPreviewBtn" style="min-height:56px">▶️ တီးလုံး စမ်းနားထောင်ရန်</button></div>
@@ -207,10 +216,6 @@ footer a{color:#f3d98b}
       <input type="text" id="w-hashtag" placeholder="#OurSpecialDay2027">
       <label for="w-promo">🎉 အထူး အစီအစဉ် <span class="hint">(လျှော့ဈေး စသည်)</span></label>
       <input type="text" id="w-promo">
-      <label style="display:flex;align-items:center;gap:.6rem;font-weight:700;margin-top:1rem;min-height:56px">
-        <input type="checkbox" id="w-wishes" checked style="width:26px;height:26px"> 💌 ဆုတောင်းစာ အပိုင်း ထည့်မည်
-      </label>
-      <p class="hint">ဆုတောင်းစာကို ဧည့်သည်ရဲ့ ဖုန်းထဲမှာပဲ သိမ်းပြီး ကူးယူပို့နိုင်အောင် ခလုတ် ပါပါမယ် (server မရှိပါ)။</p>
     </div>
     <div class="wz-step" data-wz="12" hidden>
       <h2>ဇာတ်လမ်း / အစီအစဉ် / Dress code</h2>
@@ -227,37 +232,34 @@ footer a{color:#f3d98b}
       <label for="w-dressnote">Dress code မှတ်ချက်</label><input type="text" id="w-dressnote">
     </div>
     <div class="wz-step" data-wz="13" hidden>
-      <h2>ပြီးပါပြီ 🎉</h2><p class="hint">ဘေးက နမူနာကို ကြည့်ပါ။ ကောင်းရင် ဖိတ်စာဖိုင် ဒေါင်းလုဒ် ဆွဲပါ။</p>
+      <h2>ပြီးပါပြီ 🎉</h2><p class="hint">အပေါ်က နမူနာပုံကို ကြည့်ပါ။ ကောင်းရင် အောက်က ခလုတ်တွေနဲ့ ဖိတ်စာဖိုင် ဒေါင်းလုဒ် ဆွဲပါ၊ link ထုတ်ပါ။</p>
       <div class="wz-summary" id="wzSummary"></div>
-      <p class="hint" style="margin-top:.8rem">ဖိတ်စာထဲမှာ အလိုအလျောက် ပါဝင်မှာတွေက — ⏳ Countdown timer၊ 🗺️ Google Maps ခလုတ်၊ 📞 RSVP (ဖုန်း/Viber/Messenger)၊ 📅 Calendar ထဲ ထည့်ရန် (.ics)၊ 🔳 QR (အကောင့်မလို link ထုတ်ထားရင်) တို့ပါ။</p>
+      <p class="hint" style="margin-top:.8rem">ဖိတ်စာထဲမှာ ⏳ Countdown၊ 🗺️ Google Maps၊ 📞 RSVP၊ 📅 Calendar (.ics) တို့ ပါပါမယ်။ အောက်က အဆင့်တွေအတိုင်း ကိုယ့် Website မှာ တင်ပြီး Public link နဲ့ QR ထုတ်ပါ။</p>
       <p class="hint" style="margin-top:.8rem">ပြင်ချင်တဲ့ အပိုင်းကို နှိပ်ပါ —</p>
       <div class="wz-chips" id="wzEditChips"></div>
+      <label for="w-site-url">၁။ ကိုယ့် Website မှာ တင်မည့် URL <span class="hint">(ဥပမာ https://username.github.io/my-wedding/ — QR ကို ဖိတ်စာထဲ ထည့်ပေးဖို့ပါ၊ မသိသေးရင် အလွတ်ထားနိုင်ပါတယ်)</span></label>
+      <input type="url" id="w-site-url" placeholder="https://username.github.io/my-wedding/" style="min-height:56px">
       <div class="actions">
-        <button type="button" class="btn" id="wzDownloadBtn" style="min-height:60px;font-size:1.12rem">⬇️ ဖိတ်စာ HTML ဖိုင် ဒေါင်းလုဒ် ဆွဲရန်</button>
-        <button type="button" class="btn ghost" id="wzShareBtn" style="min-height:60px;font-size:1.12rem">📋 Messenger / Viber ပို့ရန် စာသား ကူးယူရန်</button>
-        <button type="button" class="btn" id="wzGuestBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
+        <button type="button" class="btn" id="wzDownloadBtn" style="min-height:60px;font-size:1.12rem">⬇️ ၂။ Standalone HTML ဖိုင် ထုတ်ရန်</button>
       </div>
-      <p class="hint" style="margin-top:.8rem"><strong>အလွယ်ဆုံးနည်း:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဒီခလုတ်နှိပ်ရင် link တစ်ခုရပြီး Messenger / Viber ကနေ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။ ဧည့်သည်က link ဖွင့်ရင် ဖိတ်စာပဲ ပေါ်ပါမယ်။</p>
-      <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ကိုယ်တင်ထားတဲ့ ဓာတ်ပုံ / Gallery ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — link မှာ နမူနာပုံနဲ့ ရွေးထားတဲ့ တီးလုံးပဲ ပါပါမယ်။ ကိုယ့်ဓာတ်ပုံ ပါချင်ရင် အပေါ်က ဖိတ်စာ HTML ဖိုင် download နည်းကို သုံးပါ။</div>
-      <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ်)</span></label>
+      <p class="hint">၃။ ထုတ်ထားတဲ့ HTML ဖိုင်ကို ကိုယ့် Website / Hosting (ဥပမာ GitHub Pages) မှာ Upload တင်ပါ။ ဖိုင်ကို တိုက်ရိုက် ပို့ရင် iPhone မှာ ဖွင့်မရနိုင်လို့ Public link အဖြစ်ပဲ ပို့ပါ။</p>
+      <label for="w-public-url">၄။ တင်ပြီးရလာတဲ့ Public link</label>
+      <input type="url" id="w-public-url" placeholder="https://username.github.io/my-wedding/" style="min-height:56px">
+      <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — QR/link မှာ အမည်ပါ ထည့်ပေးပါမယ်)</span></label>
       <input type="text" id="w-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
-      <label for="wz-noacc-out">ထုတ်ပြီးသား link</label>
-      <input type="text" id="wz-noacc-out" readonly placeholder="အပေါ်က ခလုတ်နှိပ်ရင် ဒီမှာ link ပေါ်လာပါမယ်" style="min-height:56px">
       <div class="actions">
-        <button type="button" class="btn ghost" id="wzNoAccCopyBtn" style="min-height:56px">📋 Link ကူးယူရန်</button>
-        <button type="button" class="btn ghost" id="wzNoAccShareBtn" style="min-height:56px">💬 ပို့ရန် စာသား + Link ကူးယူရန်</button>
+        <button type="button" class="btn" id="wzQrMakeBtn" style="min-height:60px;font-size:1.12rem">🔳 ၅။ Public link ဖြင့် QR ထုတ်ရန်</button>
+        <button type="button" class="btn ghost" id="wzShareBtn" style="min-height:56px">📋 Messenger / Viber ပို့ရန် စာသား ကူးယူရန်</button>
       </div>
-      <ul class="noacc-list" id="wzNoAccList"></ul>
+      <label for="wz-public-out">ဧည့်သည်ဆီ ပို့မည့် link</label>
+      <input type="text" id="wz-public-out" readonly placeholder="Public link ထည့်ပြီး QR ထုတ်ရင် ဒီမှာ ပေါ်လာပါမယ်" style="min-height:56px">
       <div style="text-align:center;margin:.8rem 0">
         <canvas id="wzQrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
-        <p class="hint" id="wzQrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR code အလိုအလျောက် ပေါ်လာပါမယ်။</p>
+        <p class="hint" id="wzQrHint">Public link ထည့်ပြီး QR ထုတ်လိုက်ရင် ဒီနေရာမှာ QR ပေါ်လာပါမယ်။</p>
       </div>
-      <div class="actions">
-        <button type="button" class="btn ghost" id="wzQrDownloadBtn" style="min-height:56px">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button>
-      </div>
+      <div class="actions"><button type="button" class="btn ghost" id="wzQrDownloadBtn" style="min-height:56px">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button></div>
       <p class="status" id="wzNoAccStatus" role="status"></p>
     </div>
-
     <p class="wz-msg" id="wzMsg" role="alert"></p>
     <div class="wz-nav">
       <button type="button" class="btn ghost" id="wzBackBtn">⬅️ နောက်သို့</button>
@@ -342,10 +344,6 @@ footer a{color:#f3d98b}
     <input type="text" id="f-hashtag" placeholder="#OurSpecialDay2027">
     <label for="f-promo" id="l-promo">🎉 အထူး အစီအစဉ် <span class="hint">(ဆိုင်ဖွင့်ပွဲ လျှော့ဈေး စသည် — မဖြည့်ရင် မပေါ်ပါ)</span></label>
     <input type="text" id="f-promo" placeholder="ဥပမာ — ဖွင့်ပွဲ ၃ ရက်အတွင်း ၁၀% လျှော့ဈေး">
-    <label style="display:flex;align-items:center;gap:.5rem;font-weight:700;margin-top:.8rem">
-      <input type="checkbox" id="f-wishes-on" checked style="width:auto"> 💌 ဆုတောင်းစာ အပိုင်း ထည့်မည်
-    </label>
-    <p class="guest-note">ဧည့်သည်က ဆုတောင်းစာ ရေးနိုင်ပါမယ်။ ဒါပေမယ့် ဒီဖိတ်စာမှာ server မရှိလို့ ဆုတောင်းစာကို ဧည့်သည်ရဲ့ ဖုန်း/ကွန်ပျူတာထဲမှာပဲ သိမ်းထားပြီး ပွဲရှင်ဆီ အလိုအလျောက် မရောက်ပါ — ဧည့်သည်က ကူးယူပြီး Messenger/Viber ကနေ ပို့နိုင်အောင် ခလုတ် ထည့်ပေးထားပါတယ်။</p>
 
     <h2 style="margin-top:1.3rem">💎 Premium မင်္ဂလာ Design အတွက် အပိုအချက်များ</h2>
     <p class="guest-note">ဇာတ်လမ်းနှင့် Dress code က Premium မင်္ဂလာ Design ၃ ခု (Premium ပန်းနု / Premium နက်ပြာရွှေ / Premium စိမ်းဖျော့) ရွေးမှသာ ပေါ်ပါမယ် — စာအိတ်ဖွင့် animation ပါ ပါဝင်ပါတယ်။ ပွဲအချိန်ဇယားကတော့ Premium အပြင် အလှူ (အလှူတော် အစီအစဉ်)၊ အိမ်သစ်နှင့် ဆိုင်သစ် ဖိတ်စာတွေမှာလည်း ပေါ်ပါမယ်။ မဖြည့်ချင်ရင် အလွတ်ထားလိုက်ပါ၊ အဲဒီအပိုင်း မပေါ်ပါ။</p>
@@ -368,39 +366,24 @@ footer a{color:#f3d98b}
     <label for="f-dressnote">Dress code မှတ်ချက် <span class="hint">(ဥပမာ — အဖြူရောင် ရှောင်ပေးပါ)</span></label>
     <input type="text" id="f-dressnote">
 
-    <h2 style="margin-top:1.3rem">၃။ ဓာတ်ပုံ ထည့်ပါ</h2>
+    <h2 style="margin-top:1.3rem">၃။ ဓာတ်ပုံ Public Link ထည့်ပါ</h2>
     <div class="photo-box">
       <img id="photoPreview" src="images/wedding.webp" alt="ဖိတ်စာ ဓာတ်ပုံ နမူနာ">
-      <input type="file" id="f-photo" accept="image/*">
-      <p class="preview-note">ပုံမထည့်ရင် နမူနာ AI ပုံကို သုံးပါမယ်။ ထည့်လိုက်တဲ့ ပုံကို ဖိတ်စာဖိုင်ထဲ တိုက်ရိုက် ထည့်သွင်းပေးမှာမို့ ဖိုင်တစ်ခုတည်းနဲ့ အဆင်သင့် ဖြစ်ပါတယ်။</p>
-      <label for="f-gallery">📸 ဓာတ်ပုံ Gallery <span class="hint">(အပိုပုံ အများဆုံး ၆ ပုံ — မထည့်ရင် မပေါ်ပါ)</span></label>
-      <input type="file" id="f-gallery" accept="image/*" multiple>
+      <label for="f-photo-url">ပင်မဓာတ်ပုံ Public link <span class="hint">(Google Drive / iCloud / ကိုယ့် Website — “link ရှိသူ အားလုံး” ဖွင့်ထားရန်)</span></label>
+      <input type="url" id="f-photo-url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing">
+      <label for="f-gallery-urls">Gallery ပုံ link များ <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၅ ပုံ)</span></label>
+      <textarea id="f-gallery-urls" rows="4" placeholder="https://...&#10;https://..."></textarea>
+      <div class="actions"><button type="button" class="btn ghost" id="photoTestBtn">🖼️ ပုံ link စမ်းကြည့်ရန်</button></div>
+      <p class="status" id="photoStatus" role="status"></p>
       <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
-      <p class="preview-note">Gallery ပုံတွေကို အလိုအလျောက် ချုံ့ပြီး ဖိတ်စာဖိုင်ထဲ ထည့်သွင်းပေးပါမယ်။ ဧည့်သည်က ပုံကို နှိပ်ပြီး အကြီးကြည့်နိုင်သလို ဘယ်/ညာ ဆွဲပြီးလည်း ကြည့်နိုင်ပါတယ်။</p>
+      <p class="preview-note">ဖုန်းထဲက ပုံ တိုက်ရိုက် မတင်ရပါ။ ပုံကို Drive/iCloud/Website မှာ တင်ပြီး Public link ပဲ ထည့်ပါ — HTML ဖိုင်ထဲမှာ link ပဲ ပါလို့ ဖိုင် သေးပြီး iPhone မှာလည်း Public link ကနေ ဖွင့်ရပါမယ်။ iCloud share link မပေါ်ရင် Drive/Website တိုက်ရိုက် link သုံးပါ။</p>
     </div>
-
-    <h2 style="margin-top:1.3rem">၄။ နောက်ခံ တီးလုံး (ဖိတ်စာ ဖွင့်လိုက်တာနဲ့ တန်းပွင့်မည် 🎵)</h2>
+    <h2 style="margin-top:1.3rem">၄။ နောက်ခံ တီးလုံး (ပွဲအမျိုးအစားအလိုက် အလိုအလျောက် 🎵)</h2>
     <div class="photo-box">
       <label style="display:flex;align-items:center;gap:.5rem;font-weight:700">
         <input type="checkbox" id="f-music-on" checked style="width:auto"> တီးလုံး ဖွင့်ထားမည်
       </label>
-      <label for="f-music-track">တီးလုံး ရွေးရန်</label>
-      <select id="f-music-track">
-        <option value="auto" selected>အလိုအလျောက် (ပွဲအမျိုးအစားအလိုက်)</option>
-        <option value="wedding">💍 မင်္ဂလာ — နူးညံ့သော စန္ဒယား</option>
-        <option value="birthday">🎂 မွေးနေ့ — ပျော်ရွှင်ဖွယ်</option>
-        <option value="party">✨ ပါတီ — မြူးကြွသော</option>
-        <option value="graduation">🎓 ဘွဲ့ရ — ဂုဏ်ယူဖွယ်</option>
-        <option value="donation">🙏 အလှူ — အေးချမ်းသော</option>
-        <option value="housewarming">🏠 အိမ်သစ် — နွေးထွေးသော</option>
-        <option value="shop">🏪 ဆိုင်သစ် — မြူးကြွသော</option>
-        <option value="custom">🎧 ကိုယ့်အသံဖိုင် တင်မည်</option>
-      </select>
-      <div id="musicCustomBox" style="display:none">
-        <label for="f-music-file">ကိုယ့်အသံဖိုင် (mp3 / m4a / ogg)</label>
-        <input type="file" id="f-music-file" accept="audio/*">
-        <p class="preview-note">အသံဖိုင်ကို ဖိတ်စာဖိုင်ထဲ တိုက်ရိုက် ထည့်သွင်းပေးမှာမို့ ဖိုင်အရွယ် ကြီးသွားနိုင်ပါတယ်။ ၁–၂ MB အောက် ဖိုင် သုံးတာ အကောင်းဆုံးပါ။ မူပိုင်ခွင့် ရှိတဲ့ သီချင်းတွေ မသုံးပါနှင့်။</p>
-      </div>
+      <p class="preview-note">ပွဲအမျိုးအစားအလိုက် ကြိုထည့်ထားတဲ့ တီးလုံး — <strong id="autoMusicName"></strong> ကို အလိုအလျောက် သုံးပါမယ်။ ကိုယ့် MP3 တင်စရာ မလိုပါ။</p><input type="hidden" id="f-music-track" value="auto">
       <label for="f-music-volume">အသံ အတိုး/အကျယ်</label>
       <input type="range" id="f-music-volume" min="0" max="100" value="55">
       <div class="actions">
@@ -427,50 +410,35 @@ footer a{color:#f3d98b}
       <p class="status" id="status" role="status"></p>
     </div>
 
-    <h2 style="margin-top:1.3rem">၅။ ဧည့်သည်ဆီ link ပို့ရန် (အလွယ်ဆုံး)</h2>
-    <p class="guest-note"><strong>အကောင့်မလို link:</strong> GitHub အကောင့် ဖွင့်စရာ၊ ဖိုင် တင်စရာ မလိုပါ။ ဖြည့်ထားတဲ့ အချက်အလက်အားလုံး link ထဲမှာပဲ ပါသွားပြီး ဧည့်သည်က link ဖွင့်ရင် editor မပေါ်ဘဲ ဖိတ်စာပဲ ချက်ချင်း ပေါ်ပါမယ်။ ဧည့်သည်အမည် ဖြည့်ရင် အဖုံးမှာ အဲဒီအမည် ပေါ်ပါမယ် (မဖြည့်ရင် "ဧည့်သည်တော်များ" လို့ ပေါ်ပါမယ်)။ ဧည့်သည်တစ်ဦးချင်းအတွက် အမည်ပြောင်းပြီး link အသစ် ထုတ်နိုင်ပါတယ်။</p>
-    <div class="noacc-warn">⚠️ <strong>သတိပြုရန်:</strong> ကိုယ်တင်ထားတဲ့ ဓာတ်ပုံ / Gallery ပုံ / ကိုယ့် MP3 ကို link ထဲ ထည့်လို့ မရပါ — link မှာ နမူနာပုံနဲ့ ရွေးထားတဲ့ တီးလုံးပဲ ပါပါမယ်။ ကိုယ့်ဓာတ်ပုံ ပါချင်ရင် အပေါ်က "ဖိတ်စာ HTML ဖိုင် ဒေါင်းလုဒ် ဆွဲရန်" နည်းကို သုံးပါ။</div>
-    <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — ဖိတ်စာအဖုံးမှာ ပေါ်မည့် အမည်)</span></label>
+    <h2 style="margin-top:1.3rem">၅။ ကိုယ့် Website မှာ တင်ပြီး QR ထုတ်ရန်</h2>
+    <p class="guest-note">အဆင့်ဆင့် လုပ်ပါ — ၁) တင်မည့် URL ထည့်၊ ၂) Standalone HTML ထုတ်၊ ၃) ကိုယ့် Website/Hosting မှာ Upload၊ ၄) ရလာတဲ့ Public link ပြန်ထည့်၊ ၅) QR ထုတ်။ HTML ဖိုင်ကို တိုက်ရိုက် မပို့ပါနှင့် (iPhone မှာ ဖွင့်မရနိုင်ပါ) — Public link ပဲ ပို့ပါ။</p>
+    <label for="f-site-url">၁။ ကိုယ့် Website မှာ တင်မည့် URL <span class="hint">(QR ကို ဖိတ်စာထဲ ထည့်ပေးဖို့ — မသိသေးရင် အလွတ်ထားနိုင်ပါတယ်)</span></label>
+    <input type="url" id="f-site-url" placeholder="https://username.github.io/my-wedding/">
+    <div class="actions"><button type="button" class="btn" id="downloadBtn2">⬇️ ၂။ Standalone HTML ဖိုင် ထုတ်ရန်</button></div>
+    <label for="f-public-url">၄။ တင်ပြီးရလာတဲ့ Public link</label>
+    <input type="url" id="f-public-url" placeholder="https://username.github.io/my-wedding/">
+    <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ်)</span></label>
     <input type="text" id="f-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
+    <div class="actions"><button type="button" class="btn" id="qrMakeBtn" style="min-height:60px">🔳 ၅။ Public link ဖြင့် QR ထုတ်ရန်</button></div>
+    <label for="public-link-out">ဧည့်သည်ဆီ ပို့မည့် link</label>
+    <input type="text" id="public-link-out" readonly placeholder="Public link ထည့်ပြီး QR ထုတ်ရင် ဒီမှာ ပေါ်လာပါမယ်" style="min-height:56px">
     <div class="actions">
-      <button type="button" class="btn" id="noAccountLinkBtn" style="min-height:64px;font-size:1.18rem">🔗 အကောင့်မလို link ထုတ်ရန်</button>
+      <button type="button" class="btn ghost" id="publicCopyBtn">📋 Link ကူးယူရန်</button>
+      <button type="button" class="btn ghost" id="publicShareBtn">💬 ပို့ရန် စာသား + Link ကူးယူရန်</button>
     </div>
-    <label for="noacc-link-out">ထုတ်ပြီးသား အကောင့်မလို link</label>
-    <input type="text" id="noacc-link-out" readonly placeholder="ခလုတ်နှိပ်လိုက်ရင် ဒီနေရာမှာ link ပေါ်လာပါမယ်" style="min-height:56px">
-    <div class="actions">
-      <button type="button" class="btn ghost" id="noAccCopyBtn" style="min-height:56px">📋 Link ကူးယူရန်</button>
-      <button type="button" class="btn ghost" id="noAccShareBtn" style="min-height:56px">💬 ပို့ရန် စာသား + Link ကူးယူရန်</button>
-    </div>
-    <ul class="noacc-list" id="noAccList"></ul>
-    <p class="status" id="noAccStatus" role="status"></p>
-    <h2 style="margin-top:1.3rem">🔳 QR Code ထုတ်ရန်</h2>
-    <p class="guest-note">အကောင့်မလို link ထုတ်လိုက်ရင် QR code အလိုအလျောက် ပေါ်လာပါမယ်။ PNG ပုံ download ဆွဲပြီး စာရွက်ဖိတ်စာ၊ ဆိုင်းဘုတ်တွေမှာ print ထုတ်ထည့်နိုင်ပါတယ်။ Link ထုတ်ထားပြီးမှ ဖိတ်စာဖိုင်ကို download ဆွဲရင် QR ကို ဖိတ်စာထဲမှာပါ ထည့်ပေးပါမယ်။</p>
     <div style="text-align:center;margin:.8rem 0">
       <canvas id="qrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
-      <p class="preview-note" id="qrHint">Link ထုတ်လိုက်ရင် ဒီနေရာမှာ QR ပေါ်လာပါမယ်။</p>
+      <p class="preview-note" id="qrHint">Public link ထည့်ပြီး QR ထုတ်လိုက်ရင် ဒီနေရာမှာ QR ပေါ်လာပါမယ်။</p>
     </div>
-    <div class="actions">
-      <button type="button" class="btn ghost" id="qrDownloadBtn">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button>
-    </div>
+    <div class="actions"><button type="button" class="btn ghost" id="qrDownloadBtn">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button></div>
     <p class="status" id="qrStatus" role="status"></p>
-    <details class="advanced-method">
-      <summary>အဆင့်မြင့် နည်းလမ်း — GitHub Pages မှာ ကိုယ်တိုင် တင်ထားသူများအတွက်</summary>
-      <p class="guest-note" style="margin-top:.6rem">ဒေါင်းလုဒ်ဆွဲထားတဲ့ ဖိတ်စာဖိုင်ကို GitHub Pages မှာ တင်ပြီးရင် ရလာတဲ့ link ကို ဒီမှာ ထည့်ပါ။ အပေါ်က ဧည့်သည်အမည်နဲ့ ခလုတ်နှိပ်ရင် အဲဒီဧည့်သည်အတွက် သီးသန့် link ထုတ်ပြီး ကူးယူပေးပါမယ်။</p>
-      <label for="f-guest-url">တင်ပြီးသား ဖိတ်စာ link <span class="hint">(GitHub Pages link)</span></label>
-      <input type="text" inputmode="url" id="f-guest-url" placeholder="https://username.github.io/e-invitation/invitation.html">
-      <div class="actions">
-        <button type="button" class="btn ghost" id="guestLinkBtn">🔗 အမည်ပါ link ထုတ်ပြီး ကူးယူရန်</button>
-      </div>
-      <label for="guest-link-out">ထုတ်ပြီးသား link</label>
-      <input type="text" id="guest-link-out" readonly placeholder="ဒီနေရာမှာ link ပေါ်လာပါမယ်">
-      <p class="status" id="guestStatus" role="status"></p>
-    </details>
+    <p class="status" id="noAccStatus" role="status"></p>
   </form>
 
   <div class="preview-wrap">
     <h2>နမူနာ ကြည့်ရန် (Live Preview)</h2>
     <div class="phone"><iframe id="preview" title="ဖိတ်စာ နမူနာ"></iframe></div>
-    <p class="preview-note">ဖြည့်လိုက်တာနဲ့ ဒီနေရာမှာ ချက်ချင်း ပြောင်းလဲ မြင်ရပါမယ်။ Countdown၊ RSVP ခလုတ်များနှင့် Calendar ခလုတ်လည်း စမ်းနှိပ်ကြည့်နိုင်ပါတယ်။</p>
+    <p class="preview-note">ပြင်ဆင်ပြီးတာနဲ့ ဒီနေရာမှာ ဖိတ်စာပုံစံကို ကြည့်နိုင်ပါမယ်။ Countdown၊ RSVP ခလုတ်များနှင့် Calendar ခလုတ်လည်း စမ်းနှိပ်ကြည့်နိုင်ပါတယ်။</p>
   </div>
 </div>
 
@@ -571,8 +539,9 @@ function myNum(n){ return String(n).replace(/[0-9]/g, d => MY_DIGITS[+d]); }
 function readForm(){
   const d = { template: currentTemplate, design: currentDesign[currentTemplate] };
   FIELDS.forEach(f => { d[f] = $('f-' + f).value.trim(); });
-  d.wishes = $('f-wishes-on').checked;
-  d.hosturl = $('f-guest-url').value.trim() || lastNoAccLink;
+  d.wishes = false;
+  d.hosturl = ($('f-public-url') && $('f-public-url').value.trim()) || ($('f-site-url') && $('f-site-url').value.trim()) || '';
+  d.photoUrl = uploadedPhoto;
   d.cover = (typeof coverEnabled === 'undefined' ? true : coverEnabled);
   d.opening = (typeof openingStyle === 'undefined' ? 'envelope' : openingStyle);
   d.gallery = uploadedGallery.slice(0, 6);
@@ -581,6 +550,17 @@ function readForm(){
 function fillForm(values){
   FIELDS.forEach(f => { $('f-' + f).value = values[f] || ''; });
 }
+/* နမူနာစာကို placeholder အဖြစ်သာ ပြသည် — တန်ဖိုးအစစ် မဟုတ်လို့ link/ဖိုင်ထဲ မပါပါ */
+function placeholderForm(name){
+  const dv = THEMES[name].defaults;
+  FIELDS.forEach(f => {
+    const el = $('f-' + f); if(!el) return;
+    el.value = f === 'hours' ? (dv.hours || '3') : '';
+    if(el.tagName !== 'SELECT' && dv[f]) el.placeholder = 'နမူနာ — ' + dv[f];
+  });
+  lastDefaults = {};
+}
+function isBlankForm(){ return FIELDS.every(f => f === 'hours' || !$('f-' + f).value.trim()); }
 function eventDateTime(d){
   if(!d.date) return null;
   const dt = new Date(d.date + 'T' + (d.time || '09:00') + ':00');
@@ -698,14 +678,14 @@ function createMusicPlayer(track, volume){
 }
 let uploadedMusic = '';   /* ကိုယ့်အသံဖိုင် data URL */
 let musicPreviewPlayer = null, musicPreviewAudio = null;
+const AUTO_MUSIC_NAMES = {wedding:'💍 မင်္ဂလာ — နူးညံ့သော စန္ဒယား',birthday:'🎂 မွေးနေ့ — ပျော်ရွှင်ဖွယ်',party:'✨ ပါတီ — မြူးကြွသော',graduation:'🎓 ဘွဲ့ရ — ဂုဏ်ယူဖွယ်',donation:'🙏 အလှူ — အေးချမ်းသော',housewarming:'🏠 အိမ်သစ် — နွေးထွေးသော',shop:'🏪 ဆိုင်သစ် — မြူးကြွသော'};
 function musicChoice(){
-  const trackSel = $('f-music-track').value;
-  return {
-    enabled: $('f-music-on').checked,
-    track: trackSel === 'auto' ? currentTemplate : trackSel,
-    volume: Number($('f-music-volume').value) / 100,
-    customData: trackSel === 'custom' ? uploadedMusic : ''
-  };
+  return { enabled: $('f-music-on').checked, track: currentTemplate,
+    volume: Number($('f-music-volume').value) / 100, customData: '' };
+}
+function refreshAutoMusicName(){
+  const t = AUTO_MUSIC_NAMES[currentTemplate] || '';
+  ['autoMusicName','wzAutoMusicName'].forEach(function(id){ const el=$(id); if(el) el.textContent=t; });
 }
 
 
@@ -2076,7 +2056,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       '  <button type="button" class="btn ghost" id="hashtagBtn">' + esc(hashtag) + '</button>\n' +
       '  <p class="muted" id="hashtagStatus"></p>\n</section>\n' : '';
   const wishesKey = 'tiplab-wishes-' + (title + '|' + names).split('').reduce(function(a, ch){ return ((a * 31) + ch.charCodeAt(0)) >>> 0; }, 7).toString(36);
-  const wishesHtml = d.wishes
+  const wishesHtml = false && d.wishes
     ? '<section class="reveal">\n  <h2>💌 ဆုတောင်းစာ ရေးရန်</h2>\n' +
       '  <div class="card wish-form">\n' +
       '    <label for="wishName">အမည်</label>\n    <input type="text" id="wishName" placeholder="ကိုယ့်အမည် ရေးပါ">\n' +
@@ -2112,7 +2092,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   '.wish-card .wish-name{font-weight:700;color:var(--accent)}\n' +
   '.wish-card .btn{padding:.4rem 1.1rem;font-size:.9rem;margin:.5rem 0 0}\n';
   let extraJs = '';
-  if(galleryPics.length || hashtag || d.wishes){
+  if(galleryPics.length || hashtag){
     extraJs = '<script>\n(function(){\n';
     if(galleryPics.length){
       extraJs +=
@@ -2139,7 +2119,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       "    else { var ta = document.createElement('textarea'); ta.value = tag; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); }\n" +
       "  });\n";
     }
-    if(d.wishes){
+    if(false){
       extraJs +=
       "  var WKEY = " + jsonSafe(wishesKey) + ";\n" +
       "  var wishList = document.getElementById('wishList');\n" +
@@ -2452,10 +2432,6 @@ function noAccSig(d, music){
   return parts.join('\u0001');
 }
 function updatePreview(){
-  if(lastNoAccLink && noAccSig(readForm(), musicChoice()) !== lastNoAccSig){
-    lastNoAccLink = ''; lastNoAccSig = ''; /* စာပြင်လိုက်ရင် QR အဟောင်း မသုံးပါ — link အသစ် ပြန်ထုတ်ပါ */
-    if(typeof drawQr === 'function') drawQr();
-  }
   clearTimeout(previewTimer);
   previewTimer = setTimeout(function(){
     const d = readForm();
@@ -2484,16 +2460,13 @@ function applyLabels(name){
 /* ===== Template ရွေးချယ်ခြင်း ===== */
 function selectTemplate(name){
   const previous = readForm();
-  const untouched = lastDefaults && FIELDS.every(f => (previous[f] || '') === (lastDefaults[f] || ''));
+  const untouched = isBlankForm();
   currentTemplate = name;
   document.querySelectorAll('#templatePicker button').forEach(function(b){
     b.classList.toggle('active', b.dataset.template === name);
   });
-  if(untouched || !lastDefaults){
-    fillForm(THEMES[name].defaults);
-    lastDefaults = Object.assign({}, THEMES[name].defaults);
-  }
-  applyLabels(name);
+  if(untouched){ placeholderForm(name); }
+  applyLabels(name); refreshAutoMusicName();
   if(!uploadedPhoto) $('photoPreview').src = THEMES[name].photo;
   renderDesignPicker();
   updatePreview();
@@ -2528,20 +2501,6 @@ function renderDesignPicker(){
   });
 }
 
-/* ===== ဓာတ်ပုံ တင်ခြင်း ===== */
-$('f-photo').addEventListener('change', function(ev){
-  const file = ev.target.files && ev.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = function(){
-    uploadedPhoto = String(reader.result || '');
-    $('photoPreview').src = uploadedPhoto;
-    setStatus('ဓာတ်ပုံ ထည့်ပြီးပါပြီ ✅');
-    updatePreview();
-  };
-  reader.onerror = function(){ setStatus('ဓာတ်ပုံ ဖတ်မရပါ။ အခြားပုံ စမ်းကြည့်ပါ။'); };
-  reader.readAsDataURL(file);
-});
 
 /* ===== ဖိုင်အမည် (English-safe slug) ===== */
 function slugify(d){
@@ -2552,20 +2511,8 @@ function slugify(d){
 
 /* ===== Download ===== */
 async function photoForExport(){
-  if(uploadedPhoto) return uploadedPhoto;
-  try {
-    const res = await fetch(THEMES[currentTemplate].photo);
-    if(!res.ok) throw new Error('fetch failed');
-    const blob = await res.blob();
-    return await new Promise(function(resolve, reject){
-      const r = new FileReader();
-      r.onload = function(){ resolve(String(r.result || '')); };
-      r.onerror = reject;
-      r.readAsDataURL(blob);
-    });
-  } catch(e) {
-    return THEMES[currentTemplate].photo; /* fallback: relative path */
-  }
+  /* Public link ကို link အတိုင်းပဲ ထည့်သည် — ပုံကို ဖိုင်ထဲ မမြှုပ်ပါ */
+  return uploadedPhoto || THEMES[currentTemplate].photo;
 }
 $('downloadBtn').addEventListener('click', async function(){
   const d = readForm();
@@ -2578,9 +2525,7 @@ $('downloadBtn').addEventListener('click', async function(){
   a.download = slugify(d);
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-  setStatus(photo.indexOf('data:') === 0
-    ? 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ ဒီဖိုင်တစ်ခုတည်းကို GitHub Pages မှာ တင်လိုက်ရုံပါပဲ။'
-    : 'ဒေါင်းလုဒ် ပြီးပါပြီ ✅ (ပုံကို ဖိုင်ထဲ မထည့်နိုင်လို့ images/ folder ပါ အတူ တင်ပေးပါ။)');
+  setStatus('ဒေါင်းလုဒ် ပြီးပါပြီ ✅ ဒီ HTML ဖိုင်ကို ကိုယ့် Website/Hosting မှာ Upload တင်ပြီး ရလာတဲ့ Public link ကို အောက်မှာ ပြန်ထည့်ပြီး QR ထုတ်ပါ။');
 });
 
 /* ===== Share စာသား ကူးယူခြင်း ===== */
@@ -2598,7 +2543,7 @@ function shareText(d, link){
   return lines.filter(function(l, i){ return l !== '' || i === 4; }).join('\n');
 }
 $('shareBtn').addEventListener('click', async function(){
-  const text = shareText(readForm());
+  const text = shareText(readForm(), publicLinkWithGuest());
   try {
     await navigator.clipboard.writeText(text);
     setStatus('စာသား ကူးယူပြီးပါပြီ ✅ Messenger / Viber မှာ paste လုပ်ပြီး link ထည့်ပါ။');
@@ -2619,10 +2564,6 @@ function stopMusicPreview(){
   if(musicPreviewAudio){ musicPreviewAudio.pause(); musicPreviewAudio = null; }
   $('musicPreviewBtn').textContent = '▶️ တီးလုံး စမ်းနားထောင်ရန်';
 }
-$('f-music-track').addEventListener('change', function(){
-  $('musicCustomBox').style.display = this.value === 'custom' ? '' : 'none';
-  stopMusicPreview(); updatePreview();
-});
 $('f-music-on').addEventListener('change', function(){ stopMusicPreview(); updatePreview(); });
 $('f-music-volume').addEventListener('input', function(){
   const v = Number(this.value) / 100;
@@ -2630,31 +2571,14 @@ $('f-music-volume').addEventListener('input', function(){
   if(musicPreviewAudio) musicPreviewAudio.volume = v;
 });
 $('f-music-volume').addEventListener('change', updatePreview);
-$('f-music-file').addEventListener('change', function(ev){
-  const file = ev.target.files && ev.target.files[0];
-  if(!file) return;
-  if(file.size > 8 * 1024 * 1024){ setStatus('အသံဖိုင် အရမ်းကြီးပါတယ် (8 MB အောက် သုံးပါ)။'); return; }
-  const reader = new FileReader();
-  reader.onload = function(){
-    uploadedMusic = String(reader.result || '');
-    setStatus('အသံဖိုင် ထည့်ပြီးပါပြီ ✅ (' + (file.size/1024/1024).toFixed(1) + ' MB)');
-    updatePreview();
-  };
-  reader.onerror = function(){ setStatus('အသံဖိုင် ဖတ်မရပါ။ အခြားဖိုင် စမ်းကြည့်ပါ။'); };
-  reader.readAsDataURL(file);
-});
 $('musicPreviewBtn').addEventListener('click', function(){
   if(musicPreviewPlayer || musicPreviewAudio){ stopMusicPreview(); return; }
   const m = musicChoice();
   if(!m.enabled){ setStatus('တီးလုံး ဖွင့်ထားရန် အရင် အမှန်ခြစ်ပေးပါ။'); return; }
-  if(m.customData){
-    musicPreviewAudio = new Audio(m.customData);
-    musicPreviewAudio.loop = true; musicPreviewAudio.volume = m.volume;
-    musicPreviewAudio.play().catch(function(){ setStatus('အသံဖိုင် ဖွင့်မရပါ။'); stopMusicPreview(); });
-  } else if(MUSIC_TRACKS[m.track]) {
+  if(MUSIC_TRACKS[m.track]) {
     musicPreviewPlayer = createMusicPlayer(MUSIC_TRACKS[m.track], m.volume);
     musicPreviewPlayer.start();
-  } else { setStatus('ကိုယ့်အသံဖိုင် အရင် ရွေးပေးပါ။'); return; }
+  } else { setStatus('တီးလုံး မရပါ။'); return; }
   this.textContent = '⏸️ တီးလုံး ရပ်ရန်';
 });
 
@@ -2676,24 +2600,6 @@ function makeGuestLink(base, guest){
     return main + sep + 'to=' + encodeURIComponent(name) + hash;
   }
 }
-$('guestLinkBtn').addEventListener('click', async function(){
-  const base = $('f-guest-url').value.trim();
-  const guest = $('f-guest-name').value.trim();
-  const out = $('guest-link-out');
-  const note = $('guestStatus');
-  if(!base){ note.textContent = 'တင်ပြီးသား ဖိတ်စာ link အရင် ထည့်ပေးပါ။'; $('f-guest-url').focus(); return; }
-  if(!guest){ note.textContent = 'ဧည့်သည် အမည် ထည့်ပေးပါ။'; $('f-guest-name').focus(); return; }
-  const link = makeGuestLink(base, guest);
-  out.value = link;
-  try {
-    await navigator.clipboard.writeText(link);
-    note.textContent = 'Link ထုတ်ပြီး ကူးယူပြီးပါပြီ ✅ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။';
-  } catch(e) {
-    out.select();
-    try { document.execCommand('copy'); note.textContent = 'Link ထုတ်ပြီး ကူးယူပြီးပါပြီ ✅ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။'; }
-    catch(e2){ note.textContent = 'Link ထုတ်ပြီးပါပြီ — အပေါ်က link ကို ကိုယ်တိုင် ကူးယူပါ။'; }
-  }
-});
 
 
 /* ===== အကောင့်မလို link (#i=...) — အချက်အလက်အားလုံး URL hash ထဲမှာ ပါမည်၊ server/account မလိုပါ =====
@@ -2704,6 +2610,70 @@ const NOACC_FIELD_LIMITS = { title:200, names:200, date:10, time:5, hours:2, ven
   livestream:500, hashtag:100, promo:500, story1date:60, story1:2000, story2date:60, story2:2000,
   story3date:60, story3:2000, timeline:2000, dresscode:300, dressnote:300 };
 const NOACC_OPENINGS = ['envelope','doors','curtain','petals','fireworks','golddust','rays','none'];
+
+/* ===== Public ဓာတ်ပုံ link (Drive/iCloud/Website) ===== */
+function normalizeImageUrl(raw){
+  let u = String(raw || '').trim(); if(!u) return '';
+  let m = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/) ||
+          u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([A-Za-z0-9_-]+)/) ||
+          u.match(/docs\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  if(m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1600';
+  return u;
+}
+function parseUrlLines(text){ return String(text || '').split(/\n+/).map(normalizeImageUrl).filter(Boolean).slice(0,5); }
+function syncPhotoUrls(source){
+  const mainEl = source === 'wizard' ? $('w-photo-url') : $('f-photo-url');
+  const galEl = source === 'wizard' ? $('w-gallery-urls') : $('f-gallery-urls');
+  uploadedPhoto = normalizeImageUrl(mainEl.value);
+  uploadedGallery = parseUrlLines(galEl.value);
+  /* နှစ်ဖက်လုံး တူအောင် ညှိသည် (မူရင်း link စာသားကို မပြောင်းပါ) */
+  if(source === 'wizard'){ $('f-photo-url').value = mainEl.value; $('f-gallery-urls').value = galEl.value; }
+  else { $('w-photo-url').value = mainEl.value; $('w-gallery-urls').value = galEl.value; }
+  $('photoPreview').src = uploadedPhoto || THEMES[currentTemplate].photo;
+  if(typeof renderGalleryThumbs === 'function') renderGalleryThumbs();
+  if(typeof wzRenderPhotos === 'function') wzRenderPhotos();
+  updatePreview(); if(typeof wzSave === 'function') wzSave();
+}
+function testPhotoUrls(statusId){
+  const urls = [uploadedPhoto].concat(uploadedGallery).filter(Boolean);
+  const st = $(statusId);
+  if(!urls.length){ st.textContent = 'ပုံ link အရင် ထည့်ပေးပါ။ (မထည့်ရင် နမူနာပုံ သုံးပါမယ်)'; return; }
+  st.textContent = 'ပုံ ' + urls.length + ' ပုံ စမ်းနေပါတယ်…';
+  let ok = 0, bad = 0;
+  urls.forEach(function(u){
+    const img = new Image();
+    img.onload = function(){ ok++; done(); };
+    img.onerror = function(){ bad++; done(); };
+    img.src = u;
+  });
+  function done(){
+    if(ok + bad < urls.length) return;
+    st.textContent = bad === 0
+      ? '✅ ပုံ ' + ok + ' ပုံလုံး ပေါ်ပါတယ် — Public link မှန်ပါတယ်။'
+      : '⚠️ ပုံ ' + ok + ' ပုံ ပေါ်ပြီး ' + bad + ' ပုံ မပေါ်ပါ — link ကို “link ရှိသူ အားလုံး ကြည့်နိုင်သည်” ဖွင့်ထားလား စစ်ပါ။ iCloud link မပေါ်ရင် Drive/Website တိုက်ရိုက် link သုံးပါ။';
+  }
+}
+function publicLinkWithGuest(){
+  const base = (($('f-public-url') && $('f-public-url').value.trim()) || ($('w-public-url') && $('w-public-url').value.trim()) || '');
+  if(!base) return '';
+  const guest = (($('f-guest-name') && $('f-guest-name').value.trim()) || ($('w-guest-name') && $('w-guest-name').value.trim()) || '');
+  if(guest) return makeGuestLink(base, guest);
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(base) ? base : 'https://' + base;
+}
+function makePublicQr(){
+  const link = publicLinkWithGuest();
+  const msgs = ['qrStatus','wzNoAccStatus'];
+  if(!link){
+    msgs.forEach(function(id){ const el=$(id); if(el) el.textContent='အရင်ဆုံး တင်ပြီးရလာတဲ့ Public link ထည့်ပေးပါ။'; });
+    const el = $('w-public-url'); if(el && !$('wizardPanel').hidden) el.focus();
+    return null;
+  }
+  ['public-link-out','wz-public-out'].forEach(function(id){ const el=$(id); if(el) el.value=link; });
+  const canvas = drawQr();
+  msgs.forEach(function(id){ const el=$(id); if(el) el.textContent = canvas ? 'QR ထုတ်ပြီးပါပြီ ✅ Public link ကို ဧည့်သည်ဆီ ပို့နိုင်ပါပြီ။' : 'QR ထုတ်မရပါ — link အရမ်းရှည်နေနိုင်ပါတယ်။'; });
+  return canvas;
+}
+
 let noAccGuestLinks = [];   /* [{name, link}] ဧည့်သည်အလိုက် ထုတ်ထားသော link များ */
 function noAccStr(v, max){ return typeof v === 'string' ? v.slice(0, max) : ''; }
 function noAccHttps(v, max){
@@ -2926,21 +2896,16 @@ async function makeNoAccountLink(guestName){
     (warnings.length ? ' ' + warnings.join(' ') : ''));
   return link;
 }
-$('noAccountLinkBtn').addEventListener('click', function(){ makeNoAccountLink($('f-guest-name').value); });
 async function noAccCopyLink(){
-  if(!lastNoAccLink){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
+  if(!lastNoAccLink){ noAccSetStatus('အရင်ဆုံး Public link ထည့်ပြီး QR ထုတ်ပါ။'); return; }
   const ok = await noAccCopy(lastNoAccLink, $('noacc-link-out'));
   noAccSetStatus(ok ? 'Link ကူးယူပြီးပါပြီ ✅ ဧည့်သည်ဆီ ပို့လိုက်ရုံပါပဲ။' : 'Link ကို ကိုယ်တိုင် ကူးယူပါ။');
 }
 async function noAccCopyShare(){
-  if(!lastNoAccLink){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
+  if(!lastNoAccLink){ noAccSetStatus('အရင်ဆုံး Public link ထည့်ပြီး QR ထုတ်ပါ။'); return; }
   const ok = await noAccCopy(shareText(readForm(), lastNoAccLink), $('noacc-link-out'));
   noAccSetStatus(ok ? 'ပို့ရန် စာသား + link ကူးယူပြီးပါပြီ ✅ Messenger / Viber မှာ paste လုပ်ပါ။' : 'စာသားကို ကိုယ်တိုင် ကူးယူပါ။');
 }
-$('noAccCopyBtn').addEventListener('click', noAccCopyLink);
-$('wzNoAccCopyBtn').addEventListener('click', noAccCopyLink);
-$('noAccShareBtn').addEventListener('click', noAccCopyShare);
-$('wzNoAccShareBtn').addEventListener('click', noAccCopyShare);
 window.addEventListener('hashchange', function(){
   if(location.hash.indexOf('#i=') === 0){
     if(window.__noAccViewerOk) location.reload();
@@ -2998,18 +2963,6 @@ function renderGalleryThumbs(){
     wrap.appendChild(im); wrap.appendChild(del); box.appendChild(wrap);
   });
 }
-$('f-gallery').addEventListener('change', async function(ev){
-  const files = Array.from(ev.target.files || []).slice(0, 6 - uploadedGallery.length);
-  if(!files.length){ setStatus('Gallery ပုံ အများဆုံး ၆ ပုံပဲ ထည့်နိုင်ပါတယ်။'); return; }
-  setStatus('Gallery ပုံတွေ ပြင်ဆင်နေပါတယ်…');
-  for(const f of files){
-    const data = await compressImage(f);
-    if(data) uploadedGallery.push(data);
-  }
-  ev.target.value = '';
-  renderGalleryThumbs(); updatePreview();
-  setStatus('Gallery ပုံ ' + uploadedGallery.length + ' ပုံ ထည့်ပြီးပါပြီ ✅');
-});
 
 /* ===== QR Code (editor ထဲမှာ offline ထုတ်မည်) ===== */
 function drawQrInto(canvas, qr){
@@ -3021,7 +2974,7 @@ function drawQrInto(canvas, qr){
     if(qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
 }
 function drawQr(){
-  const url = $('f-guest-url').value.trim() || lastNoAccLink;
+  const url = publicLinkWithGuest();
   const canvas = $('qrCanvas'), hint = $('qrHint');
   const wzCanvas = $('wzQrCanvas'), wzHint = $('wzQrHint');
   const hideAll = function(msg){
@@ -3039,21 +2992,20 @@ function drawQr(){
   $('qrStatus').textContent = '';
   return canvas;
 }
-$('f-guest-url').addEventListener('input', function(){ drawQr(); updatePreview(); });
+
 $('qrDownloadBtn').addEventListener('click', function(){
   const canvas = drawQr();
-  if(!canvas){ $('qrStatus').textContent = 'အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'; return; }
+  if(!canvas){ $('qrStatus').textContent = 'အရင်ဆုံး Public link ထည့်ပြီး QR ထုတ်ပါ။'; return; }
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
   a.download = 'invitation-qr.png';
   document.body.appendChild(a); a.click(); a.remove();
   $('qrStatus').textContent = 'QR ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။';
 });
-$('f-wishes-on').addEventListener('change', updatePreview);
+
 
 applyLabels('wedding');
-fillForm(THEMES.wedding.defaults);
-lastDefaults = Object.assign({}, THEMES.wedding.defaults);
+placeholderForm('wedding');
 updatePreview();
 </script>
 <script>
@@ -3061,7 +3013,7 @@ updatePreview();
 let coverEnabled = true;
 let openingStyle = 'envelope';
 let wzStep = 1, wzMode = 'wizard';
-const WZ_STEPS = ['ပွဲအမျိုးအစား','အရောင် / Design','အမည်','နေ့ရက် / အချိန်','နေရာ','ဓာတ်ပုံ (၅ ပုံအထိ)','တီးလုံး','ဖွင့်တဲ့ ပုံစံ','ဖုန်းနံပါတ်','ဖိတ်ကြားစာ','ထပ်ဆောင်း','ဇာတ်လမ်း / အစီအစဉ်','ပြီးပါပြီ'];
+const WZ_STEPS = ['ပွဲအမျိုးအစား','အရောင် / Design','အမည်','နေ့ရက် / အချိန်','နေရာ','ဓာတ်ပုံ Public Link','တီးလုံး (အလိုအလျောက်)','အဖုံး Animation','ဆက်သွယ်ရန်','ဖိတ်ကြားစာ','ထပ်ဆောင်း','ဇာတ်လမ်း / အစီအစဉ်','Preview + HTML + QR'];
 const WZ_TOTAL = 13;
 const WZ_CATS = [
   ['wedding','💍','မင်္ဂလာဖိတ်စာ'],['birthday','🎂','မွေးနေ့ဖိတ်စာ'],['party','✨','ပါတီဖိတ်စာ'],
@@ -3081,7 +3033,7 @@ const WZ_OPENINGS = [
   ['rays','🌟','အလင်းတန်း'],['none','📄','အဖုံး မပါပါ']
 ];
 function wzCheckMp3(size){ return size <= 3 * 1024 * 1024; }
-const WZ_KEY = 'tiplab-einvitation-wizard-v1';
+const WZ_KEY = 'tiplab-einvitation-wizard-v2';
 let wzSaveTimer = null;
 function wzSave(){
   if(window.__noAccViewerOk || location.hash.indexOf('#i=') === 0) return; /* ဧည့်သည် link ဖွင့်ရင် autosave မထိပါ */
@@ -3091,8 +3043,10 @@ function wzSave(){
       const d = readForm(); delete d.gallery;
       localStorage.setItem(WZ_KEY, JSON.stringify({
         mode:wzMode, step:wzStep, cover:coverEnabled, opening:openingStyle, design:currentDesign,
-        fields:d, musicOn:$('f-music-on').checked, musicTrack:$('f-music-track').value,
-        musicVolume:$('f-music-volume').value, wishes:$('f-wishes-on').checked
+        fields:d, musicOn:$('f-music-on').checked,
+        musicVolume:$('f-music-volume').value,
+        photoUrl:$('f-photo-url').value, galleryUrls:$('f-gallery-urls').value,
+        siteUrl:$('f-site-url').value, publicUrl:$('f-public-url').value, guestName:$('f-guest-name').value
       }));
     }catch(e){}
   }, 300);
@@ -3101,7 +3055,7 @@ function wzSyncFromForm(){
   ['title','names','date','time','venue','address','maps','phone','viber','note','parents1','parents2','livestream','hashtag','promo','story1date','story1','story2date','story2','story3date','story3','timeline','dresscode','dressnote'].forEach(function(f){
     const w = $('w-' + f); if(w) w.value = $('f-' + f).value;
   });
-  $('w-wishes').checked = $('f-wishes-on').checked;
+  $('w-music-on').checked = $('f-music-on').checked; refreshAutoMusicName();
   $('w-volume').value = $('f-music-volume').value;
   const L = FIELD_LABELS[currentTemplate] || FIELD_LABELS.wedding;
   ['title','names','date','time','venue','address','note','parents1','parents2','timeline'].forEach(function(k){
@@ -3148,24 +3102,8 @@ function wzRenderDesigns(){
   });
 }
 function wzRenderMusic(){
-  const box = $('wzMusicGrid'); box.innerHTML = '';
-  let cur = $('f-music-on').checked ? $('f-music-track').value : 'none';
-  if(cur === 'auto') cur = 'wedding';
-  if(['none','wedding','donation','housewarming','custom'].indexOf(cur) < 0) cur = 'wedding';
-  WZ_MUSIC.forEach(function(m){
-    const b = document.createElement('button'); b.type = 'button';
-    b.className = 'wz-tile' + (cur === m[0] ? ' active' : '');
-    b.setAttribute('aria-pressed', cur === m[0] ? 'true' : 'false');
-    b.innerHTML = '<span class="ico">' + m[1] + '</span>' + esc(m[2]);
-    b.addEventListener('click', function(){
-      if(m[0] === 'none'){ $('f-music-on').checked = false; }
-      else { $('f-music-on').checked = true; $('f-music-track').value = m[0];
-        $('musicCustomBox').style.display = m[0] === 'custom' ? '' : 'none';
-        if(m[0] === 'custom') $('w-music-file').focus(); }
-      stopMusicPreview(); wzRenderMusic(); updatePreview(); wzSave();
-    });
-    box.appendChild(b);
-  });
+  refreshAutoMusicName();
+  $('w-music-on').checked = $('f-music-on').checked;
 }
 function wzMiniPreview(id){
   if(id === 'doors' || id === 'curtain')
@@ -3211,7 +3149,7 @@ function wzSummary(){
     coverEnabled ? '💌 အဖုံး ပါမည် (' + (WZ_OPENINGS.filter(function(o){return o[0]===openingStyle;})[0] || ['',''])[2] + ')' : '📄 အဖုံး မပါပါ',
     (d.parents1 || d.parents2) ? '👨‍👩‍👧 ' + [d.parents1, d.parents2].filter(Boolean).join(' · ') : '',
     d.livestream ? '📺 Live stream ပါမည်' : '', d.hashtag ? '🏷️ ' + d.hashtag : '',
-    d.promo ? '🎉 ' + d.promo : '', d.wishes ? '💌 ဆုတောင်းစာ အပိုင်း ပါမည်' : '',
+    d.promo ? '🎉 ' + d.promo : '', uploadedPhoto ? '🖼️ ဓာတ်ပုံ Public link ပါမည်' : '🖼️ နမူနာပုံ သုံးမည်',
     d.timeline ? '🕘 အစီအစဉ် ပါမည်' : '', d.dresscode ? '👗 Dress code: ' + d.dresscode : ''
   ].filter(Boolean);
   $('wzSummary').innerHTML = rows.map(esc).join('<br>');
@@ -3222,6 +3160,12 @@ function wzSummary(){
     b.addEventListener('click', function(){ wzShow(pair[0]); });
     chips.appendChild(b);
   });
+}
+function wzUpdatePreviewVisibility(){
+  const early = wzMode === 'wizard' && wzStep < WZ_TOTAL;
+  document.body.classList.toggle('wz-early', early);
+  document.body.classList.toggle('wz-final', wzMode === 'wizard' && wzStep === WZ_TOTAL);
+  if(!early) updatePreview();
 }
 function wzShow(n){
   wzStep = Math.min(WZ_TOTAL, Math.max(1, n));
@@ -3243,6 +3187,7 @@ function wzShow(n){
   if(wzStep === 8) wzRenderCover();
   if(wzStep === 6) wzRenderPhotos();
   if(wzStep === WZ_TOTAL) wzSummary();
+  wzUpdatePreviewVisibility();
   wzSave();
 }
 function wzValidate(){
@@ -3259,90 +3204,39 @@ $('wzSkipBtn').addEventListener('click', function(){ if(wzStep < WZ_TOTAL) wzSho
   w.addEventListener('input', function(){ $('f-' + f).value = w.value; updatePreview(); wzDateEcho(); wzSave(); });
   w.addEventListener('change', function(){ $('f-' + f).value = w.value; updatePreview(); wzDateEcho(); wzSave(); });
 });
-/* ===== Wizard ဓာတ်ပုံများ — စုစုပေါင်း ၅ ပုံ (ပင်မ ၁ + Gallery ၄) ===== */
-let wzPhotos = [], wzMainPhoto = 0;
-function wzSyncPhotos(){
-  if(wzPhotos.length){
-    uploadedPhoto = wzPhotos[wzMainPhoto] || wzPhotos[0];
-    uploadedGallery = wzPhotos.filter(function(_, i){ return i !== wzMainPhoto; }).slice(0, 4);
-  } else { uploadedPhoto = ''; uploadedGallery = []; }
-  $('photoPreview').src = uploadedPhoto || THEMES[currentTemplate].photo;
-  if(typeof renderGalleryThumbs === 'function') renderGalleryThumbs();
-  updatePreview(); wzSave();
-}
-function wzSetPhotos(list, mainIndex){
-  wzPhotos = (list || []).filter(Boolean).slice(0, 5);
-  wzMainPhoto = Math.min(Math.max(0, mainIndex || 0), Math.max(0, wzPhotos.length - 1));
-  wzSyncPhotos(); wzRenderPhotos();
-}
+/* ===== Wizard ဓာတ်ပုံ Public link preview ===== */
 function wzRenderPhotos(){
-  if(!wzPhotos.length && (uploadedPhoto || uploadedGallery.length)){
-    wzPhotos = [uploadedPhoto].concat(uploadedGallery).filter(Boolean).slice(0, 5);
-    wzMainPhoto = 0;
-  }
-  const box = $('wzPhotoGrid'); box.innerHTML = '';
-  wzPhotos.forEach(function(src, i){
+  const box = $('wzPhotoGrid'); if(!box) return; box.innerHTML = '';
+  const urls = [uploadedPhoto].concat(uploadedGallery).filter(Boolean);
+  urls.forEach(function(src, i){
     const card = document.createElement('div');
-    card.className = 'wz-photo-card' + (i === wzMainPhoto ? ' main' : '');
+    card.className = 'wz-photo-card' + (i === 0 ? ' main' : '');
     const img = document.createElement('img'); img.src = src; img.alt = 'ဓာတ်ပုံ ' + (i + 1);
+    img.onerror = function(){ card.style.opacity = '.45'; };
     card.appendChild(img);
-    const mainBtn = document.createElement('button'); mainBtn.type = 'button';
-    mainBtn.textContent = i === wzMainPhoto ? '⭐ ပင်မပုံ' : '⭐ ပင်မပုံ လုပ်မည်';
-    mainBtn.addEventListener('click', function(){ wzMainPhoto = i; wzSyncPhotos(); wzRenderPhotos(); });
-    card.appendChild(mainBtn);
-    const delBtn = document.createElement('button'); delBtn.type = 'button';
-    delBtn.textContent = '✕ ဖြုတ်မည်';
-    delBtn.addEventListener('click', function(){
-      wzPhotos.splice(i, 1);
-      if(wzMainPhoto >= wzPhotos.length) wzMainPhoto = Math.max(0, wzPhotos.length - 1);
-      wzSyncPhotos(); wzRenderPhotos();
-    });
-    card.appendChild(delBtn);
-    box.appendChild(card);
+    const lab = document.createElement('p'); lab.className='hint';
+    lab.textContent = i === 0 ? '⭐ ပင်မပုံ' : 'Gallery ပုံ ' + i;
+    card.appendChild(lab); box.appendChild(card);
   });
-  $('wzPhotoCount').textContent = wzPhotos.length
-    ? 'ပုံ ' + myNum(wzPhotos.length) + ' / ' + myNum(5) + ' ပုံ ထည့်ထားပါတယ်။'
-    : 'ပုံ မထည့်ရသေးပါ — နမူနာပုံကို သုံးပါမယ်။';
+  $('wzPhotoCount').textContent = urls.length
+    ? 'ပုံ link ' + myNum(urls.length) + ' ခု ထည့်ထားပါတယ် — “စမ်းကြည့်ရန်” နှိပ်ပြီး ပေါ်/မပေါ် စစ်ပါ။'
+    : 'ပုံ link မထည့်ရသေးပါ — နမူနာပုံကို သုံးပါမယ်။';
 }
-$('w-photo').addEventListener('change', async function(ev){
-  const files = Array.from(ev.target.files || []);
-  ev.target.value = '';
-  if(!files.length) return;
-  const room = 5 - wzPhotos.length;
-  if(room <= 0){ $('wzMsg').textContent = 'ပုံ ၅ ပုံ ပြည့်နေပါပြီ။ အရင် တစ်ပုံ ဖြုတ်ပါ။'; return; }
-  if(files.length > room) $('wzMsg').textContent = 'အများဆုံး ၅ ပုံပဲ ရပါတယ် — ပထမ ' + myNum(room) + ' ပုံကိုပဲ ထည့်ပေးပါမယ်။';
-  for(const file of files.slice(0, room)){
-    const data = await compressImage(file);
-    if(data) wzPhotos.push(data);
-  }
-  wzSyncPhotos(); wzRenderPhotos();
+['w-photo-url','w-gallery-urls'].forEach(function(id){
+  $(id).addEventListener('input', function(){ syncPhotoUrls('wizard'); });
 });
-$('f-photo').addEventListener('change', function(){ wzPhotos = []; });
-$('f-gallery').addEventListener('change', function(){ wzPhotos = []; });
-$('w-wishes').addEventListener('change', function(){
-  $('f-wishes-on').checked = this.checked; updatePreview(); wzSave();
+['f-photo-url','f-gallery-urls'].forEach(function(id){
+  $(id).addEventListener('input', function(){ syncPhotoUrls('advanced'); });
+});
+$('wzPhotoTestBtn').addEventListener('click', function(){ syncPhotoUrls('wizard'); testPhotoUrls('wzPhotoStatus'); });
+$('photoTestBtn').addEventListener('click', function(){ syncPhotoUrls('advanced'); testPhotoUrls('photoStatus'); });
+$('w-music-on').addEventListener('change', function(){
+  $('f-music-on').checked = this.checked; stopMusicPreview(); updatePreview(); wzSave();
 });
 $('w-volume').addEventListener('input', function(){
   $('f-music-volume').value = this.value;
   $('f-music-volume').dispatchEvent(new Event('input'));
   wzSave();
-});
-$('w-music-file').addEventListener('change', function(ev){
-  const file = ev.target.files && ev.target.files[0]; if(!file) return;
-  if(!wzCheckMp3(file.size)){
-    $('wzMsg').textContent = 'MP3 ဖိုင် 3 MB ထက် ကြီးနေပါတယ် (' + (file.size/1024/1024).toFixed(1) + ' MB) — 3 MB အောက် ဖိုင် ရွေးပါ။';
-    ev.target.value = ''; return;
-  }
-  const reader = new FileReader();
-  reader.onload = function(){
-    uploadedMusic = String(reader.result || '');
-    $('f-music-on').checked = true; $('f-music-track').value = 'custom';
-    $('musicCustomBox').style.display = '';
-    $('wzMsg').textContent = '';
-    wzRenderMusic(); updatePreview(); wzSave();
-  };
-  reader.onerror = function(){ $('wzMsg').textContent = 'အသံဖိုင် ဖတ်မရပါ။'; };
-  reader.readAsDataURL(file);
 });
 $('wzMusicPreviewBtn').addEventListener('click', function(){
   $('musicPreviewBtn').click();
@@ -3355,12 +3249,28 @@ $('f-opening').addEventListener('change', function(){
 });
 $('wzDownloadBtn').addEventListener('click', function(){ $('downloadBtn').click(); });
 $('wzShareBtn').addEventListener('click', function(){ $('shareBtn').click(); });
-$('wzGuestBtn').addEventListener('click', function(){
-  makeNoAccountLink($('w-guest-name').value);
+$('wzQrMakeBtn').addEventListener('click', makePublicQr);
+$('qrMakeBtn').addEventListener('click', makePublicQr);
+$('downloadBtn2').addEventListener('click', function(){ $('downloadBtn').click(); });
+[['w-site-url','f-site-url'],['w-public-url','f-public-url'],['w-guest-name','f-guest-name']].forEach(function(pair){
+  $(pair[0]).addEventListener('input', function(){ $(pair[1]).value = this.value; updatePreview(); wzSave(); });
+  $(pair[1]).addEventListener('input', function(){ $(pair[0]).value = this.value; updatePreview(); wzSave(); });
+});
+$('publicCopyBtn').addEventListener('click', async function(){
+  const link = publicLinkWithGuest(); if(!link){ $('qrStatus').textContent='Public link အရင် ထည့်ပေးပါ။'; return; }
+  makePublicQr();
+  try{ await navigator.clipboard.writeText(link); $('qrStatus').textContent='Link ကူးယူပြီးပါပြီ ✅'; }
+  catch(e){ $('public-link-out').select(); document.execCommand('copy'); $('qrStatus').textContent='Link ကူးယူပြီးပါပြီ ✅'; }
+});
+$('publicShareBtn').addEventListener('click', async function(){
+  const link = publicLinkWithGuest(); if(!link){ $('qrStatus').textContent='Public link အရင် ထည့်ပေးပါ။'; return; }
+  makePublicQr();
+  try{ await navigator.clipboard.writeText(shareText(readForm(), link)); $('qrStatus').textContent='ပို့ရန် စာသား + link ကူးယူပြီးပါပြီ ✅'; }
+  catch(e){ $('qrStatus').textContent='ကူးယူမရပါ — link ကို ကိုယ်တိုင် ကူးယူပါ။'; }
 });
 $('wzQrDownloadBtn').addEventListener('click', function(){
   const canvas = drawQr();
-  if(!canvas){ noAccSetStatus('အရင်ဆုံး "အကောင့်မလို link ထုတ်ရန်" ခလုတ် နှိပ်ပါ။'); return; }
+  if(!canvas){ noAccSetStatus('အရင်ဆုံး Public link ထည့်ပြီး QR ထုတ်ပါ။'); return; }
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
   a.download = 'invitation-qr.png';
@@ -3373,7 +3283,7 @@ function wzSetMode(mode){
   $('editorForm').hidden = mode !== 'advanced';
   $('modeWizardBtn').classList.toggle('active', mode === 'wizard');
   $('modeAdvancedBtn').classList.toggle('active', mode === 'advanced');
-  if(mode === 'wizard') wzShow(wzStep); else { updatePreview(); wzSave(); }
+  if(mode === 'wizard') wzShow(wzStep); else { wzUpdatePreviewVisibility(); wzSave(); }
 }
 $('modeWizardBtn').addEventListener('click', function(){ wzSetMode('wizard'); });
 $('modeAdvancedBtn').addEventListener('click', function(){ wzSetMode('advanced'); });
@@ -3400,10 +3310,13 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
     if(saved.opening) openingStyle = saved.opening;
     $('f-opening').value = coverEnabled ? openingStyle : 'none';
     if(typeof saved.musicOn === 'boolean') $('f-music-on').checked = saved.musicOn;
-    if(saved.musicTrack) $('f-music-track').value = saved.musicTrack;
     if(saved.musicVolume) $('f-music-volume').value = saved.musicVolume;
-    if(typeof saved.wishes === 'boolean') $('f-wishes-on').checked = saved.wishes;
-    $('musicCustomBox').style.display = $('f-music-track').value === 'custom' ? '' : 'none';
+    if(saved.photoUrl) $('f-photo-url').value = saved.photoUrl;
+    if(saved.galleryUrls) $('f-gallery-urls').value = saved.galleryUrls;
+    if(saved.siteUrl){ $('f-site-url').value = saved.siteUrl; $('w-site-url').value = saved.siteUrl; }
+    if(saved.publicUrl){ $('f-public-url').value = saved.publicUrl; $('w-public-url').value = saved.publicUrl; }
+    if(saved.guestName){ $('f-guest-name').value = saved.guestName; $('w-guest-name').value = saved.guestName; }
+    syncPhotoUrls('advanced'); refreshAutoMusicName();
     wzStep = Math.min(WZ_TOTAL, Math.max(1, Number(saved.step) || 1));
     wzSetMode(saved.mode === 'advanced' ? 'advanced' : 'wizard');
     updatePreview();
