@@ -199,7 +199,7 @@ footer a{color:#f3d98b}
       <p class="hint" id="wzCoverNote" style="margin-top:.8rem"></p>
     </div>
     <div class="wz-step" data-wz="9" hidden>
-      <h2>ဆက်သွယ်ရန် ဖုန်းနံပါတ်</h2><p class="hint">ဧည့်သည်က ဖုန်းဆက် / Viber / Telegram / Messenger ကနေ သတင်းစကားနှင့် ပွဲဓာတ်ပုံများ ပို့နိုင်အောင်ပါ။ မဖြည့်ချင်ရင် ကျော်နိုင်ပါတယ်။</p>
+      <h2>📞 ဧည့်သည် ပြန်ဆက်သွယ်ရန်</h2><p class="hint"><strong>📷 ပွဲပြီးတဲ့ အခါ ဧည့်သည်ဘက်မှ ဓာတ်ပုံများ ပြန်ပို့ရန် အတွက်လည်း ဒီနေရာမှာ ဖြည့်ရပါမယ်။</strong><br>ဒီမှာ ဖြည့်ထားတဲ့ ဖုန်း / Viber / Telegram / Messenger တွေက ဖိတ်စာထဲမှာ ခလုတ်အဖြစ် ပေါ်ပါမယ် — ဧည့်သည်က နှိပ်လိုက်ရင် ပွဲရှင်ဆီ တိုက်ရိုက် ရောက်ပြီး သတင်းစကား ပို့ခြင်း၊ အဆင်မပြေမှု ကြိုအကြောင်းကြားခြင်းနဲ့ ပွဲဓာတ်ပုံများ ပြန်ပို့ခြင်းတို့ လုပ်နိုင်ပါမယ်။ မဖြည့်ချင်ရင် ကျော်နိုင်ပါတယ်။</p>
       <label for="w-phone">ဖုန်းနံပါတ်</label><input type="tel" id="w-phone" placeholder="09xxxxxxxxx">
       <label for="w-viber">Viber နံပါတ်</label><input type="tel" id="w-viber" placeholder="09xxxxxxxxx">
       <label for="w-telegram">Telegram အမည် / link <span class="hint">(ဥပမာ — @your_name သို့မဟုတ် https://t.me/your_name)</span></label><input type="text" id="w-telegram" placeholder="@your_name">
@@ -334,6 +334,8 @@ footer a{color:#f3d98b}
     <input type="text" id="f-address">
     <label for="f-maps">Google Maps link <span class="hint">(Maps မှာ နေရာရှာပြီး Share link ကူးထည့်ပါ)</span></label>
     <input type="url" id="f-maps" placeholder="https://maps.app.goo.gl/...">
+    <h2 style="margin-top:1.3rem">📞 ဧည့်သည် ပြန်ဆက်သွယ်ရန် / 📷 ပွဲဓာတ်ပုံ ပြန်ပို့ရန်</h2>
+    <p class="guest-note"><strong>ပွဲပြီးတဲ့ အခါ ဧည့်သည်ဘက်မှ ဓာတ်ပုံများ ပြန်ပို့ရန် အတွက်လည်း ဒီနေရာမှာ ဖြည့်ရပါမယ်။</strong> ဒီမှာ ဖြည့်ထားတဲ့ ဖုန်း / Viber / Messenger / Telegram တွေက ဖိတ်စာထဲမှာ ခလုတ်အဖြစ် ပေါ်ပါမယ် — ဧည့်သည်က နှိပ်လိုက်ရင် ပွဲရှင်ဆီ တိုက်ရိုက် ရောက်ပြီး သတင်းစကား ပို့ခြင်း၊ အဆင်မပြေမှု ကြိုအကြောင်းကြားခြင်းနဲ့ ပွဲဓာတ်ပုံများ ပြန်ပို့ခြင်းတို့ လုပ်နိုင်ပါမယ်။ မဖြည့်ရင် အဲဒီခလုတ်တွေ မပေါ်ပါ။</p>
     <div class="row">
       <div>
         <label for="f-phone">ဖုန်းနံပါတ်</label>
@@ -3125,7 +3127,7 @@ updatePreview();
 let coverEnabled = true;
 let openingStyle = 'envelope';
 let wzStep = 1, wzMode = 'wizard';
-const WZ_STEPS = ['ပွဲအမျိုးအစား','အရောင် / Design','အမည်','နေ့ရက် / အချိန်','နေရာ','ဓာတ်ပုံ Public Link','တီးလုံး (အလိုအလျောက်)','အဖုံး Animation','ဆက်သွယ်ရန်','ဖိတ်ကြားစာ','ထပ်ဆောင်း','ဇာတ်လမ်း / အစီအစဉ်','Preview + HTML + QR'];
+const WZ_STEPS = ['ပွဲအမျိုးအစား','အရောင် / Design','အမည်','နေ့ရက် / အချိန်','နေရာ','ဓာတ်ပုံ Public Link','တီးလုံး (အလိုအလျောက်)','အဖုံး Animation','ပြန်ဆက်သွယ်ရန် / ပုံပြန်ပို့ရန်','ဖိတ်ကြားစာ','ထပ်ဆောင်း','ဇာတ်လမ်း / အစီအစဉ်','Preview + HTML + QR'];
 const WZ_TOTAL = 13;
 const WZ_CATS = [
   ['wedding','💍','မင်္ဂလာဖိတ်စာ'],['birthday','🎂','မွေးနေ့ဖိတ်စာ'],['party','✨','ပါတီဖိတ်စာ'],
