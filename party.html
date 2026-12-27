@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <!--
-  TIP LAB mm E-Invitation Templates
-  © 2026 TIP LAB mm (https://tiplabmm.github.io)
-  Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
-  https://creativecommons.org/licenses/by-nc-sa/4.0/
-  Free for personal use. Commercial sale or paid-service use is NOT allowed.
-  The "TIP LAB mm" footer attribution must not be removed or hidden.
+  My eInvitation E-Invitation Templates
+  © 2026 My eInvitation (https://myeinvitation.github.io)
+  The "My eInvitation" footer attribution must not be removed or hidden.
 -->
 <html lang="my">
 <head>
@@ -92,7 +89,7 @@ footer{text-align:center;padding:2.5rem 1rem 3.5rem;color:var(--muted);font-size
   <h2>📍 ပွဲနေရာ</h2>
   <div class="card">
     <p class="big">[Dream City Hotel — Grand Ballroom]</p>
-    <p>[အမှတ် (၄၅)၊ ပြည်လမ်း၊ ရန်ကုန်မြို့]</p>
+    <p>[အမှတ် ၄၅၆၊ နမူနာလမ်း၊ ရန်ကုန်မြို့]</p>
     <p class="muted">ကားပါကင် အခမဲ့ ရှိပါတယ်။ လူဦးရေ ကန့်သတ်ထားလို့ ကြိုတင် အကြောင်းကြားပေးပါ။</p>
   </div>
   <!-- Google Maps link ကို ဒီနေရာမှာ ထည့်ပါ (Maps မှာ နေရာရှာပြီး Share link ကူးထည့်ပါ) -->
@@ -103,7 +100,7 @@ footer{text-align:center;padding:2.5rem 1rem 3.5rem;color:var(--muted);font-size
   <h2>💌 လာရောက်မည် / မလာနိုင်ပါ</h2>
   <p class="muted">အဆင်ပြေမပြေ ကြိုတင် အကြောင်းကြားပေးရင် ကျေးဇူးတင်ပါတယ်။</p>
   <!-- ဖုန်းနံပါတ်နှင့် link များကို ကိုယ့်ဟာနှင့် အစားထိုးပါ -->
-  <a class="btn" href="tel:+959000000000">📞 ဖုန်းဆက်ရန်</a>
+  <a class="btn" href="tel:+959123456789">📞 ဖုန်းဆက်ရန်</a>
   <a class="btn" href="viber://chat?number=%2B959000000000">💜 Viber</a>
   <a class="btn" href="https://m.me/your.page.name" target="_blank" rel="noopener">💬 Messenger</a>
 </section>
@@ -111,7 +108,7 @@ footer{text-align:center;padding:2.5rem 1rem 3.5rem;color:var(--muted);font-size
 <footer>
   <p class="divider">✦ ✦ ✦</p>
   <p>ကြွရောက်ပေးမှုအတွက် ကျေးဇူးအထူးတင်ရှိပါသည် 🙏</p>
-<p style="margin-top:.6rem;font-size:.85rem;letter-spacing:.04em"><a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">TIP LAB mm</a> · <a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit">tiplabmm.github.io</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-NC-SA 4.0</a></p>
+<p style="margin-top:.6rem;font-size:.7rem;letter-spacing:.02em;line-height:1.5"><a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">My eInvitation</a> · <a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit">myeinvitation.github.io</a></p>
 </footer>
 
 <script>
@@ -145,8 +142,8 @@ function fmtICS(dt){
 document.getElementById('icsBtn').addEventListener('click', function(){
   const start = new Date(EVENT_DATE);
   const end = new Date(start.getTime() + EVENT_HOURS*36e5);
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TIP Lab//E-Invitation//MY',
-    'BEGIN:VEVENT','UID:'+Date.now()+'@tiplab','DTSTAMP:'+fmtICS(new Date()),
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My eInvitation//E-Invitation//MY',
+    'BEGIN:VEVENT','UID:'+Date.now()+'@myeinvitation','DTSTAMP:'+fmtICS(new Date()),
     'DTSTART:'+fmtICS(start),'DTEND:'+fmtICS(end),
     'SUMMARY:'+EVENT_TITLE,'LOCATION:'+EVENT_PLACE,'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');

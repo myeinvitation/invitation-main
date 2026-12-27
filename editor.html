@@ -71,7 +71,7 @@ body.wz-early .preview-wrap{display:none}
 .phone{width:min(390px,100%);height:min(760px,82svh);margin:0 auto;border:10px solid #050b18;border-radius:42px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .phone iframe{width:100%;height:100%;border:0;display:block}
 .preview-note{color:#8fa1bf;font-size:.88rem;margin-top:.7rem}
-footer{text-align:center;padding:0 1rem 2.5rem;color:#8fa1bf;font-size:.9rem}
+footer{text-align:center;padding:0 1rem 2.5rem;color:#8fa1bf;font-size:.7rem;line-height:1.6}
 footer a{color:#f3d98b}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
@@ -460,7 +460,7 @@ footer a{color:#f3d98b}
   </div>
 </div>
 
-<footer><p><a href="index.html">← Template အားလုံး ကြည့်ရန်</a> · My eInvitation — မြန်မာ အွန်လိုင်း ဖိတ်စာ ဝန်ဆောင်မှု</p><p style="margin-top:.6rem;font-size:.7rem;letter-spacing:.02em;line-height:1.5"><a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">My eInvitation</a> · <a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit">myeinvitation.github.io</a></p><p style="margin-top:.5rem;font-size:.75rem">ဖိတ်စာအောက်ခြေရှိ "My eInvitation" အမည်နှင့် link ကို ဖြုတ်ခြင်း/ဖျောက်ခြင်း မပြုရပါ။</p>
+<footer><p><a href="index.html">← Template အားလုံး ကြည့်ရန်</a> · My eInvitation — မြန်မာ အွန်လိုင်း ဖိတ်စာ ဝန်ဆောင်မှု</p><p style="margin-top:.6rem;font-size:.7rem;letter-spacing:.02em;line-height:1.5"><a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">My eInvitation</a> · <a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit">myeinvitation.github.io</a></p><p style="margin-top:.5rem;font-size:.7rem">ဖိတ်စာအောက်ခြေရှိ "My eInvitation" အမည်နှင့် link ကို ဖြုတ်ခြင်း/ဖျောက်ခြင်း မပြုရပါ။</p>
 </footer>
 
 <script>
@@ -3132,7 +3132,8 @@ const WZ_OPENINGS = [
   ['rays','🌟','အလင်းတန်း'],['none','📄','အဖုံး မပါပါ']
 ];
 function wzCheckMp3(size){ return size <= 3 * 1024 * 1024; }
-const WZ_KEY = 'tiplab-einvitation-wizard-v2';
+const WZ_KEY = 'myeinvitation-wizard-v2';
+const WZ_KEY_OLD = 'tiplab-einvitation-wizard-v2';
 let wzSaveTimer = null;
 function wzSave(){
   if(window.__noAccViewerOk || location.hash.indexOf('#i=') === 0) return; /* ဧည့်သည် link ဖွင့်ရင် autosave မထိပါ */
@@ -3393,7 +3394,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
 /* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery/custom အသံဖိုင် မပါ) */
 (function wzRestore(){
   try{
-    const raw = localStorage.getItem(WZ_KEY); if(!raw){ wzSetMode('wizard'); return; }
+    const raw = localStorage.getItem(WZ_KEY) || localStorage.getItem(WZ_KEY_OLD); if(!raw){ wzSetMode('wizard'); return; }
     const saved = JSON.parse(raw), d = saved.fields || {};
     if(d.template && THEMES[d.template]){
       currentTemplate = d.template;
