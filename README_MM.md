@@ -425,6 +425,6 @@ Guest Link နှင့် Guest QR Card သည် URL တစ်ခုတည်�
 My eInvitation · myeinvitation.github.io · © 2026 My eInvitation
 
 ## Privacy / QR မှတ်ချက် (2026-12-27)
-- အချက်အလက်များကို Server သို့ မပို့ပါ။ Auto-save သည် Browser LocalStorage မှာသာ သိမ်းပါတယ်။ Editor အောက်ခြေက “သိမ်းထားသော အချက်အလက် ဖျက်ရန်” ခလုတ်ကို နှိပ်ပြီး အတည်ပြုရင် Form Data၊ Photo URL၊ Public URL နှင့် LocalStorage Data အားလုံး ပျက်ပါမယ်။
+- အချက်အလက်များကို Server သို့ မပို့ပါ။ Auto-save သည် Browser LocalStorage မှာသာ သိမ်းပါတယ်။ Editor အောက်ခြေက “သိမ်းထားသော အချက်အလက် ဖျက်ရန်” ခလုတ်ကို နှိပ်ရင် စာမျက်နှာအောက်ခြေမှာပဲ အနီရောင် အတည်ပြုအကွက် ပေါ်လာပါမယ်။ “✅ သေချာပါသည် — အားလုံး ဖျက်ပါ” ကို ထပ်နှိပ်မှသာ Form Data၊ Photo URL၊ Public URL နှင့် LocalStorage Data အားလုံး ပျက်ပါမယ်။ “↩️ မဖျက်ပါ” ကို နှိပ်ရင် ဘာမှ မပျက်ပါ။
 - ဖိတ်စာအတွင်း QR သည် Upload ပြီးရလာတဲ့ Public URL ကို ပြန်ထည့်မှ ထည့်ပါမယ်။ တင်မည့် URL ကြိုထည့်ထားရုံဖြင့် QR မထည့်ပါ။
 - အကောင့်မလို link + QR သုံးရင် QR ထဲမှာ အဲဒီ link ကိုယ်တိုင် ပါပြီး ကိုယ်ထည့်ထားတဲ့ ပင်မဓာတ်ပုံ/Gallery link များ မပါနိုင်ပါ။
