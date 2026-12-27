@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <!--
-  TIP LAB mm E-Invitation Templates
-  © 2026 TIP LAB mm (https://tiplabmm.github.io)
-  Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
-  https://creativecommons.org/licenses/by-nc-sa/4.0/
-  Free for personal use. Commercial sale or paid-service use is NOT allowed.
-  The "TIP LAB mm" footer attribution must not be removed or hidden.
+  My eInvitation E-Invitation Templates
+  © 2026 My eInvitation (https://myeinvitation.github.io)
+  The "My eInvitation" footer attribution must not be removed or hidden.
 -->
 <html lang="my">
 <head>
@@ -56,6 +53,11 @@ textarea{min-height:96px;resize:vertical}
 .btn.ghost{background:transparent;color:#f3d98b;border:2px solid #c9a227}
 .status{min-height:1.8em;color:#9fd8a8;font-size:.92rem;text-align:center}
 .guest-note{color:#a7b4cc;font-size:.9rem;margin-bottom:.2rem}
+.guest-name-box{border:2px solid #c9a227;background:#1d3153;border-radius:16px;padding:1rem 1rem .9rem;margin:1rem 0 .4rem}
+.guest-name-box label{margin-top:0;color:#f3d98b;font-size:1.2rem}
+.guest-name-box input[type=text]{min-height:64px;font-size:1.2rem;border:2px solid #c9a227;background:#0d1b33}
+.guest-name-box .guest-live{color:#9fd8a8;font-weight:700;margin-top:.45rem;min-height:1.8em}
+.guest-name-box .hint{color:#becde6}
 .noacc-warn{background:#2a2110;border:1px solid #c9a227;border-radius:14px;padding:.8rem 1rem;color:#f3d98b;font-size:.92rem;margin:.7rem 0}
 details.advanced-method{border:1px solid #2a3d5c;border-radius:14px;padding:.8rem 1rem;margin-top:1.1rem}
 details.advanced-method summary{cursor:pointer;font-weight:700;color:#a7b4cc;min-height:48px;display:flex;align-items:center}
@@ -128,7 +130,7 @@ footer a{color:#f3d98b}
 <body>
 <header>
   <h1>💌 ဖိတ်စာ ပြင်ဆင်ရန် Editor</h1>
-  <p><a href="https://tiplabmm.github.io/security/" target="_blank" rel="noopener" style="display:inline-block;background:#16263f;color:#f3d98b;border:1px solid #c9a227;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700">🛡 TIP Lab Official — စစ်ဆေးရန်</a></p>
+  <p><a href="https://myeinvitation.github.io/#security" target="_blank" rel="noopener" style="display:inline-block;background:#5b2333;color:#f3d98b;border:1px solid #c9a227;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700">🛡 My eInvitation Official — စစ်ဆေးရန်</a></p>
   <p>Template ရွေးပါ → အချက်အလက် ဖြည့်ပါ → ကိုယ့် Google Drive / iCloud / Website က Public ဓာတ်ပုံ link ထည့်ပါ → Preview ကြည့်ပါ → Standalone HTML ထုတ်ပြီး ကိုယ့် Website/Hosting မှာ တင်ပါ → ရလာတဲ့ Public link နဲ့ QR ထုတ်ပါ။ ဖုန်းထဲက ဓာတ်ပုံ/MP3 တိုက်ရိုက် မတင်ရပါ။</p>
 </header>
 
@@ -245,8 +247,16 @@ footer a{color:#f3d98b}
       <p class="hint">၃။ ထုတ်ထားတဲ့ HTML ဖိုင်ကို ကိုယ့် Website / Hosting (ဥပမာ GitHub Pages) မှာ Upload တင်ပါ။ ဖိုင်ကို တိုက်ရိုက် ပို့ရင် iPhone မှာ ဖွင့်မရနိုင်လို့ Public link အဖြစ်ပဲ ပို့ပါ။</p>
       <label for="w-public-url">၄။ တင်ပြီးရလာတဲ့ Public link</label>
       <input type="url" id="w-public-url" placeholder="https://username.github.io/my-wedding/" style="min-height:56px">
-      <label for="w-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ် — QR/link မှာ အမည်ပါ ထည့်ပေးပါမယ်)</span></label>
-      <input type="text" id="w-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
+      <div class="guest-name-box">
+        <label for="w-guest-name">👤 ဧည့်သည်အမည် ဖြည့်ရန်</label>
+        <p class="hint">ဧည့်သည် တစ်ဦးချင်း ဖိတ်ရင် ဒီနေရာမှာ အမည် ရိုက်ထည့်ပါ။ QR card ပေါ်မှာ “လေးစားအပ်ပါသော … ထံသို့” ပေါ်ပြီး link မှာလည်း အမည် အလိုအလျောက် ပါသွားပါမယ်။ မဖြည့်လည်း ရပါတယ်။</p>
+        <input type="text" id="w-guest-name" maxlength="80" autocomplete="off" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု">
+        <p class="guest-live" id="w-guest-live" aria-live="polite"></p>
+      </div>
+      <label for="w-qr-event">QR card ပေါ်က ပွဲအမျိုးအစား <span class="hint">(အလွတ်ထားရင် ရွေးထားတဲ့ ပွဲအမျိုးအစား အလိုအလျောက် ပေါ်ပါမယ်)</span></label>
+      <input type="text" id="w-qr-event" placeholder="ဥပမာ — မင်္ဂလာဖိတ်စာ" style="min-height:56px">
+      <label for="w-qr-host">QR card ပေါ်က ပွဲရှင် အမည် <span class="hint">(အလွတ်ထားရင် အမည်အကွက်က အမည် အလိုအလျောက် ပေါ်ပါမယ်)</span></label>
+      <input type="text" id="w-qr-host" placeholder="ဥပမာ — မောင်အောင်အောင် နှင့် မမေမေ" style="min-height:56px">
       <div class="actions">
         <button type="button" class="btn" id="wzQrMakeBtn" style="min-height:60px;font-size:1.12rem">🔳 ၅။ Public link ဖြင့် QR ထုတ်ရန်</button>
         <button type="button" class="btn ghost" id="wzShareBtn" style="min-height:56px">📋 Messenger / Viber ပို့ရန် စာသား ကူးယူရန်</button>
@@ -254,10 +264,10 @@ footer a{color:#f3d98b}
       <label for="wz-public-out">ဧည့်သည်ဆီ ပို့မည့် link</label>
       <input type="text" id="wz-public-out" readonly placeholder="Public link ထည့်ပြီး QR ထုတ်ရင် ဒီမှာ ပေါ်လာပါမယ်" style="min-height:56px">
       <div style="text-align:center;margin:.8rem 0">
-        <canvas id="wzQrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
+        <canvas id="wzQrCanvas" width="1080" height="1620" style="width:280px;height:420px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
         <p class="hint" id="wzQrHint">Public link ထည့်ပြီး QR ထုတ်လိုက်ရင် ဒီနေရာမှာ QR ပေါ်လာပါမယ်။</p>
       </div>
-      <div class="actions"><button type="button" class="btn ghost" id="wzQrDownloadBtn" style="min-height:56px">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button></div>
+      <div class="actions"><button type="button" class="btn ghost" id="wzQrDownloadBtn" style="min-height:56px">⬇️ QR Card ပုံ (PNG) download ဆွဲရန်</button></div>
       <p class="status" id="wzNoAccStatus" role="status"></p>
     </div>
     <p class="wz-msg" id="wzMsg" role="alert"></p>
@@ -417,8 +427,16 @@ footer a{color:#f3d98b}
     <div class="actions"><button type="button" class="btn" id="downloadBtn2">⬇️ ၂။ Standalone HTML ဖိုင် ထုတ်ရန်</button></div>
     <label for="f-public-url">၄။ တင်ပြီးရလာတဲ့ Public link</label>
     <input type="url" id="f-public-url" placeholder="https://username.github.io/my-wedding/">
-    <label for="f-guest-name">ဧည့်သည် အမည် <span class="hint">(မဖြည့်လည်း ရပါတယ်)</span></label>
-    <input type="text" id="f-guest-name" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု" style="min-height:56px">
+    <div class="guest-name-box">
+      <label for="f-guest-name">👤 ဧည့်သည်အမည် ဖြည့်ရန်</label>
+      <p class="hint">ဧည့်သည် တစ်ဦးချင်း ဖိတ်ရင် ဒီနေရာမှာ အမည် ရိုက်ထည့်ပါ။ QR card ပေါ်မှာ “လေးစားအပ်ပါသော … ထံသို့” ပေါ်ပြီး link မှာလည်း အမည် အလိုအလျောက် ပါသွားပါမယ်။ မဖြည့်လည်း ရပါတယ်။</p>
+      <input type="text" id="f-guest-name" maxlength="80" autocomplete="off" placeholder="ဥပမာ — ဦးမောင်မောင် နှင့် မိသားစု">
+      <p class="guest-live" id="f-guest-live" aria-live="polite"></p>
+    </div>
+    <label for="f-qr-event">QR card ပေါ်က ပွဲအမျိုးအစား <span class="hint">(အလွတ်ထားရင် အလိုအလျောက်)</span></label>
+    <input type="text" id="f-qr-event" placeholder="ဥပမာ — မင်္ဂလာဖိတ်စာ" style="min-height:56px">
+    <label for="f-qr-host">QR card ပေါ်က ပွဲရှင် အမည် <span class="hint">(အလွတ်ထားရင် အလိုအလျောက်)</span></label>
+    <input type="text" id="f-qr-host" placeholder="ဥပမာ — မောင်အောင်အောင် နှင့် မမေမေ" style="min-height:56px">
     <div class="actions"><button type="button" class="btn" id="qrMakeBtn" style="min-height:60px">🔳 ၅။ Public link ဖြင့် QR ထုတ်ရန်</button></div>
     <label for="public-link-out">ဧည့်သည်ဆီ ပို့မည့် link</label>
     <input type="text" id="public-link-out" readonly placeholder="Public link ထည့်ပြီး QR ထုတ်ရင် ဒီမှာ ပေါ်လာပါမယ်" style="min-height:56px">
@@ -427,10 +445,10 @@ footer a{color:#f3d98b}
       <button type="button" class="btn ghost" id="publicShareBtn">💬 ပို့ရန် စာသား + Link ကူးယူရန်</button>
     </div>
     <div style="text-align:center;margin:.8rem 0">
-      <canvas id="qrCanvas" width="640" height="640" style="width:200px;height:200px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
+      <canvas id="qrCanvas" width="1080" height="1620" style="width:280px;height:420px;background:#fff;border:1px solid #d8dee9;border-radius:12px;display:none"></canvas>
       <p class="preview-note" id="qrHint">Public link ထည့်ပြီး QR ထုတ်လိုက်ရင် ဒီနေရာမှာ QR ပေါ်လာပါမယ်။</p>
     </div>
-    <div class="actions"><button type="button" class="btn ghost" id="qrDownloadBtn">⬇️ QR ပုံ (PNG) download ဆွဲရန်</button></div>
+    <div class="actions"><button type="button" class="btn ghost" id="qrDownloadBtn">⬇️ QR Card ပုံ (PNG) download ဆွဲရန်</button></div>
     <p class="status" id="qrStatus" role="status"></p>
     <p class="status" id="noAccStatus" role="status"></p>
   </form>
@@ -442,7 +460,7 @@ footer a{color:#f3d98b}
   </div>
 </div>
 
-<footer><p><a href="index.html">← Template အားလုံး ကြည့်ရန်</a> · TIP Lab — Work Smarter, Not Harder!</p><p style="margin-top:.6rem;font-size:.85rem;letter-spacing:.04em"><a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">TIP LAB mm</a> · <a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit">tiplabmm.github.io</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-NC-SA 4.0</a></p><p style="margin-top:.6rem;font-size:.85rem">အခမဲ့ ကိုယ်ပိုင်အသုံးပြုရန်သာ ဖြစ်ပြီး စီးပွားဖြစ် ရောင်းချခွင့် မရှိပါ။ အောက်ခြေ "TIP LAB mm" အမည်ကို ဖြုတ်ခြင်း/ဖျောက်ခြင်း မပြုရပါ။ (CC BY-NC-SA 4.0)</p>
+<footer><p><a href="index.html">← Template အားလုံး ကြည့်ရန်</a> · My eInvitation — မြန်မာ အွန်လိုင်း ဖိတ်စာ ဝန်ဆောင်မှု</p><p style="margin-top:.6rem;font-size:.7rem;letter-spacing:.02em;line-height:1.5"><a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">My eInvitation</a> · <a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit">myeinvitation.github.io</a></p><p style="margin-top:.5rem;font-size:.75rem">ဖိတ်စာအောက်ခြေရှိ "My eInvitation" အမည်နှင့် link ကို ဖြုတ်ခြင်း/ဖျောက်ခြင်း မပြုရပါ။</p>
 </footer>
 
 <script>
@@ -1959,10 +1977,8 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
 
   /* ===== Premium မင်္ဂလာ Design (စာအိတ်ဖွင့် + ဇာတ်လမ်း + အချိန်ဇယား + Dress code) ===== */
   const premium = !!design.premium;
-  const monoParts = String(names || '').split(/နှင့်|&|and/i).map(function(x){ return x.trim(); }).filter(Boolean);
-  const monogram = monoParts.length >= 2
-    ? (Array.from(monoParts[0])[0] || '') + ' ♥ ' + (Array.from(monoParts[1])[0] || '')
-    : (Array.from(names || title)[0] || '💌');
+  /* Envelope seal: heart icon only, no letters/text (owner 2026-12-27) */
+  const monogram = '♥';
   const storyItems = [
     ['💫 တွေ့ဆုံခြင်း', d.story1date, d.story1],
     ['💞 ချစ်သူဖြစ်ခြင်း', d.story2date, d.story2],
@@ -2011,7 +2027,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   '.envelope{position:relative;width:min(340px,86vw);margin:1.4rem auto;perspective:900px}\n' +
   '.env-body{position:relative;background:linear-gradient(160deg,var(--card),var(--bg));border:2px solid var(--gold);border-radius:14px;padding:2.6rem 1.2rem 2rem;box-shadow:0 18px 44px rgba(0,0,0,.18);overflow:hidden}\n' +
   '.env-flap{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,var(--gold-light),var(--card));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .9s ease;z-index:2;border-bottom:1px solid var(--gold)}\n' +
-  '.env-seal{position:relative;z-index:3;width:74px;height:74px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:opacity .5s ease,transform .5s ease}\n' +
+  '.env-seal{position:relative;z-index:3;width:74px;height:74px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:opacity .5s ease,transform .5s ease}\n' +
   '.env-letter{position:relative;z-index:1;margin-top:1rem;opacity:.0;transform:translateY(14px);transition:opacity .8s ease .35s,transform .8s ease .35s}\n' +
   '.envelope.open .env-flap{transform:rotateX(178deg)}\n' +
   '.envelope.open .env-seal{opacity:0;transform:scale(.6)}\n' +
@@ -2034,11 +2050,11 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       '  </div>\n</section>\n' : '';
   const galleryPics = Array.isArray(d.gallery) ? d.gallery.filter(Boolean).slice(0, 6) : [];
   const galleryHtml = galleryPics.length
-    ? '<section class="reveal">\n  <h2>📸 ဓာတ်ပုံများ</h2>\n  <div class="gallery">\n' +
+    ? '<section class="reveal gal-section">\n  <h2>📸 ဓာတ်ပုံများ</h2>\n  <div class="gallery" id="galleryTrack" aria-label="ဓာတ်ပုံများ — ဘေးသို့ ဆွဲပြီး ကြည့်ပါ">\n' +
       galleryPics.map(function(src, i){
-        return '    <button type="button" class="gal-item" data-gal="' + i + '"><img src="' + esc(src) + '" alt="ဓာတ်ပုံ ' + (i + 1) + '" loading="lazy"></button>';
+        return '    <figure class="gal-item"><button type="button" class="gal-btn" data-gal="' + i + '" aria-label="ဓာတ်ပုံ ' + (i + 1) + ' အကြီးကြည့်ရန်"><img src="' + esc(src) + '" alt="ဓာတ်ပုံ ' + (i + 1) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '"></button><figcaption>' + (i + 1) + ' / ' + galleryPics.length + '</figcaption></figure>';
       }).join('\n') +
-      '\n  </div>\n  <p class="muted">ပုံကို နှိပ်ပြီး အကြီး ကြည့်နိုင်ပါတယ်</p>\n</section>\n' +
+      '\n  </div>\n  <div class="gal-dots" aria-hidden="true">' + galleryPics.map(function(_, i){ return '<span class="gal-dot' + (i === 0 ? ' active' : '') + '"></span>'; }).join('') + '</div>\n  <p class="muted">👉 ဘေးသို့ ဆွဲပြီး ပုံများ ကြည့်ပါ · ပုံကို နှိပ်ရင် အပြည့်အဝ ကြည့်နိုင်ပါတယ်</p>\n</section>\n' +
       '<div id="lightbox" hidden><button type="button" id="lbClose" aria-label="ပိတ်ရန်">✕</button>' +
       '<button type="button" id="lbPrev" aria-label="ရှေ့ပုံ">‹</button><img id="lbImg" alt="ဓာတ်ပုံ အကြီး">' +
       '<button type="button" id="lbNext" aria-label="နောက်ပုံ">›</button><p id="lbCount"></p></div>\n' : '';
@@ -2055,7 +2071,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       '  <p class="muted">ပွဲမှာ ရိုက်ထားတဲ့ ပုံတွေကို ဒီ hashtag နဲ့ တင်ပေးပါ။ နှိပ်လိုက်ရင် ကူးယူပေးပါမယ်။</p>\n' +
       '  <button type="button" class="btn ghost" id="hashtagBtn">' + esc(hashtag) + '</button>\n' +
       '  <p class="muted" id="hashtagStatus"></p>\n</section>\n' : '';
-  const wishesKey = 'tiplab-wishes-' + (title + '|' + names).split('').reduce(function(a, ch){ return ((a * 31) + ch.charCodeAt(0)) >>> 0; }, 7).toString(36);
+  const wishesKey = 'myeinvitation-wishes-' + (title + '|' + names).split('').reduce(function(a, ch){ return ((a * 31) + ch.charCodeAt(0)) >>> 0; }, 7).toString(36);
   const wishesHtml = false && d.wishes
     ? '<section class="reveal">\n  <h2>💌 ဆုတောင်းစာ ရေးရန်</h2>\n' +
       '  <div class="card wish-form">\n' +
@@ -2075,9 +2091,17 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   '.tl-when{flex:0 0 7.5rem;font-weight:700;color:var(--accent)}.tl-what{flex:1}\n' +
   '.parents{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:560px;margin:1rem auto}\n' +
   '.parent-card{margin:0}.parent-card .big{font-size:1.12rem}\n' +
-  '.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;max-width:560px;margin:1rem auto}\n' +
-  '.gal-item{border:none;padding:0;background:none;cursor:pointer;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12)}\n' +
-  '.gal-item img{display:block;width:100%;height:180px;object-fit:cover}\n' +
+  '.gal-section{overflow:hidden}\n' +
+  '.gallery{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:.4rem max(1rem,calc(50% - 300px)) 1rem;margin:1rem auto;max-width:100%}\n' +
+  '.gallery::-webkit-scrollbar{display:none}\n' +
+  '.gal-item{flex:0 0 min(88vw,600px);scroll-snap-align:center;scroll-snap-stop:always;margin:0;position:relative;border-radius:calc(var(--radius) + 6px);overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.22);background:var(--card)}\n' +
+  '.gal-btn{display:block;width:100%;border:none;padding:0;background:none;cursor:pointer}\n' +
+  '.gal-item img{display:block;width:100%;height:min(72vh,640px);min-height:380px;object-fit:cover}\n' +
+  '.gal-item figcaption{position:absolute;right:.8rem;bottom:.8rem;background:rgba(0,0,0,.55);color:#fff;padding:.25rem .7rem;border-radius:999px;font-size:.9rem;font-weight:700}\n' +
+  '.gal-dots{display:flex;justify-content:center;gap:.45rem;margin:.2rem 0 .4rem}\n' +
+  '.gal-dot{width:9px;height:9px;border-radius:50%;background:var(--line);transition:all .25s ease}\n' +
+  '.gal-dot.active{width:26px;border-radius:999px;background:var(--accent)}\n' +
+  '@media (max-width:560px){.gal-item{flex-basis:92vw}.gal-item img{height:68vh;min-height:340px}}\n' +
   '#lightbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}\n' +
   '#lightbox[hidden]{display:none}\n' +
   '#lightbox img{max-width:92vw;max-height:84vh;border-radius:10px}\n' +
@@ -2099,11 +2123,13 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       "  var galImgs = Array.prototype.map.call(document.querySelectorAll('.gal-item img'), function(im){ return im.src; });\n" +
       "  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount'), cur = 0;\n" +
       "  function showLb(i){ cur = (i + galImgs.length) % galImgs.length; lbImg.src = galImgs[cur]; lbCount.textContent = (cur + 1) + ' / ' + galImgs.length; lb.hidden = false; }\n" +
-      "  document.querySelectorAll('.gal-item').forEach(function(b){ b.addEventListener('click', function(){ showLb(Number(b.dataset.gal)); }); });\n" +
+      "  document.querySelectorAll('.gal-btn').forEach(function(b){ b.addEventListener('click', function(){ showLb(Number(b.dataset.gal)); }); });\n" +
       "  document.getElementById('lbClose').addEventListener('click', function(){ lb.hidden = true; });\n" +
       "  document.getElementById('lbPrev').addEventListener('click', function(){ showLb(cur - 1); });\n" +
       "  document.getElementById('lbNext').addEventListener('click', function(){ showLb(cur + 1); });\n" +
       "  lb.addEventListener('click', function(e){ if(e.target === lb) lb.hidden = true; });\n" +
+      "  var track = document.getElementById('galleryTrack'), dots = document.querySelectorAll('.gal-dot');\n" +
+      "  if(track && dots.length){ var ticking = false; track.addEventListener('scroll', function(){ if(ticking) return; ticking = true; requestAnimationFrame(function(){ var items = track.querySelectorAll('.gal-item'), mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = 1e9; items.forEach(function(it, i){ var c = it.offsetLeft + it.offsetWidth / 2, dd = Math.abs(c - mid); if(dd < bestD){ bestD = dd; best = i; } }); dots.forEach(function(d, i){ d.classList.toggle('active', i === best); }); ticking = false; }); }, {passive:true}); }\n" +
       "  var touchX = null;\n" +
       "  lb.addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});\n" +
       "  lb.addEventListener('touchend', function(e){ if(touchX === null) return; var dx = e.changedTouches[0].clientX - touchX; if(Math.abs(dx) > 40) showLb(cur + (dx < 0 ? 1 : -1)); touchX = null; }, {passive:true});\n" +
@@ -2162,7 +2188,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   '.envelope{position:relative;width:min(340px,86vw);margin:1.4rem auto;perspective:900px}\n' +
   '.env-body{position:relative;background:linear-gradient(160deg,var(--card),var(--bg));border:2px solid var(--gold);border-radius:14px;padding:2.6rem 1.2rem 2rem;box-shadow:0 18px 44px rgba(0,0,0,.18);overflow:hidden}\n' +
   '.env-flap{position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,var(--gold-light),var(--card));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .9s ease;z-index:2;border-bottom:1px solid var(--gold)}\n' +
-  '.env-seal{position:relative;z-index:3;width:74px;height:74px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:opacity .5s ease,transform .5s ease}\n' +
+  '.env-seal{position:relative;z-index:3;width:74px;height:74px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-light),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.7rem;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:opacity .5s ease,transform .5s ease}\n' +
   '.env-letter{position:relative;z-index:1;margin-top:1rem;opacity:.0;transform:translateY(14px);transition:opacity .8s ease .35s,transform .8s ease .35s}\n' +
   '.envelope.open .env-flap{transform:rotateX(178deg)}\n' +
   '.envelope.open .env-seal{opacity:0;transform:scale(.6)}\n' +
@@ -2325,7 +2351,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
     ? '<header class="hero">\n' + heroText + heroImg + scrollHint + '</header>\n'
     : '<header class="hero">\n' + heroImg + heroText + scrollHint + '</header>\n';
 
-  return '<!DOCTYPE html>\n<!-- TIP LAB mm E-Invitation Template | (c) 2026 TIP LAB mm (https://tiplabmm.github.io) | CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ | Free for personal use; commercial use NOT allowed; keep the TIP LAB mm footer. -->\n<html lang="my">\n<head>\n<meta charset="UTF-8">\n' +
+  return '<!DOCTYPE html>\n<!-- My eInvitation E-Invitation Template | (c) 2026 My eInvitation (https://myeinvitation.github.io) | Keep the My eInvitation footer. -->\n<html lang="my">\n<head>\n<meta charset="UTF-8">\n' +
   '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
   '<title>' + esc(title) + (names ? ' — ' + esc(names) : '') + '</title>\n' +
   '<meta name="description" content="' + esc(title) + ' — အွန်လိုင်းဖိတ်စာ">\n' +
@@ -2386,7 +2412,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
     '  <p class="muted">အဆင်ပြေမပြေ ကြိုတင် အကြောင်းကြားပေးရင် ကျေးဇူးတင်ပါတယ်။</p>\n  ' +
     rsvpBtns + '\n</section>\n' : '') +
   hashtagHtml + wishesHtml + qrHtml +
-  '<footer>\n  <p class="divider">✦ ✦ ✦</p>\n  <p>ကြွရောက်ပေးမှုအတွက် ကျေးဇူးအထူးတင်ရှိပါသည် 🙏</p>\n  <p style="margin-top:.6rem;font-size:.85rem;letter-spacing:.04em"><a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">TIP LAB mm</a> · <a href="https://tiplabmm.github.io" target="_blank" rel="noopener" style="color:inherit">tiplabmm.github.io</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-NC-SA 4.0</a></p>\n</footer>\n' +
+  '<footer>\n  <p class="divider">✦ ✦ ✦</p>\n  <p>ကြွရောက်ပေးမှုအတွက် ကျေးဇူးအထူးတင်ရှိပါသည် 🙏</p>\n  <p style="margin-top:.6rem;font-size:.7rem;letter-spacing:.02em;line-height:1.5"><a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">My eInvitation</a> · <a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit">myeinvitation.github.io</a></p>\n</footer>\n' +
   '<script>\n' +
   'const EVENT_DATE = ' + jsonSafe(iso) + ';\n' +
   'const EVENT_TITLE = ' + jsonSafe(title + (names ? ' — ' + names : '')) + ';\n' +
@@ -2409,8 +2435,8 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   "document.getElementById('icsBtn').addEventListener('click', function(){\n" +
   '  const start = new Date(EVENT_DATE);\n' +
   '  const end = new Date(start.getTime() + EVENT_HOURS*36e5);\n' +
-  "  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TIP Lab//E-Invitation//MY',\n" +
-  "    'BEGIN:VEVENT','UID:'+Date.now()+'@tiplab','DTSTAMP:'+fmtICS(new Date()),\n" +
+  "  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My eInvitation//E-Invitation//MY',\n" +
+  "    'BEGIN:VEVENT','UID:'+Date.now()+'@myeinvitation','DTSTAMP:'+fmtICS(new Date()),\n" +
   "    'DTSTART:'+fmtICS(start),'DTEND:'+fmtICS(end),\n" +
   "    'SUMMARY:'+EVENT_TITLE,'LOCATION:'+EVENT_PLACE,'END:VEVENT','END:VCALENDAR'].join('\\r\\n');\n" +
   "  const a = document.createElement('a');\n" +
@@ -2674,6 +2700,18 @@ function makePublicQr(){
   return canvas;
 }
 
+function refreshGuestQr(){
+  const guest = (($('f-guest-name') && $('f-guest-name').value.trim()) || ($('w-guest-name') && $('w-guest-name').value.trim()) || '');
+  ['f-guest-live','w-guest-live'].forEach(function(id){
+    const el = $(id); if(!el) return;
+    el.textContent = guest ? ('✅ လေးစားအပ်ပါသော ' + guest + ' ထံသို့') : '';
+  });
+  const link = publicLinkWithGuest();
+  if(link){
+    ['public-link-out','wz-public-out'].forEach(function(id){ const el=$(id); if(el) el.value = link; });
+    if(typeof drawQr === 'function') drawQr();
+  }
+}
 let noAccGuestLinks = [];   /* [{name, link}] ဧည့်သည်အလိုက် ထုတ်ထားသော link များ */
 function noAccStr(v, max){ return typeof v === 'string' ? v.slice(0, max) : ''; }
 function noAccHttps(v, max){
@@ -2965,13 +3003,74 @@ function renderGalleryThumbs(){
 }
 
 /* ===== QR Code (editor ထဲမှာ offline ထုတ်မည်) ===== */
+const QR_EVENT_NAMES={wedding:'မင်္ဂလာဖိတ်စာ',birthday:'မွေးနေ့ဖိတ်စာ',party:'ပါတီဖိတ်စာ',graduation:'ဘွဲ့ရပွဲဖိတ်စာ',donation:'အလှူဖိတ်စာ',housewarming:'အိမ်သစ်ဖိတ်စာ',shop:'ဆိုင်သစ်ဖိတ်စာ'};
+function qrCardText(){
+  const ev=(($('f-qr-event')&&$('f-qr-event').value.trim())||($('w-qr-event')&&$('w-qr-event').value.trim())||QR_EVENT_NAMES[currentTemplate]||'ဖိတ်စာ');
+  const host=(($('f-qr-host')&&$('f-qr-host').value.trim())||($('w-qr-host')&&$('w-qr-host').value.trim())||readForm().names||'');
+  const guest=(($('f-guest-name')&&$('f-guest-name').value.trim())||($('w-guest-name')&&$('w-guest-name').value.trim())||'');
+  const d=readForm(); const dt=eventDateTime(d);
+  const dateTxt=dt?(myNum(dt.getDate())+'-'+myNum(dt.getMonth()+1)+'-'+myNum(dt.getFullYear())):'';
+  const dateVenue=[dateTxt,(d.venue||'').trim()].filter(Boolean).join(' \u2022 ');
+  return {event:ev,host:host,guest:guest,dateVenue:dateVenue};
+}
+function qrWrap(ctx,text,maxW){
+  const words=String(text||'').split(/\s+/).filter(Boolean); const lines=[]; let line='';
+  words.forEach(function(w){ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t; });
+  if(line)lines.push(line); return lines.slice(0,3);
+}
 function drawQrInto(canvas, qr){
-  const n = qr.getModuleCount(), quiet = 4, size = 640, cell = size / (n + quiet * 2);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = '#111111';
-  for(let r = 0; r < n; r++) for(let c = 0; c < n; c++)
-    if(qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+  /* 1080x1620 — အောက်ခြေ scan/date/venue စာသားတွေ မကွယ်အောင် အမြင့် ပိုထားသည် */
+  const W=1080, H=1620;
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#0a1630'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#c9a227'; ctx.lineWidth=4; ctx.beginPath(); ctx.roundRect(28,28,W-56,H-56,36); ctx.stroke();
+  ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(48,48,W-96,H-96,36); ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  const t=qrCardText();
+  /* စာကြောင်းများကို အရင်တိုင်းပြီး QR အရွယ်ကို ကျန်နေရာနှင့် ကိုက်အောင် ချိန်သည် */
+  const blocks=[];
+  const addBlock=function(text,font,color,lh,gapAfter){
+    if(!text)return; ctx.font=font;
+    const lines=qrWrap(ctx,text,900);
+    blocks.push({lines:lines,font:font,color:color,lh:lh,gapAfter:gapAfter||0});
+  };
+  addBlock(t.event,'bold 76px Pyidaungsu,"Noto Sans Myanmar",sans-serif','#f3d98b',96,18);
+  addBlock(t.host,'bold 56px Pyidaungsu,"Noto Sans Myanmar",sans-serif','#ffffff',76,22);
+  if(t.guest){
+    addBlock('လေးစားအပ်ပါသော','38px Pyidaungsu,"Noto Sans Myanmar",sans-serif','#becde6',52,0);
+    addBlock(t.guest,'bold 46px Pyidaungsu,"Noto Sans Myanmar",sans-serif','#ffffff',64,0);
+    addBlock('ထံသို့','38px Pyidaungsu,"Noto Sans Myanmar",sans-serif','#becde6',52,0);
+  }
+  const topH=blocks.reduce(function(a,b){return a+b.lines.length*b.lh+b.gapAfter;},0);
+  ctx.font='bold 40px Pyidaungsu,"Noto Sans Myanmar",sans-serif';
+  const scanLines=qrWrap(ctx,'QR ကို scan ဖတ်ပြီး ဖိတ်စာဖွင့်ပါ',900);
+  ctx.font='36px Pyidaungsu,"Noto Sans Myanmar",sans-serif';
+  const dvLines=t.dateVenue?qrWrap(ctx,t.dateVenue,900):[];
+  const bottomH=scanLines.length*58+(dvLines.length?10+dvLines.length*52:0);
+  const yStart=100, padTop=36, padBottom=40, bottomMargin=96;
+  let box=H-bottomMargin-bottomH-padBottom-(yStart+topH+padTop);
+  box=Math.max(380,Math.min(640,box));
+  const qrSize=box-60;
+  let y=yStart;
+  blocks.forEach(function(b){
+    ctx.font=b.font; ctx.fillStyle=b.color;
+    b.lines.forEach(function(line){ctx.fillText(line,W/2,y);y+=b.lh;});
+    y+=b.gapAfter;
+  });
+  const qrY=y+padTop;
+  ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.roundRect((W-box)/2,qrY,box,box,28); ctx.fill();
+  const n=qr.getModuleCount(),quiet=4,cell=qrSize/(n+quiet*2),x0=(W-qrSize)/2,y0=qrY+30;
+  ctx.fillStyle='#111111';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect(x0+(c+quiet)*cell,y0+(r+quiet)*cell,Math.ceil(cell),Math.ceil(cell));
+  y=qrY+box+padBottom;
+  ctx.font='bold 40px Pyidaungsu,"Noto Sans Myanmar",sans-serif'; ctx.fillStyle='#f3d98b';
+  scanLines.forEach(function(line){ctx.fillText(line,W/2,y);y+=58;});
+  if(dvLines.length){
+    y+=10;
+    ctx.font='36px Pyidaungsu,"Noto Sans Myanmar",sans-serif'; ctx.fillStyle='#becde6';
+    dvLines.forEach(function(line){ctx.fillText(line,W/2,y);y+=52;});
+  }
 }
 function drawQr(){
   const url = publicLinkWithGuest();
@@ -2998,9 +3097,9 @@ $('qrDownloadBtn').addEventListener('click', function(){
   if(!canvas){ $('qrStatus').textContent = 'အရင်ဆုံး Public link ထည့်ပြီး QR ထုတ်ပါ။'; return; }
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
-  a.download = 'invitation-qr.png';
+  a.download = 'invitation-qr-card.png';
   document.body.appendChild(a); a.click(); a.remove();
-  $('qrStatus').textContent = 'QR ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။';
+  $('qrStatus').textContent = 'QR Card ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။';
 });
 
 
@@ -3252,10 +3351,11 @@ $('wzShareBtn').addEventListener('click', function(){ $('shareBtn').click(); });
 $('wzQrMakeBtn').addEventListener('click', makePublicQr);
 $('qrMakeBtn').addEventListener('click', makePublicQr);
 $('downloadBtn2').addEventListener('click', function(){ $('downloadBtn').click(); });
-[['w-site-url','f-site-url'],['w-public-url','f-public-url'],['w-guest-name','f-guest-name']].forEach(function(pair){
-  $(pair[0]).addEventListener('input', function(){ $(pair[1]).value = this.value; updatePreview(); wzSave(); });
-  $(pair[1]).addEventListener('input', function(){ $(pair[0]).value = this.value; updatePreview(); wzSave(); });
+[['w-site-url','f-site-url'],['w-public-url','f-public-url'],['w-guest-name','f-guest-name'],['w-qr-event','f-qr-event'],['w-qr-host','f-qr-host']].forEach(function(pair){
+  $(pair[0]).addEventListener('input', function(){ $(pair[1]).value = this.value; updatePreview(); wzSave(); refreshGuestQr(); });
+  $(pair[1]).addEventListener('input', function(){ $(pair[0]).value = this.value; updatePreview(); wzSave(); refreshGuestQr(); });
 });
+refreshGuestQr();
 $('publicCopyBtn').addEventListener('click', async function(){
   const link = publicLinkWithGuest(); if(!link){ $('qrStatus').textContent='Public link အရင် ထည့်ပေးပါ။'; return; }
   makePublicQr();
@@ -3273,9 +3373,9 @@ $('wzQrDownloadBtn').addEventListener('click', function(){
   if(!canvas){ noAccSetStatus('အရင်ဆုံး Public link ထည့်ပြီး QR ထုတ်ပါ။'); return; }
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
-  a.download = 'invitation-qr.png';
+  a.download = 'invitation-qr-card.png';
   document.body.appendChild(a); a.click(); a.remove();
-  noAccSetStatus('QR ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။');
+  noAccSetStatus('QR Card ပုံ download ပြီးပါပြီ ✅ print ထုတ်ပြီး သုံးနိုင်ပါတယ်။');
 });
 function wzSetMode(mode){
   wzMode = mode;
@@ -3319,7 +3419,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
     syncPhotoUrls('advanced'); refreshAutoMusicName();
     wzStep = Math.min(WZ_TOTAL, Math.max(1, Number(saved.step) || 1));
     wzSetMode(saved.mode === 'advanced' ? 'advanced' : 'wizard');
-    updatePreview();
+    updatePreview(); refreshGuestQr();
   }catch(e){ wzSetMode('wizard'); }
 })();
 </script>
