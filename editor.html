@@ -59,6 +59,10 @@ textarea{min-height:96px;resize:vertical}
 .guest-name-box .guest-live{color:#9fd8a8;font-weight:700;margin-top:.45rem;min-height:1.8em}
 .guest-name-box .hint{color:#becde6}
 .noacc-warn{background:#2a2110;border:1px solid #c9a227;border-radius:14px;padding:.8rem 1rem;color:#f3d98b;font-size:.92rem;margin:.7rem 0}
+.photo-warn{background:#3a1414;border:2px solid #e05252;border-radius:16px;padding:1rem 1.1rem;margin:.9rem 0;color:#ffe3e3;line-height:1.85;text-align:left}
+.photo-warn strong{color:#fff}
+.photo-warn .pw-title{font-size:1.12rem;font-weight:800;color:#ffb4a2;margin-bottom:.35rem}
+.photo-warn ul{padding-left:1.35rem;margin:.45rem 0 0}
 details.advanced-method{border:1px solid #2a3d5c;border-radius:14px;padding:.8rem 1rem;margin-top:1.1rem}
 details.advanced-method summary{cursor:pointer;font-weight:700;color:#a7b4cc;min-height:48px;display:flex;align-items:center}
 .noacc-list{list-style:none;margin:.6rem 0;display:grid;gap:.5rem}
@@ -175,6 +179,25 @@ footer a{color:#f3d98b}
     <div class="wz-step" data-wz="6" hidden>
       <h2>ဓာတ်ပုံ Public Link ထည့်ပါ</h2>
       <p class="hint">ဖုန်းထဲက ပုံကို ဒီမှာ မတင်ရပါ။ ပုံကို ကိုယ့် Google Drive / iCloud / Website မှာ အရင်တင်ပြီး “link ရှိသူ အားလုံး ကြည့်နိုင်သည်” (Anyone with the link) ဖွင့်ထားတဲ့ Public link ကို ကူးထည့်ပါ။ Drive/iCloud မှာ မူရင်းဖိုင် backup သိမ်းထားနိုင်ပါတယ်။</p>
+      <div class="photo-warn" role="alert">
+        <div class="pw-title">⚠️ အရေးကြီး သတိပေးချက် — ဓာတ်ပုံ Link</div>
+        <strong>Google Drive / iCloud တွင် “Anyone with the link can view” ကို ဖွင့်ထားပါ။ ပုံဖိုင်ကို မဖျက်ပါနှင့်၊ Share Permission မပြောင်းပါနှင့်။</strong>
+        <ul>
+          <li>Public (Anyone with the link) မလုပ်ထားရင် ဖိတ်စာထဲမှာ ပုံ မပေါ်ပါ။</li>
+          <li>Google Drive မှာ တစ်ခါတစ်ရံ Download Limit ကြောင့် ပုံ ခေတ္တ မပေါ်နိုင်ပါတယ်။</li>
+          <li>iCloud Share Link အများစုက ပုံဖိုင် တိုက်ရိုက် Link မဟုတ်ဘဲ Preview Page ဖြစ်နိုင်လို့ ပုံ မပေါ်နိုင်ပါ။</li>
+          <li>ပုံဖိုင်ကို ဖျက်လိုက်ရင် သို့မဟုတ် Share Permission ပြောင်းလိုက်ရင် ဖိတ်စာထဲက ပုံ ပျောက်သွားပါမယ်။</li>
+        </ul>
+        <div style="margin-top:.6rem">
+          <strong>📌 အကြံပြုထားသော Link အစီအစဉ်</strong>
+          <ol style="margin:.3rem 0 0 1.3rem;line-height:1.9">
+            <li>🥇 <strong>အကောင်းဆုံး</strong> — ကိုယ်ပိုင် Website မှ .jpg / .png / .webp တိုက်ရိုက် Link (Direct Link)</li>
+            <li>🥈 <strong>ဒုတိယ</strong> — Google Drive Public Link (“Anyone with the link can view” ဖွင့်ထားရန်)</li>
+            <li>🥉 <strong>နောက်ဆုံး</strong> — iCloud Share Link (ပုံတိုက်ရိုက် Link မဟုတ်နိုင်လို့ မပေါ်ရင် Drive သို့မဟုတ် Website Link သုံးပါ)</li>
+          </ol>
+        </div>
+        <p style="margin-top:.5rem">Link ထည့်ပြီးတိုင်း <strong>“🖼️ ပုံ link စမ်းကြည့်ရန်”</strong> နှိပ်ပြီး ပုံ တကယ်ပေါ်တာ သေချာမှ ရှေ့ဆက်ပါ။ မပေါ်ရင် Drive သို့မဟုတ် ကိုယ့် Website က တိုက်ရိုက် ပုံ Link ကို သုံးပါ။</p>
+      </div>
       <label for="w-photo-url">ပင်မဓာတ်ပုံ Public link</label>
       <input type="url" id="w-photo-url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" style="min-height:56px">
       <label for="w-gallery-urls">Gallery ပုံ link များ <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၅ ပုံ — မထည့်ရင် မပေါ်ပါ)</span></label>
@@ -391,6 +414,25 @@ footer a{color:#f3d98b}
     <input type="text" id="f-dressnote">
 
     <h2 style="margin-top:1.3rem">၃။ ဓာတ်ပုံ Public Link ထည့်ပါ</h2>
+      <div class="photo-warn" role="alert">
+        <div class="pw-title">⚠️ အရေးကြီး သတိပေးချက် — ဓာတ်ပုံ Link</div>
+        <strong>Google Drive / iCloud တွင် “Anyone with the link can view” ကို ဖွင့်ထားပါ။ ပုံဖိုင်ကို မဖျက်ပါနှင့်၊ Share Permission မပြောင်းပါနှင့်။</strong>
+        <ul>
+          <li>Public (Anyone with the link) မလုပ်ထားရင် ဖိတ်စာထဲမှာ ပုံ မပေါ်ပါ။</li>
+          <li>Google Drive မှာ တစ်ခါတစ်ရံ Download Limit ကြောင့် ပုံ ခေတ္တ မပေါ်နိုင်ပါတယ်။</li>
+          <li>iCloud Share Link အများစုက ပုံဖိုင် တိုက်ရိုက် Link မဟုတ်ဘဲ Preview Page ဖြစ်နိုင်လို့ ပုံ မပေါ်နိုင်ပါ။</li>
+          <li>ပုံဖိုင်ကို ဖျက်လိုက်ရင် သို့မဟုတ် Share Permission ပြောင်းလိုက်ရင် ဖိတ်စာထဲက ပုံ ပျောက်သွားပါမယ်။</li>
+        </ul>
+        <div style="margin-top:.6rem">
+          <strong>📌 အကြံပြုထားသော Link အစီအစဉ်</strong>
+          <ol style="margin:.3rem 0 0 1.3rem;line-height:1.9">
+            <li>🥇 <strong>အကောင်းဆုံး</strong> — ကိုယ်ပိုင် Website မှ .jpg / .png / .webp တိုက်ရိုက် Link (Direct Link)</li>
+            <li>🥈 <strong>ဒုတိယ</strong> — Google Drive Public Link (“Anyone with the link can view” ဖွင့်ထားရန်)</li>
+            <li>🥉 <strong>နောက်ဆုံး</strong> — iCloud Share Link (ပုံတိုက်ရိုက် Link မဟုတ်နိုင်လို့ မပေါ်ရင် Drive သို့မဟုတ် Website Link သုံးပါ)</li>
+          </ol>
+        </div>
+        <p style="margin-top:.5rem">Link ထည့်ပြီးတိုင်း <strong>“🖼️ ပုံ link စမ်းကြည့်ရန်”</strong> နှိပ်ပြီး ပုံ တကယ်ပေါ်တာ သေချာမှ ရှေ့ဆက်ပါ။ မပေါ်ရင် Drive သို့မဟုတ် ကိုယ့် Website က တိုက်ရိုက် ပုံ Link ကို သုံးပါ။</p>
+      </div>
     <div class="photo-box">
       <img id="photoPreview" src="images/wedding.webp" alt="ဖိတ်စာ ဓာတ်ပုံ နမူနာ">
       <label for="f-photo-url">ပင်မဓာတ်ပုံ Public link <span class="hint">(Google Drive / iCloud / ကိုယ့် Website — “link ရှိသူ အားလုံး” ဖွင့်ထားရန်)</span></label>
