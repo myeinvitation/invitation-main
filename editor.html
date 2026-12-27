@@ -46,7 +46,6 @@ textarea{min-height:96px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .photo-box{border:2px dashed #2a3d5c;border-radius:14px;padding:1rem;text-align:center;margin-top:.3rem}
 .photo-box img{max-width:100%;max-height:190px;border-radius:12px;display:block;margin:0 auto .7rem;object-fit:cover}
-.photo-box input[type=file]{max-width:100%;color:#a7b4cc;font-family:inherit}
 .actions{display:grid;gap:.7rem;margin-top:1.4rem}
 .btn{font-family:inherit;font-size:1.02rem;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:.85rem 1.4rem;background:#c9a227;color:#1a1405;transition:transform .15s,opacity .15s}
 .btn:hover{transform:translateY(-2px);opacity:.94}
@@ -118,6 +117,13 @@ footer a{color:#f3d98b}
 .wz-photo-card.main{border-color:#c9a227}
 .wz-photo-card img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block}
 .wz-photo-card button{font-family:inherit;min-height:48px;width:100%;margin-top:.45rem;border-radius:999px;border:2px solid #c9a227;background:transparent;color:#f3d98b;cursor:pointer;font-size:.95rem}
+.photo-url-status{font-size:.88rem;font-weight:700;line-height:1.6;margin-top:.35rem}
+.photo-url-status.is-ok{color:#9fd8a8}
+.photo-url-status.is-bad{color:#ffb4a2}
+.photo-url-status.is-checking{color:#f3d98b}
+.photo-url-status.is-idle{color:#a7b4cc}
+#mainPhotoUrlStatus{text-align:center;margin:.2rem 0 .6rem}
+.gallery-thumb-status{width:76px;overflow-wrap:anywhere}
 .wz-mini{height:54px;border-radius:10px;background:linear-gradient(160deg,#1d3153,#0d1b33);position:relative;overflow:hidden;margin-bottom:.45rem;font-size:1.6rem;display:flex;align-items:center;justify-content:center}
 .wz-mini i{position:absolute;top:-8px;font-style:normal;animation:wzfall 2.6s linear infinite}
 .wz-mini i:nth-child(2){left:22%;animation-delay:.7s}.wz-mini i:nth-child(3){left:55%;animation-delay:1.3s}.wz-mini i:nth-child(4){left:80%;animation-delay:.3s}
@@ -135,7 +141,7 @@ footer a{color:#f3d98b}
 <header>
   <h1>💌 ဖိတ်စာ ပြင်ဆင်ရန် Editor</h1>
   <p><a href="https://myeinvitation.github.io/#security" target="_blank" rel="noopener" style="display:inline-block;background:#5b2333;color:#f3d98b;border:1px solid #c9a227;border-radius:999px;padding:.35rem .9rem;text-decoration:none;font-weight:700">🛡 My eInvitation Official — စစ်ဆေးရန်</a></p>
-  <p>Template ရွေးပါ → အချက်အလက် ဖြည့်ပါ → ကိုယ့် Google Drive / iCloud / Website က Public ဓာတ်ပုံ link ထည့်ပါ → Preview ကြည့်ပါ → Standalone HTML ထုတ်ပြီး ကိုယ့် Website/Hosting မှာ တင်ပါ → ရလာတဲ့ Public link နဲ့ QR ထုတ်ပါ။ ဖုန်းထဲက ဓာတ်ပုံ/MP3 တိုက်ရိုက် မတင်ရပါ။</p>
+  <p>Template ရွေးပါ → အချက်အလက် ဖြည့်ပါ → ကိုယ့် Google Drive / iCloud / Website က Public ဓာတ်ပုံ link ထည့်ပါ → Preview ကြည့်ပါ → ဖိတ်စာ HTML ဖိုင် ထုတ်ပြီး ကိုယ့် Website/Hosting မှာ တင်ပါ → ရလာတဲ့ Public link နဲ့ QR ထုတ်ပါ။ ဖုန်းထဲက ဓာတ်ပုံ/MP3 တိုက်ရိုက် မတင်ရပါ။</p>
 </header>
 
 
@@ -259,15 +265,17 @@ footer a{color:#f3d98b}
     <div class="wz-step" data-wz="13" hidden>
       <h2>ပြီးပါပြီ 🎉</h2><p class="hint">အပေါ်က နမူနာပုံကို ကြည့်ပါ။ ကောင်းရင် အောက်က ခလုတ်တွေနဲ့ ဖိတ်စာဖိုင် ဒေါင်းလုဒ် ဆွဲပါ၊ link ထုတ်ပါ။</p>
       <div class="wz-summary" id="wzSummary"></div>
-      <p class="hint" style="margin-top:.8rem">ဖိတ်စာထဲမှာ ⏳ Countdown၊ 🗺️ Google Maps၊ 📞 RSVP၊ 📅 Calendar (.ics) တို့ ပါပါမယ်။ အောက်က အဆင့်တွေအတိုင်း ကိုယ့် Website မှာ တင်ပြီး Public link နဲ့ QR ထုတ်ပါ။</p>
+      <p class="hint" style="margin-top:.8rem">ဖိတ်စာထဲမှာ ⏳ Countdown၊ 🗺️ Google Maps၊ 📞 RSVP၊ 📅 Calendar (.ics) တို့ ပါပါမယ်။ အောက်မှာ အစီအစဉ်အတိုင်း လုပ်ပါ — <strong>၁) HTML download ဆွဲပြီး Drive / iCloud မှာ သိမ်း၊ ၂) Hosting မှာ Upload၊ ၃) Public link ပြန်ထည့်၊ ၄) QR ထုတ်။</strong> HTML ဖိုင်ကို တိုက်ရိုက် မပို့ပါနှင့် — Public link ပဲ ပို့ပါ။</p>
       <p class="hint" style="margin-top:.8rem">ပြင်ချင်တဲ့ အပိုင်းကို နှိပ်ပါ —</p>
       <div class="wz-chips" id="wzEditChips"></div>
-      <label for="w-site-url">၁။ ကိုယ့် Website မှာ တင်မည့် URL <span class="hint">(ဥပမာ https://username.github.io/my-wedding/ — QR ကို ဖိတ်စာထဲ ထည့်ပေးဖို့ပါ၊ မသိသေးရင် အလွတ်ထားနိုင်ပါတယ်)</span></label>
+      <label for="w-site-url">တင်မည့် URL ကြိုသိရင် ထည့်ထားနိုင်ပါတယ် <span class="hint">(မဖြစ်မနေ မဟုတ်ပါ — ဖိတ်စာထဲ QR ထည့်ပေးဖို့သာ ဖြစ်ပြီး မသိသေးရင် အလွတ်ထားပါ)</span></label>
       <input type="url" id="w-site-url" placeholder="https://username.github.io/my-wedding/" style="min-height:56px">
       <div class="actions">
-        <button type="button" class="btn" id="wzDownloadBtn" style="min-height:60px;font-size:1.12rem">⬇️ ၂။ Standalone HTML ဖိုင် ထုတ်ရန်</button>
+        <button type="button" class="btn" id="wzDownloadBtn" style="min-height:60px;font-size:1.12rem">⬇️ ၁။ HTML ဖိုင် download ဆွဲရန်</button>
       </div>
-      <p class="hint">၃။ ထုတ်ထားတဲ့ HTML ဖိုင်ကို ကိုယ့် Website / Hosting (ဥပမာ GitHub Pages) မှာ Upload တင်ပါ။ ဖိုင်ကို တိုက်ရိုက် ပို့ရင် iPhone မှာ ဖွင့်မရနိုင်လို့ Public link အဖြစ်ပဲ ပို့ပါ။</p>
+      <p class="hint">💾 download ကျလာတဲ့ HTML ဖိုင်ကို ကိုယ့် <strong>Google Drive / iCloud</strong> မှာ backup အဖြစ် အရင် သိမ်းထားပါ။ ပြီးမှ အဲဒီဖိုင်ကိုပဲ နောက်အဆင့်မှာ Hosting သို့ Upload တင်ရပါမယ်။</p>
+      <p class="hint">ℹ️ ဒီ HTML ဖိုင်ထဲမှာ စာသား၊ Design နှင့် တီးလုံး code ပါပါတယ်။ ဓာတ်ပုံကတော့ ဖိုင်ထဲ မပါဘဲ ကိုယ်ထည့်ထားတဲ့ Google Drive / iCloud / Website Public link ကနေ ဖွင့်ပြတာဖြစ်လို့ အဲဒီ link ပျက်/ပိတ်သွားရင် ပုံ မပေါ်နိုင်ပါ။</p>
+      <p class="hint"><strong>၂။ Hosting မှာ Upload တင်ပါ</strong> — Drive / iCloud မှာ သိမ်းထားတဲ့ HTML ဖိုင်ကို ကိုယ့် Website / Hosting မှာ Upload တင်ပါ။ Hosting မရှိသေးရင် အောက်က GitHub ဥပမာအတိုင်း အခမဲ့ တင်နိုင်ပါတယ်။</p>
       <details class="advanced-method" style="margin:.8rem 0">
         <summary>🐙 ဥပမာ — GitHub (အခမဲ့) ဖြင့် တင်ပြီး link ယူနည်း</summary>
         <p class="hint" style="margin-top:.6rem">ကိုယ့် Website/Hosting မရှိသေးရင် GitHub Pages ကို အခမဲ့ ဥပမာအဖြစ် သုံးနိုင်ပါတယ်။</p>
@@ -277,11 +285,11 @@ footer a{color:#f3d98b}
           <li><strong>Add file → Upload files</strong> နှိပ်ပြီး အပေါ်က ထုတ်ထားတဲ့ HTML ဖိုင်ကို တင်ပါ။ ဖိုင်အမည်ကို <strong>index.html</strong> လို့ အတိအကျ ပြောင်းထားရပါမယ် (ဥပမာ wedding-01-invitation.html ဆိုရင် index.html လို့ အမည်ပြောင်းပြီးမှ တင်ပါ)။ ပြီးရင် <strong>Commit changes</strong> နှိပ်ပါ။</li>
           <li>Repository ရဲ့ <strong>Settings → Pages</strong> ကို သွားပါ → Source မှာ <strong>Deploy from a branch</strong>၊ Branch မှာ <strong>main / (root)</strong> ရွေးပြီး <strong>Save</strong> နှိပ်ပါ။</li>
           <li>၁–၂ မိနစ် စောင့်ပါ။ ရလာမည့် link ပုံစံက — <strong>https://username.github.io/my-wedding/</strong> (username နေရာမှာ ကိုယ့် GitHub username၊ my-wedding နေရာမှာ ကိုယ် ပေးထားတဲ့ repository အမည် ဖြစ်ပါမယ်)။</li>
-          <li>အဲဒီ link ကို ဖုန်းမှာ အရင် ဖွင့်စမ်းပါ။ ဖိတ်စာ ပွင့်ရင် link ကို ကူးပြီး အပေါ်က <strong>၄။ တင်ပြီးရလာတဲ့ Public link</strong> အကွက်မှာ ထည့်ပါ → <strong>၅။ Public link ဖြင့် QR ထုတ်ရန်</strong> နှိပ်ပါ။</li>
+          <li>အဲဒီ link ကို ဖုန်းမှာ အရင် ဖွင့်စမ်းပါ။ ဖိတ်စာ ပွင့်ရင် link ကို ကူးပြီး အောက်က <strong>၃။ တင်ပြီးရလာတဲ့ Public link</strong> အကွက်မှာ ထည့်ပါ → <strong>၄။ Public link ဖြင့် QR ထုတ်ရန်</strong> နှိပ်ပါ။</li>
         </ol>
         <p class="hint">⚠️ Public repository ဖြစ်လို့ link ရှိသူ အားလုံး ဖိတ်စာကို ကြည့်နိုင်ပါတယ် — မပြချင်တဲ့ ကိုယ်ရေး အချက်အလက် မထည့်ပါနှင့်။ ပြင်ချင်ရင် HTML အသစ် ထုတ်ပြီး <strong>index.html</strong> အမည်တူ အစားထိုး ပြန်တင်ပါ — link နဲ့ QR က အရင်အတိုင်း ဆက်သုံးရပါတယ်။ ကိုယ့် Website/Hosting ရှိပြီးသားဆိုရင် GitHub မလိုပါ — index.html ကို အဲဒီမှာ တင်ပြီး ရလာတဲ့ link ကိုပဲ သုံးပါ။</p>
       </details>
-      <label for="w-public-url">၄။ တင်ပြီးရလာတဲ့ Public link</label>
+      <label for="w-public-url">၃။ တင်ပြီးရလာတဲ့ Public link ကို ဒီမှာ ပြန်ထည့်ပါ <span class="hint">(ဖုန်းမှာ အရင် ဖွင့်စမ်းပြီး ဖိတ်စာ ပွင့်မှ ထည့်ပါ)</span></label>
       <input type="url" id="w-public-url" placeholder="https://username.github.io/my-wedding/" style="min-height:56px">
       <div class="guest-name-box">
         <label for="w-guest-name">👤 ဧည့်သည်အမည် ဖြည့်ရန်</label>
@@ -294,7 +302,7 @@ footer a{color:#f3d98b}
       <label for="w-qr-host">QR card ပေါ်က ပွဲရှင် အမည် <span class="hint">(အလွတ်ထားရင် အမည်အကွက်က အမည် အလိုအလျောက် ပေါ်ပါမယ်)</span></label>
       <input type="text" id="w-qr-host" placeholder="ဥပမာ — မောင်အောင်အောင် နှင့် မမေမေ" style="min-height:56px">
       <div class="actions">
-        <button type="button" class="btn" id="wzQrMakeBtn" style="min-height:60px;font-size:1.12rem">🔳 ၅။ Public link ဖြင့် QR ထုတ်ရန်</button>
+        <button type="button" class="btn" id="wzQrMakeBtn" style="min-height:60px;font-size:1.12rem">🔳 ၄။ Public link ဖြင့် QR ထုတ်ရန်</button>
       </div>
       <label for="wz-public-out">ဧည့်သည်ဆီ ပို့မည့် link</label>
       <input type="text" id="wz-public-out" readonly placeholder="Public link ထည့်ပြီး QR ထုတ်ရင် ဒီမှာ ပေါ်လာပါမယ်" style="min-height:56px">
@@ -435,13 +443,14 @@ footer a{color:#f3d98b}
       </div>
     <div class="photo-box">
       <img id="photoPreview" src="images/wedding.webp" alt="ဖိတ်စာ ဓာတ်ပုံ နမူနာ">
+      <p class="photo-url-status is-idle" id="mainPhotoUrlStatus" role="status">⚪ ပင်မပုံ link မထည့်ရသေးပါ — နမူနာပုံ သုံးပါမယ်</p>
       <label for="f-photo-url">ပင်မဓာတ်ပုံ Public link <span class="hint">(Google Drive / iCloud / ကိုယ့် Website — “link ရှိသူ အားလုံး” ဖွင့်ထားရန်)</span></label>
       <input type="url" id="f-photo-url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing">
       <label for="f-gallery-urls">Gallery ပုံ link များ <span class="hint">(တစ်ကြောင်းကို link တစ်ခု၊ အများဆုံး ၅ ပုံ)</span></label>
       <textarea id="f-gallery-urls" rows="4" placeholder="https://...&#10;https://..."></textarea>
       <div class="actions"><button type="button" class="btn ghost" id="photoTestBtn">🖼️ ပုံ link စမ်းကြည့်ရန်</button></div>
       <p class="status" id="photoStatus" role="status"></p>
-      <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
+      <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem;align-items:flex-start"></div>
       <p class="preview-note">ဖုန်းထဲက ပုံ တိုက်ရိုက် မတင်ရပါ။ ပုံကို Drive/iCloud/Website မှာ တင်ပြီး Public link ပဲ ထည့်ပါ — HTML ဖိုင်ထဲမှာ link ပဲ ပါလို့ ဖိုင် သေးပြီး iPhone မှာလည်း Public link ကနေ ဖွင့်ရပါမယ်။ iCloud share link မပေါ်ရင် Drive/Website တိုက်ရိုက် link သုံးပါ။</p>
     </div>
     <h2 style="margin-top:1.3rem">၄။ နောက်ခံ တီးလုံး (ပွဲအမျိုးအစားအလိုက် အလိုအလျောက် 🎵)</h2>
@@ -476,7 +485,18 @@ footer a{color:#f3d98b}
     </div>
 
     <h2 style="margin-top:1.3rem">၅။ ကိုယ့် Website မှာ တင်ပြီး QR ထုတ်ရန်</h2>
-    <p class="guest-note">အဆင့်ဆင့် လုပ်ပါ — ၁) တင်မည့် URL ထည့်၊ ၂) Standalone HTML ထုတ်၊ ၃) ကိုယ့် Website/Hosting မှာ Upload၊ ၄) ရလာတဲ့ Public link ပြန်ထည့်၊ ၅) QR ထုတ်။ HTML ဖိုင်ကို တိုက်ရိုက် မပို့ပါနှင့် (iPhone မှာ ဖွင့်မရနိုင်ပါ) — Public link ပဲ ပို့ပါ။</p>
+    <p class="guest-note"><strong>အစီအစဉ်က ဒီလိုပါ —</strong><br>
+    ၁။ HTML ဖိုင် download ဆွဲပြီး ကိုယ့် Google Drive / iCloud မှာ backup သိမ်းပါ။<br>
+    ၂။ အဲဒီဖိုင်ကို ကိုယ့် Website / Hosting မှာ Upload တင်ပါ။<br>
+    ၃။ ရလာတဲ့ Public link ကို အောက်မှာ ပြန်ထည့်ပြီး ဖွင့်စမ်းပါ။<br>
+    ၄။ QR ထုတ်ပြီး link / QR ကို ဧည့်သည်ဆီ ပို့ပါ။<br>
+    HTML ဖိုင်ကို တိုက်ရိုက် မပို့ပါနှင့် — iPhone မှာ ဖွင့်မရနိုင်ပါ။ Public link ပဲ ပို့ပါ။</p>
+    <label for="f-site-url">တင်မည့် URL ကြိုသိရင် ထည့်ထားနိုင်ပါတယ် <span class="hint">(မဖြစ်မနေ မဟုတ်ပါ — ဖိတ်စာထဲ QR ထည့်ပေးဖို့သာ ဖြစ်ပြီး မသိသေးရင် အလွတ်ထားပါ)</span></label>
+    <input type="url" id="f-site-url" placeholder="https://username.github.io/my-wedding/">
+    <div class="actions"><button type="button" class="btn" id="downloadBtn2">⬇️ ၁။ HTML ဖိုင် download ဆွဲရန်</button></div>
+    <p class="hint">💾 download ကျလာတဲ့ HTML ဖိုင်ကို ကိုယ့် <strong>Google Drive / iCloud</strong> မှာ backup အဖြစ် အရင် သိမ်းထားပါ။ ပြီးမှ အဲဒီဖိုင်ကိုပဲ နောက်အဆင့်မှာ Hosting သို့ Upload တင်ရပါမယ်။</p>
+    <p class="hint">ℹ️ ဒီ HTML ဖိုင်ထဲမှာ စာသား၊ Design နှင့် တီးလုံး code ပါပါတယ်။ ဓာတ်ပုံကတော့ ဖိုင်ထဲ မပါဘဲ ကိုယ်ထည့်ထားတဲ့ Google Drive / iCloud / Website Public link ကနေ ဖွင့်ပြတာဖြစ်လို့ အဲဒီ link ပျက်/ပိတ်သွားရင် ပုံ မပေါ်နိုင်ပါ။</p>
+    <p class="hint"><strong>၂။ Hosting မှာ Upload တင်ပါ</strong> — Drive / iCloud မှာ သိမ်းထားတဲ့ HTML ဖိုင်ကို ကိုယ့် Website / Hosting မှာ Upload တင်ပါ။ Hosting မရှိသေးရင် အောက်က GitHub ဥပမာအတိုင်း အခမဲ့ တင်နိုင်ပါတယ်။</p>
       <details class="advanced-method" style="margin:.8rem 0">
         <summary>🐙 ဥပမာ — GitHub (အခမဲ့) ဖြင့် တင်ပြီး link ယူနည်း</summary>
         <p class="hint" style="margin-top:.6rem">ကိုယ့် Website/Hosting မရှိသေးရင် GitHub Pages ကို အခမဲ့ ဥပမာအဖြစ် သုံးနိုင်ပါတယ်။</p>
@@ -486,14 +506,11 @@ footer a{color:#f3d98b}
           <li><strong>Add file → Upload files</strong> နှိပ်ပြီး အပေါ်က ထုတ်ထားတဲ့ HTML ဖိုင်ကို တင်ပါ။ ဖိုင်အမည်ကို <strong>index.html</strong> လို့ အတိအကျ ပြောင်းထားရပါမယ် (ဥပမာ wedding-01-invitation.html ဆိုရင် index.html လို့ အမည်ပြောင်းပြီးမှ တင်ပါ)။ ပြီးရင် <strong>Commit changes</strong> နှိပ်ပါ။</li>
           <li>Repository ရဲ့ <strong>Settings → Pages</strong> ကို သွားပါ → Source မှာ <strong>Deploy from a branch</strong>၊ Branch မှာ <strong>main / (root)</strong> ရွေးပြီး <strong>Save</strong> နှိပ်ပါ။</li>
           <li>၁–၂ မိနစ် စောင့်ပါ။ ရလာမည့် link ပုံစံက — <strong>https://username.github.io/my-wedding/</strong> (username နေရာမှာ ကိုယ့် GitHub username၊ my-wedding နေရာမှာ ကိုယ် ပေးထားတဲ့ repository အမည် ဖြစ်ပါမယ်)။</li>
-          <li>အဲဒီ link ကို ဖုန်းမှာ အရင် ဖွင့်စမ်းပါ။ ဖိတ်စာ ပွင့်ရင် link ကို ကူးပြီး အပေါ်က <strong>၄။ တင်ပြီးရလာတဲ့ Public link</strong> အကွက်မှာ ထည့်ပါ → <strong>၅။ Public link ဖြင့် QR ထုတ်ရန်</strong> နှိပ်ပါ။</li>
+          <li>အဲဒီ link ကို ဖုန်းမှာ အရင် ဖွင့်စမ်းပါ။ ဖိတ်စာ ပွင့်ရင် link ကို ကူးပြီး အောက်က <strong>၃။ တင်ပြီးရလာတဲ့ Public link</strong> အကွက်မှာ ထည့်ပါ → <strong>၄။ Public link ဖြင့် QR ထုတ်ရန်</strong> နှိပ်ပါ။</li>
         </ol>
         <p class="hint">⚠️ Public repository ဖြစ်လို့ link ရှိသူ အားလုံး ဖိတ်စာကို ကြည့်နိုင်ပါတယ် — မပြချင်တဲ့ ကိုယ်ရေး အချက်အလက် မထည့်ပါနှင့်။ ပြင်ချင်ရင် HTML အသစ် ထုတ်ပြီး <strong>index.html</strong> အမည်တူ အစားထိုး ပြန်တင်ပါ — link နဲ့ QR က အရင်အတိုင်း ဆက်သုံးရပါတယ်။ ကိုယ့် Website/Hosting ရှိပြီးသားဆိုရင် GitHub မလိုပါ — index.html ကို အဲဒီမှာ တင်ပြီး ရလာတဲ့ link ကိုပဲ သုံးပါ။</p>
       </details>
-    <label for="f-site-url">၁။ ကိုယ့် Website မှာ တင်မည့် URL <span class="hint">(QR ကို ဖိတ်စာထဲ ထည့်ပေးဖို့ — မသိသေးရင် အလွတ်ထားနိုင်ပါတယ်)</span></label>
-    <input type="url" id="f-site-url" placeholder="https://username.github.io/my-wedding/">
-    <div class="actions"><button type="button" class="btn" id="downloadBtn2">⬇️ ၂။ Standalone HTML ဖိုင် ထုတ်ရန်</button></div>
-    <label for="f-public-url">၄။ တင်ပြီးရလာတဲ့ Public link</label>
+    <label for="f-public-url">၃။ တင်ပြီးရလာတဲ့ Public link ကို ဒီမှာ ပြန်ထည့်ပါ <span class="hint">(ဖုန်းမှာ အရင် ဖွင့်စမ်းပြီး ဖိတ်စာ ပွင့်မှ ထည့်ပါ)</span></label>
     <input type="url" id="f-public-url" placeholder="https://username.github.io/my-wedding/">
     <div class="guest-name-box">
       <label for="f-guest-name">👤 ဧည့်သည်အမည် ဖြည့်ရန်</label>
@@ -505,7 +522,7 @@ footer a{color:#f3d98b}
     <input type="text" id="f-qr-event" placeholder="ဥပမာ — မင်္ဂလာဖိတ်စာ" style="min-height:56px">
     <label for="f-qr-host">QR card ပေါ်က ပွဲရှင် အမည် <span class="hint">(အလွတ်ထားရင် အလိုအလျောက်)</span></label>
     <input type="text" id="f-qr-host" placeholder="ဥပမာ — မောင်အောင်အောင် နှင့် မမေမေ" style="min-height:56px">
-    <div class="actions"><button type="button" class="btn" id="qrMakeBtn" style="min-height:60px">🔳 ၅။ Public link ဖြင့် QR ထုတ်ရန်</button></div>
+    <div class="actions"><button type="button" class="btn" id="qrMakeBtn" style="min-height:60px">🔳 ၄။ Public link ဖြင့် QR ထုတ်ရန်</button></div>
     <label for="public-link-out">ဧည့်သည်ဆီ ပို့မည့် link</label>
     <input type="text" id="public-link-out" readonly placeholder="Public link ထည့်ပြီး QR ထုတ်ရင် ဒီမှာ ပေါ်လာပါမယ်" style="min-height:56px">
     <div class="actions">
@@ -613,8 +630,11 @@ const MY_DIGITS = '၀၁၂၃၄၅၆၇၈၉';
 
 let currentTemplate = 'wedding';
 let currentDesign = { wedding:'wedding-01', birthday:'birthday-01', party:'party-01', graduation:'graduation-01', donation:'donation-01', housewarming:'housewarming-01', shop:'shop-01' };
-let uploadedPhoto = '';      /* data URL */
-let uploadedGallery = [];
+let mainPhotoUrl = '';      /* Public link */
+let photoUrlStatuses = {};  /* url -> idle/checking/ok/bad (ပုံတစ်ပုံချင်း အခြေအနေ) */
+let photoCheckTimer = null;
+let photoCheckRun = 0;
+let galleryPhotoUrls = [];
 let lastNoAccLink = ''; let lastNoAccSig = '';   /* နောက်ဆုံး ထုတ်ထားတဲ့ အကောင့်မလို link (QR အတွက်) */
 let lastDefaults = null;     /* မူရင်း နမူနာတန်ဖိုးများ (template ပြောင်းရင် စစ်ရန်) */
 
@@ -627,10 +647,10 @@ function readForm(){
   FIELDS.forEach(f => { d[f] = $('f-' + f).value.trim(); });
   d.wishes = false;
   d.hosturl = ($('f-public-url') && $('f-public-url').value.trim()) || ($('f-site-url') && $('f-site-url').value.trim()) || '';
-  d.photoUrl = uploadedPhoto;
+  d.photoUrl = mainPhotoUrl;
   d.cover = (typeof coverEnabled === 'undefined' ? true : coverEnabled);
   d.opening = (typeof openingStyle === 'undefined' ? 'envelope' : openingStyle);
-  d.gallery = uploadedGallery.slice(0, 6);
+  d.gallery = galleryPhotoUrls.slice(0, 5);
   return d;
 }
 function fillForm(values){
@@ -768,12 +788,11 @@ function createMusicPlayer(track, volume){
     isPlaying: function(){ return playing; }
   };
 }
-let uploadedMusic = '';   /* ကိုယ့်အသံဖိုင် data URL */
-let musicPreviewPlayer = null, musicPreviewAudio = null;
+let musicPreviewPlayer = null;
 const AUTO_MUSIC_NAMES = {wedding:'💍 မင်္ဂလာ — နူးညံ့သော စန္ဒယား',birthday:'🎂 မွေးနေ့ — ပျော်ရွှင်ဖွယ်',party:'✨ ပါတီ — မြူးကြွသော',graduation:'🎓 ဘွဲ့ရ — ဂုဏ်ယူဖွယ်',donation:'🙏 အလှူ — အေးချမ်းသော',housewarming:'🏠 အိမ်သစ် — နွေးထွေးသော',shop:'🏪 ဆိုင်သစ် — မြူးကြွသော'};
 function musicChoice(){
   return { enabled: $('f-music-on').checked, track: currentTemplate,
-    volume: Number($('f-music-volume').value) / 100, customData: '' };
+    volume: Number($('f-music-volume').value) / 100 };
 }
 function refreshAutoMusicName(){
   const t = AUTO_MUSIC_NAMES[currentTemplate] || '';
@@ -2330,26 +2349,13 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
 
 
   /* ===== နောက်ခံ တီးလုံး ===== */
-  const musicOn = !!(music && music.enabled && (music.customData || MUSIC_TRACKS[music.track]));
+  const musicOn = !!(music && music.enabled && MUSIC_TRACKS[music.track]);
   const musicCss = !musicOn ? '' :
   '#musicBtn{position:fixed;right:1rem;bottom:1rem;z-index:60;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--card);color:var(--accent);font-size:1.35rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}\n' +
   '#musicBtn.playing{animation:coverpulse 2s ease-in-out infinite}\n';
   let musicHtml = '';
   if(musicOn){
     const vol = Math.max(0, Math.min(1, Number(music.volume == null ? 0.55 : music.volume)));
-    if(music.customData){
-      musicHtml =
-      '<audio id="bgMusic" loop preload="auto" src="' + music.customData + '"></audio>\n' +
-      '<button id="musicBtn" type="button" aria-label="တီးလုံး ဖွင့်/ပိတ်">🔇</button>\n' +
-      '<script>\n(function(){\n' +
-      "  var a = document.getElementById('bgMusic'), b = document.getElementById('musicBtn');\n" +
-      '  a.volume = ' + vol + ';\n' +
-      "  function sync(){ b.textContent = a.paused ? '🔇' : '🔊'; b.classList.toggle('playing', !a.paused); }\n" +
-      "  window.__startMusic = function(){ a.play().then(sync).catch(sync); };\n" +
-      "  b.addEventListener('click', function(){ if(a.paused){ window.__startMusic(); } else { a.pause(); sync(); } });\n" +
-      "  a.addEventListener('play', sync); a.addEventListener('pause', sync); sync();\n" +
-      '})();\n<\/script>\n';
-    } else {
       musicHtml =
       '<button id="musicBtn" type="button" aria-label="တီးလုံး ဖွင့်/ပိတ်">🔇</button>\n' +
       '<script>\n' +
@@ -2361,7 +2367,6 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
       '  window.__startMusic = function(){ player.start(); sync(); };\n' +
       "  b.addEventListener('click', function(){ if(player.isPlaying()){ player.stop(); } else { player.start(); } sync(); });\n" +
       '  sync();\n})();\n<\/script>\n';
-    }
   }
 
   const designCss =
@@ -2523,7 +2528,7 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
 let previewTimer = null;
 function noAccSig(d, music){
   const parts = [d.template, d.design, d.wishes ? 1 : 0, d.opening || '', d.cover === false ? 0 : 1,
-    music && music.enabled ? 1 : 0, music ? (music.track === 'custom' ? d.template : music.track) : '', music ? music.volume : ''];
+    music && music.enabled ? 1 : 0, music ? music.track : '', music ? music.volume : ''];
   FIELDS.forEach(function(k){ parts.push(String(d[k] == null ? '' : d[k])); });
   return parts.join('\u0001');
 }
@@ -2531,7 +2536,7 @@ function updatePreview(){
   clearTimeout(previewTimer);
   previewTimer = setTimeout(function(){
     const d = readForm();
-    const photo = uploadedPhoto || THEMES[currentTemplate].photo;
+    const photo = mainPhotoUrl || THEMES[currentTemplate].photo;
     $('preview').srcdoc = buildInvitation(d, photo, false, musicChoice());
   }, 250);
 }
@@ -2563,7 +2568,7 @@ function selectTemplate(name){
   });
   if(untouched){ placeholderForm(name); }
   applyLabels(name); refreshAutoMusicName();
-  if(!uploadedPhoto) $('photoPreview').src = THEMES[name].photo;
+  if(!mainPhotoUrl) $('photoPreview').src = THEMES[name].photo;
   renderDesignPicker();
   updatePreview();
 }
@@ -2608,7 +2613,7 @@ function slugify(d){
 /* ===== Download ===== */
 async function photoForExport(){
   /* Public link ကို link အတိုင်းပဲ ထည့်သည် — ပုံကို ဖိုင်ထဲ မမြှုပ်ပါ */
-  return uploadedPhoto || THEMES[currentTemplate].photo;
+  return mainPhotoUrl || THEMES[currentTemplate].photo;
 }
 $('downloadBtn').addEventListener('click', async function(){
   const d = readForm();
@@ -2643,18 +2648,16 @@ function shareText(d, link){
 /* ===== တီးလုံး ထိန်းချုပ်မှုများ ===== */
 function stopMusicPreview(){
   if(musicPreviewPlayer){ musicPreviewPlayer.stop(); musicPreviewPlayer = null; }
-  if(musicPreviewAudio){ musicPreviewAudio.pause(); musicPreviewAudio = null; }
   $('musicPreviewBtn').textContent = '▶️ တီးလုံး စမ်းနားထောင်ရန်';
 }
 $('f-music-on').addEventListener('change', function(){ stopMusicPreview(); updatePreview(); });
 $('f-music-volume').addEventListener('input', function(){
   const v = Number(this.value) / 100;
   if(musicPreviewPlayer) musicPreviewPlayer.setVolume(v);
-  if(musicPreviewAudio) musicPreviewAudio.volume = v;
 });
 $('f-music-volume').addEventListener('change', updatePreview);
 $('musicPreviewBtn').addEventListener('click', function(){
-  if(musicPreviewPlayer || musicPreviewAudio){ stopMusicPreview(); return; }
+  if(musicPreviewPlayer){ stopMusicPreview(); return; }
   const m = musicChoice();
   if(!m.enabled){ setStatus('တီးလုံး ဖွင့်ထားရန် အရင် အမှန်ခြစ်ပေးပါ။'); return; }
   if(MUSIC_TRACKS[m.track]) {
@@ -2686,7 +2689,7 @@ function makeGuestLink(base, guest){
 
 /* ===== အကောင့်မလို link (#i=...) — အချက်အလက်အားလုံး URL hash ထဲမှာ ပါမည်၊ server/account မလိုပါ =====
    ပုံစံ: #i=z.<base64url(gzip(JSON))>  |  CompressionStream မရတဲ့ browser မှာ #i=p.<base64url(JSON)>
-   payload v2 (v1 link အဟောင်းလည်း ဖွင့်နိုင်သည်)။ ဓာတ်ပုံ/Gallery/custom MP3 (data URL) link ထဲ မပါပါ။ */
+   payload v2 (v1 link အဟောင်းလည်း ဖွင့်နိုင်သည်)။ ဓာတ်ပုံ/Gallery link ထဲ မပါပါ။ */
 const NOACC_FIELD_LIMITS = { title:200, names:200, date:10, time:5, hours:2, venue:300, address:500,
   maps:500, phone:30, viber:30, messenger:200, telegram:200, note:2000, parents1:200, parents2:200,
   livestream:500, promo:500, story1date:60, story1:2000, story2date:60, story2:2000,
@@ -2703,37 +2706,123 @@ function normalizeImageUrl(raw){
   return u;
 }
 function parseUrlLines(text){ return String(text || '').split(/\n+/).map(normalizeImageUrl).filter(Boolean).slice(0,5); }
+function photoUrlItems(){
+  const items = [];
+  if(mainPhotoUrl) items.push({kind:'main', label:'⭐ ပင်မပုံ', url:mainPhotoUrl});
+  galleryPhotoUrls.forEach(function(url, i){
+    items.push({kind:'gallery', label:'Gallery ပုံ ' + myNum(i + 1), url:url});
+  });
+  return items;
+}
+function photoUrlStatusInfo(url){
+  const state = photoUrlStatuses[url] || 'idle';
+  if(state === 'ok') return {state:state, text:'✅ ပုံပေါ်ပါတယ်'};
+  if(state === 'bad') return {state:state, text:'❌ ပုံမပေါ်ပါ — Public permission / link စစ်ပါ'};
+  if(state === 'checking') return {state:state, text:'⏳ စစ်ဆေးနေပါတယ်…'};
+  return {state:'idle', text:'⚪ မစမ်းရသေးပါ'};
+}
+function paintPhotoUrlStatus(el, url){
+  if(!el) return;
+  const info = photoUrlStatusInfo(url);
+  el.textContent = info.text;
+  el.className = 'photo-url-status is-' + info.state;
+}
+function updatePhotoUrlStatusSummary(){
+  const items = photoUrlItems();
+  let ok = 0, bad = 0, checking = 0, idle = 0;
+  items.forEach(function(item){
+    const state = photoUrlStatuses[item.url] || 'idle';
+    if(state === 'ok') ok++; else if(state === 'bad') bad++;
+    else if(state === 'checking') checking++; else idle++;
+  });
+  let msg = '';
+  if(items.length){
+    if(checking) msg = '⏳ ပုံ ' + myNum(items.length) + ' ပုံ စစ်ဆေးနေပါတယ်…';
+    else if(bad === 0 && idle === 0) msg = '✅ ပုံ ' + myNum(ok) + ' ပုံလုံး ပေါ်ပါတယ် — Public link မှန်ပါတယ်။';
+    else if(bad) msg = '⚠️ ပုံ ' + myNum(ok) + ' ပုံ ပေါ်ပြီး ' + myNum(bad) + ' ပုံ မပေါ်ပါ — မပေါ်တဲ့ပုံရဲ့ link ကို “link ရှိသူ အားလုံး ကြည့်နိုင်သည်” ဖွင့်ထားလား စစ်ပါ။ iCloud link မပေါ်ရင် Drive/Website တိုက်ရိုက် link သုံးပါ။';
+    else msg = '⚪ ပုံ link ' + myNum(items.length) + ' ခု ထည့်ထားပါတယ် — “ပုံ link စမ်းကြည့်ရန်” နှိပ်ပါ။';
+  }
+  ['wzPhotoStatus','photoStatus'].forEach(function(id){
+    const el = $(id); if(el) el.textContent = msg;
+  });
+  const mainStatus = $('mainPhotoUrlStatus');
+  if(mainStatus){
+    if(mainPhotoUrl) paintPhotoUrlStatus(mainStatus, mainPhotoUrl);
+    else {
+      mainStatus.textContent = '⚪ ပင်မပုံ link မထည့်ရသေးပါ — နမူနာပုံ သုံးပါမယ်';
+      mainStatus.className = 'photo-url-status is-idle';
+    }
+  }
+}
+function refreshPhotoUrlStatusViews(){
+  if(typeof renderGalleryThumbs === 'function') renderGalleryThumbs();
+  if(typeof wzRenderPhotos === 'function') wzRenderPhotos();
+  updatePhotoUrlStatusSummary();
+}
+function checkPhotoUrls(onlyIdle){
+  clearTimeout(photoCheckTimer);
+  const items = photoUrlItems();
+  if(!items.length){ updatePhotoUrlStatusSummary(); return; }
+  const urls = [];
+  items.forEach(function(item){
+    if(onlyIdle && (photoUrlStatuses[item.url] || 'idle') !== 'idle') return;
+    if(urls.indexOf(item.url) < 0) urls.push(item.url);
+  });
+  if(!urls.length){ updatePhotoUrlStatusSummary(); return; }
+  const run = ++photoCheckRun;
+  urls.forEach(function(url){ photoUrlStatuses[url] = 'checking'; });
+  refreshPhotoUrlStatusViews();
+  urls.forEach(function(url){
+    let settled = false;
+    const img = new Image();
+    function finish(state){
+      if(settled || run !== photoCheckRun) return;
+      settled = true;
+      photoUrlStatuses[url] = state;
+      refreshPhotoUrlStatusViews();
+    }
+    img.onload = function(){ finish('ok'); };
+    img.onerror = function(){ finish('bad'); };
+    img.src = url;
+    setTimeout(function(){ finish('bad'); }, 15000);
+  });
+}
+function schedulePhotoUrlCheck(){
+  clearTimeout(photoCheckTimer);
+  photoCheckTimer = setTimeout(function(){ checkPhotoUrls(true); }, 700);
+}
 function syncPhotoUrls(source){
   const mainEl = source === 'wizard' ? $('w-photo-url') : $('f-photo-url');
   const galEl = source === 'wizard' ? $('w-gallery-urls') : $('f-gallery-urls');
-  uploadedPhoto = normalizeImageUrl(mainEl.value);
-  uploadedGallery = parseUrlLines(galEl.value);
+  mainPhotoUrl = normalizeImageUrl(mainEl.value);
+  galleryPhotoUrls = parseUrlLines(galEl.value);
   /* နှစ်ဖက်လုံး တူအောင် ညှိသည် (မူရင်း link စာသားကို မပြောင်းပါ) */
   if(source === 'wizard'){ $('f-photo-url').value = mainEl.value; $('f-gallery-urls').value = galEl.value; }
   else { $('w-photo-url').value = mainEl.value; $('w-gallery-urls').value = galEl.value; }
-  $('photoPreview').src = uploadedPhoto || THEMES[currentTemplate].photo;
-  if(typeof renderGalleryThumbs === 'function') renderGalleryThumbs();
-  if(typeof wzRenderPhotos === 'function') wzRenderPhotos();
+  /* ပုံတစ်ပုံချင်း အခြေအနေ — link ပြောင်းရင် အဟောင်း အခြေအနေ ဖယ်ပြီး ပြန်စစ်မည် */
+  photoCheckRun++;
+  const current = {};
+  photoUrlItems().forEach(function(item){
+    current[item.url] = true;
+    if(!photoUrlStatuses[item.url] || photoUrlStatuses[item.url] === 'checking') photoUrlStatuses[item.url] = 'idle';
+  });
+  Object.keys(photoUrlStatuses).forEach(function(url){
+    if(!current[url]) delete photoUrlStatuses[url];
+  });
+  $('photoPreview').src = mainPhotoUrl || THEMES[currentTemplate].photo;
+  refreshPhotoUrlStatusViews();
+  schedulePhotoUrlCheck();
   updatePreview(); if(typeof wzSave === 'function') wzSave();
 }
 function testPhotoUrls(statusId){
-  const urls = [uploadedPhoto].concat(uploadedGallery).filter(Boolean);
-  const st = $(statusId);
-  if(!urls.length){ st.textContent = 'ပုံ link အရင် ထည့်ပေးပါ။ (မထည့်ရင် နမူနာပုံ သုံးပါမယ်)'; return; }
-  st.textContent = 'ပုံ ' + urls.length + ' ပုံ စမ်းနေပါတယ်…';
-  let ok = 0, bad = 0;
-  urls.forEach(function(u){
-    const img = new Image();
-    img.onload = function(){ ok++; done(); };
-    img.onerror = function(){ bad++; done(); };
-    img.src = u;
-  });
-  function done(){
-    if(ok + bad < urls.length) return;
-    st.textContent = bad === 0
-      ? '✅ ပုံ ' + ok + ' ပုံလုံး ပေါ်ပါတယ် — Public link မှန်ပါတယ်။'
-      : '⚠️ ပုံ ' + ok + ' ပုံ ပေါ်ပြီး ' + bad + ' ပုံ မပေါ်ပါ — link ကို “link ရှိသူ အားလုံး ကြည့်နိုင်သည်” ဖွင့်ထားလား စစ်ပါ။ iCloud link မပေါ်ရင် Drive/Website တိုက်ရိုက် link သုံးပါ။';
+  if(!photoUrlItems().length){
+    const msg = 'ပုံ link အရင် ထည့်ပေးပါ။ (မထည့်ရင် နမူနာပုံ သုံးပါမယ်)';
+    ['wzPhotoStatus','photoStatus'].forEach(function(id){
+      const el = $(id); if(el) el.textContent = msg;
+    });
+    return;
   }
+  checkPhotoUrls(false);
 }
 function publicLinkWithGuest(){
   const base = (($('f-public-url') && $('f-public-url').value.trim()) || ($('w-public-url') && $('w-public-url').value.trim()) || '');
@@ -2809,7 +2898,7 @@ function noAccSanitize(p){
   const track = Object.prototype.hasOwnProperty.call(MUSIC_TRACKS, m.tr) ? m.tr : template;
   const vol = Number(m.vol);
   const music = { enabled: (m.e === 1 || m.e === true), track: track,
-    volume: isFinite(vol) ? Math.max(0, Math.min(1, vol)) : 0.55, customData: '' };
+    volume: isFinite(vol) ? Math.max(0, Math.min(1, vol)) : 0.55 };
   return { d: d, guest: d.guest, music: music };
 }
 function noAccMakePayload(d, guest, music){
@@ -2955,13 +3044,9 @@ async function makeNoAccountLink(guestName){
   }
   const guest = String(guestName || '').trim().slice(0, 80);
   const warnings = [];
-  if(uploadedPhoto) warnings.push('⚠️ ကိုယ်တင်ထားတဲ့ ဓာတ်ပုံ link ထဲ မပါပါ — နမူနာပုံပဲ ပေါ်ပါမယ်။ ဓာတ်ပုံပါချင်ရင် download ဖိုင်နည်း သုံးပါ။');
-  if(uploadedGallery.length) warnings.push('⚠️ Gallery ပုံ ' + uploadedGallery.length + ' ပုံ link ထဲ မပါပါ။');
+  if(mainPhotoUrl) warnings.push('⚠️ ထည့်ထားတဲ့ ပင်မဓာတ်ပုံ link ဒီ link ထဲ မပါပါ — နမူနာပုံပဲ ပေါ်ပါမယ်။ ဓာတ်ပုံပါချင်ရင် download ဖိုင်နည်း သုံးပါ။');
+  if(galleryPhotoUrls.length) warnings.push('⚠️ Gallery ပုံ ' + galleryPhotoUrls.length + ' ပုံ link ထဲ မပါပါ။');
   const music = musicChoice();
-  if($('f-music-track').value === 'custom'){
-    music.track = currentTemplate; music.customData = '';
-    warnings.push('⚠️ ကိုယ့် MP3 link ထဲ မပါပါ — ရွေးထားတဲ့ ပုံမှန် တီးလုံး ထည့်ပေးထားပါတယ်။');
-  }
   if(d.maps && !/^https:\/\//i.test(d.maps)) warnings.push('⚠️ Maps link က https မဟုတ်လို့ link ထဲ မထည့်ပါ။');
   if(location.protocol === 'file:') warnings.push('⚠️ အခု editor ကို ဖိုင်အဖြစ် ဖွင့်ထားတာမို့ ဒီ link က တခြားဖုန်းမှာ ဖွင့်မရပါ — editor ကို online link ကနေ ဖွင့်ပြီး ထုတ်ပါ။');
   /* encode မလုပ်ခင် sanitize လုပ်ထားလို့ ဧည့်သည်ဆီမှာ ပေါ်မယ့်အတိုင်း အတိအကျ ဖြစ်မည် */
@@ -3017,45 +3102,33 @@ FIELDS.forEach(function(f){
 });
 renderDesignPicker();
 
-/* ===== Gallery ပုံများ (အများဆုံး ၆ ပုံ၊ ချုံ့ပြီး ထည့်သွင်းမည်) ===== */
-function compressImage(file){
-  return new Promise(function(resolve){
-    const reader = new FileReader();
-    reader.onload = function(){
-      const img = new Image();
-      img.onload = function(){
-        try {
-          const max = 1000, scale = Math.min(1, max / Math.max(img.width, img.height));
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
-        } catch(e) { resolve(String(reader.result || '')); }
-      };
-      img.onerror = function(){ resolve(String(reader.result || '')); };
-      img.src = String(reader.result || '');
-    };
-    reader.onerror = function(){ resolve(''); };
-    reader.readAsDataURL(file);
-  });
-}
+/* ===== Gallery ပုံ Public link များ (အများဆုံး ၅ ပုံ) ===== */
 function renderGalleryThumbs(){
-  const box = $('galleryThumbs'); box.innerHTML = '';
-  uploadedGallery.forEach(function(src, i){
+  const box = $('galleryThumbs'); if(!box) return; box.innerHTML = '';
+  galleryPhotoUrls.forEach(function(src, i){
     const wrap = document.createElement('span');
-    wrap.style.cssText = 'position:relative;display:inline-block';
+    wrap.style.cssText = 'position:relative;display:inline-block;width:76px;vertical-align:top';
     const im = document.createElement('img');
     im.src = src; im.alt = 'Gallery ပုံ ' + (i + 1);
-    im.style.cssText = 'width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #d8dee9';
+    im.style.cssText = 'width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #d8dee9;display:block';
     const del = document.createElement('button');
     del.type = 'button'; del.textContent = '✕'; del.title = 'ဒီပုံ ဖယ်ရန်';
     del.style.cssText = 'position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:none;background:#c0392b;color:#fff;cursor:pointer;font-size:.8rem';
     del.addEventListener('click', function(){
-      uploadedGallery.splice(i, 1); renderGalleryThumbs(); updatePreview();
-      setStatus('Gallery ပုံ ဖယ်ပြီးပါပြီ။ ကျန် ' + uploadedGallery.length + ' ပုံ။');
+      let seen = -1; const kept = [];
+      $('f-gallery-urls').value.split('\n').forEach(function(line){
+        if(line.trim()){ seen++; if(seen === i) return; }
+        kept.push(line);
+      });
+      const text = kept.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      $('f-gallery-urls').value = text; $('w-gallery-urls').value = text;
+      syncPhotoUrls('advanced');
+      setStatus('Gallery ပုံ ဖယ်ပြီးပါပြီ။ ကျန် ' + galleryPhotoUrls.length + ' ပုံ။');
     });
-    wrap.appendChild(im); wrap.appendChild(del); box.appendChild(wrap);
+    const status = document.createElement('p');
+    paintPhotoUrlStatus(status, src);
+    status.classList.add('gallery-thumb-status');
+    wrap.appendChild(im); wrap.appendChild(del); wrap.appendChild(status); box.appendChild(wrap);
   });
 }
 
@@ -3175,20 +3248,12 @@ const WZ_CATS = [
   ['wedding','💍','မင်္ဂလာဖိတ်စာ'],['birthday','🎂','မွေးနေ့ဖိတ်စာ'],['party','✨','ပါတီဖိတ်စာ'],
   ['graduation','🎓','ဘွဲ့ရပွဲဖိတ်စာ'],['donation','🙏','အလှူဖိတ်စာ'],['housewarming','🏠','အိမ်သစ်ဖိတ်စာ'],['shop','🏪','ဆိုင်သစ်ဖိတ်စာ']
 ];
-const WZ_MUSIC = [
-  ['none','🔇','တီးလုံး မထည့်ပါ'],
-  ['wedding','🎹','စန္ဒယား (Piano)'],
-  ['donation','🎐','ဂီတသေတ္တာ (Music Box)'],
-  ['housewarming','🍃','အေးချမ်းသော နောက်ခံတီးလုံး'],
-  ['custom','🎧','ကိုယ့် MP3 (အောက်မှာ တင်ပါ)']
-];
 const WZ_OPENINGS = [
   ['envelope','✉️','စာအိတ်ဖွင့်'],['doors','🚪','တံခါးနှစ်ချပ် ပွင့်'],
   ['curtain','🎭','လိုက်ကာ ပွင့်'],['petals','🌸','ပန်းပွင့်လေးများ ကြွေ'],
   ['fireworks','🎆','မီးပန်း'],['golddust','✨','ရွှေမှုန်'],
   ['rays','🌟','အလင်းတန်း'],['none','📄','အဖုံး မပါပါ']
 ];
-function wzCheckMp3(size){ return size <= 3 * 1024 * 1024; }
 const WZ_KEY = 'myeinvitation-wizard-v4-sample'; /* v3: နမူနာအတုဖြင့် အသစ်စရန် — အဟောင်း autosave အစစ်ဒေတာ ပြန်မသုံးပါ */
 let wzSaveTimer = null;
 function wzSave(){
@@ -3305,7 +3370,7 @@ function wzSummary(){
     coverEnabled ? '💌 အဖုံး ပါမည် (' + (WZ_OPENINGS.filter(function(o){return o[0]===openingStyle;})[0] || ['',''])[2] + ')' : '📄 အဖုံး မပါပါ',
     (d.parents1 || d.parents2) ? '👨‍👩‍👧 ' + [d.parents1, d.parents2].filter(Boolean).join(' · ') : '',
     d.livestream ? '📺 Live stream ပါမည်' : '',
-    d.promo ? '🎉 ' + d.promo : '', uploadedPhoto ? '🖼️ ဓာတ်ပုံ Public link ပါမည်' : '🖼️ နမူနာပုံ သုံးမည်',
+    d.promo ? '🎉 ' + d.promo : '', mainPhotoUrl ? '🖼️ ဓာတ်ပုံ Public link ပါမည်' : '🖼️ နမူနာပုံ သုံးမည်',
     d.timeline ? '🕘 အစီအစဉ် ပါမည်' : '', d.dresscode ? '👗 Dress code: ' + d.dresscode : ''
   ].filter(Boolean);
   $('wzSummary').innerHTML = rows.map(esc).join('<br>');
@@ -3363,19 +3428,23 @@ $('wzSkipBtn').addEventListener('click', function(){ if(wzStep < WZ_TOTAL) wzSho
 /* ===== Wizard ဓာတ်ပုံ Public link preview ===== */
 function wzRenderPhotos(){
   const box = $('wzPhotoGrid'); if(!box) return; box.innerHTML = '';
-  const urls = [uploadedPhoto].concat(uploadedGallery).filter(Boolean);
-  urls.forEach(function(src, i){
+  const items = photoUrlItems();
+  items.forEach(function(item){
     const card = document.createElement('div');
-    card.className = 'wz-photo-card' + (i === 0 ? ' main' : '');
-    const img = document.createElement('img'); img.src = src; img.alt = 'ဓာတ်ပုံ ' + (i + 1);
+    card.className = 'wz-photo-card' + (item.kind === 'main' ? ' main' : '');
+    const img = document.createElement('img'); img.src = item.url; img.alt = item.label;
     img.onerror = function(){ card.style.opacity = '.45'; };
+    img.onload = function(){ card.style.opacity = ''; };
     card.appendChild(img);
-    const lab = document.createElement('p'); lab.className='hint';
-    lab.textContent = i === 0 ? '⭐ ပင်မပုံ' : 'Gallery ပုံ ' + i;
-    card.appendChild(lab); box.appendChild(card);
+    const lab = document.createElement('p'); lab.className = 'hint';
+    lab.textContent = item.label;
+    card.appendChild(lab);
+    const status = document.createElement('p');
+    paintPhotoUrlStatus(status, item.url);
+    card.appendChild(status); box.appendChild(card);
   });
-  $('wzPhotoCount').textContent = urls.length
-    ? 'ပုံ link ' + myNum(urls.length) + ' ခု ထည့်ထားပါတယ် — “စမ်းကြည့်ရန်” နှိပ်ပြီး ပေါ်/မပေါ် စစ်ပါ။'
+  $('wzPhotoCount').textContent = items.length
+    ? 'ပုံ link ' + myNum(items.length) + ' ခု ထည့်ထားပါတယ် — ပုံတစ်ပုံချင်းစီရဲ့ အောက်မှာ ပေါ်/မပေါ် အခြေအနေ ပြထားပါတယ်။'
     : 'ပုံ link မထည့်ရသေးပါ — နမူနာပုံကို သုံးပါမယ်။';
 }
 ['w-photo-url','w-gallery-urls'].forEach(function(id){
@@ -3446,7 +3515,7 @@ $('modeAdvancedBtn').addEventListener('click', function(){ wzSetMode('advanced')
 document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm select').forEach(function(el){
   el.addEventListener('input', wzSave); el.addEventListener('change', wzSave);
 });
-/* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery/custom အသံဖိုင် မပါ) */
+/* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery မပါ) */
 (function wzRestore(){
   try{
     const raw = localStorage.getItem(WZ_KEY); if(!raw){ wzSetMode('wizard'); return; }
@@ -3459,7 +3528,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
       if(saved.design) currentDesign = Object.assign(currentDesign, saved.design);
       fillForm(d); lastDefaults = null;
       applyLabels(currentTemplate);
-      if(!uploadedPhoto) $('photoPreview').src = THEMES[currentTemplate].photo;
+      if(!mainPhotoUrl) $('photoPreview').src = THEMES[currentTemplate].photo;
       renderDesignPicker();
     }
     if(typeof saved.cover === 'boolean') coverEnabled = saved.cover;
