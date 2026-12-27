@@ -215,8 +215,10 @@ footer a{color:#f3d98b}
       <p class="hint">⚠️ iCloud share link အချို့က ပုံတိုက်ရိုက် link မဟုတ်လို့ မပေါ်နိုင်ပါ — စမ်းကြည့်လို့ မပေါ်ရင် Drive သို့မဟုတ် ကိုယ့် Website က တိုက်ရိုက် ပုံ link သုံးပါ။</p>
     </div>
     <div class="wz-step" data-wz="7" hidden>
-      <h2>နောက်ခံ တီးလုံး (အလိုအလျောက်)</h2>
-      <p class="hint">ပွဲအမျိုးအစားအလိုက် ကြိုထည့်ထားတဲ့ တီးလုံးကို အလိုအလျောက် ရွေးပေးပါမယ် — <strong id="wzAutoMusicName"></strong>။ ကိုယ့် MP3 တင်စရာ မလိုပါ။ ဧည့်သည်က “ဖိတ်စာ ဖွင့်ရန်” နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။</p>
+      <h2>နောက်ခံ တီးလုံး ရွေးပါ</h2>
+      <p class="hint">ပွဲအမျိုးအစားတိုင်းအတွက် ကြိုထည့်ထားတဲ့ တီးလုံး <strong>၁၀ မျိုးစီ</strong> ထဲက ကြိုက်တာ ရွေးနိုင်ပါတယ်။ မရွေးချင်ရင် “အလိုအလျောက်” ထားပါ — <strong id="wzAutoMusicName"></strong>။ ကိုယ့် MP3 တင်စရာ မလိုပါ။ ဧည့်သည်က “ဖိတ်စာ ဖွင့်ရန်” နှိပ်မှ တီးလုံး စပွင့်ပါမယ်။</p>
+      <label for="w-music-track">🎵 တီးလုံး ရွေးရန်</label>
+      <select id="w-music-track" style="min-height:56px"><option value="auto">✨ အလိုအလျောက် ရွေးပေးရန်</option><option value="wedding">💍 မင်္ဂလာ ၁ — နူးညံ့သော စန္ဒယား</option><option value="wedding2">💍 မင်္ဂလာ ၂ — ရိုမန်တစ်ဆန်သော ကြိုးတပ်တီးလုံး</option><option value="wedding3">💍 မင်္ဂလာ ၃ — ပျော်ရွှင်မြူးကြွသော</option><option value="wedding4">💍 မင်္ဂလာ ၄ — အေးချမ်းသော စောင်း</option><option value="wedding5">💍 မင်္ဂလာ ၅ — ကျက်သရေရှိသော Waltz</option></select>
       <label style="display:flex;align-items:center;gap:.6rem;font-weight:700;min-height:56px"><input type="checkbox" id="w-music-on" checked style="width:26px;height:26px"> 🎵 တီးလုံး ထည့်မည်</label>
       <label for="w-volume">အသံ အတိုး/အကျယ်</label>
       <input type="range" id="w-volume" min="0" max="100" value="55" style="width:100%;min-height:48px">
@@ -470,12 +472,12 @@ footer a{color:#f3d98b}
       <div id="galleryThumbs" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem;align-items:flex-start"></div>
       <p class="preview-note">ဖုန်းထဲက ပုံ တိုက်ရိုက် မတင်ရပါ။ ပုံကို Drive/iCloud/Website မှာ တင်ပြီး Public link ပဲ ထည့်ပါ — HTML ဖိုင်ထဲမှာ link ပဲ ပါလို့ ဖိုင် သေးပြီး iPhone မှာလည်း Public link ကနေ ဖွင့်ရပါမယ်။ iCloud share link မပေါ်ရင် Drive/Website တိုက်ရိုက် link သုံးပါ။</p>
     </div>
-    <h2 style="margin-top:1.3rem">၄။ နောက်ခံ တီးလုံး (ပွဲအမျိုးအစားအလိုက် အလိုအလျောက် 🎵)</h2>
+    <h2 style="margin-top:1.3rem">၄။ နောက်ခံ တီးလုံး ရွေးရန် 🎵</h2>
     <div class="photo-box">
       <label style="display:flex;align-items:center;gap:.5rem;font-weight:700">
         <input type="checkbox" id="f-music-on" checked style="width:auto"> တီးလုံး ဖွင့်ထားမည်
       </label>
-      <p class="preview-note">ပွဲအမျိုးအစားအလိုက် ကြိုထည့်ထားတဲ့ တီးလုံး — <strong id="autoMusicName"></strong> ကို အလိုအလျောက် သုံးပါမယ်။ ကိုယ့် MP3 တင်စရာ မလိုပါ။</p><input type="hidden" id="f-music-track" value="auto">
+      <p class="preview-note">ပွဲအမျိုးအစားတိုင်းအတွက် တီးလုံး <strong>၁၀ မျိုးစီ</strong> ရွေးနိုင်ပါတယ်။ “အလိုအလျောက်” ထားရင် ပွဲအမျိုးအစားအလိုက် — <strong id="autoMusicName"></strong> ကို သုံးပါမယ်။ ကိုယ့် MP3 တင်စရာ မလိုပါ။</p><label for="f-music-track">🎵 တီးလုံး ရွေးရန်</label><select id="f-music-track"><option value="auto">✨ အလိုအလျောက် ရွေးပေးရန်</option><option value="wedding">💍 မင်္ဂလာ ၁ — နူးညံ့သော စန္ဒယား</option><option value="wedding2">💍 မင်္ဂလာ ၂ — ရိုမန်တစ်ဆန်သော ကြိုးတပ်တီးလုံး</option><option value="wedding3">💍 မင်္ဂလာ ၃ — ပျော်ရွှင်မြူးကြွသော</option><option value="wedding4">💍 မင်္ဂလာ ၄ — အေးချမ်းသော စောင်း</option><option value="wedding5">💍 မင်္ဂလာ ၅ — ကျက်သရေရှိသော Waltz</option></select>
       <label for="f-music-volume">အသံ အတိုး/အကျယ်</label>
       <input type="range" id="f-music-volume" min="0" max="100" value="55">
       <div class="actions">
@@ -746,6 +748,18 @@ const MUSIC_TRACKS = {
   wedding: { bpm: 72, beatsPerBar: 4, bars: 8, wave: 'triangle', bassWave: 'sine',
     chords: [[48,60,64,67],[45,57,60,64],[41,53,57,60],[43,55,59,62],[48,60,64,67],[45,57,60,64],[41,53,57,60],[43,55,59,62]],
     melody: [[72,0,1],[76,1,1],[79,2,1.5],[76,3.5,.5],[76,4,1],[72,5,1],[69,6,1.5],[72,7.5,.5],[72,8,1],[77,9,1],[76,10,1.5],[72,11.5,.5],[74,12,1],[71,13,1],[67,14,2],[72,16,1],[76,17,1],[79,18,1.5],[81,19.5,.5],[81,20,1],[79,21,1],[76,22,1.5],[72,23.5,.5],[72,24,1],[77,25,1],[76,26,1],[74,27,1],[74,28,1],[71,29,1],[72,30,2]] },
+  wedding2: { bpm: 66, beatsPerBar: 4, bars: 8, wave: 'sine', bassWave: 'sine',
+    chords: [[45,57,60,64],[41,53,57,60],[48,60,64,67],[43,55,59,62],[45,57,60,64],[41,53,57,60],[43,55,59,62],[48,60,64,67]],
+    melody: [[76,0,1.5],[72,1.5,.5],[69,2,2],[72,4,1.5],[77,5.5,.5],[76,6,2],[72,8,1.5],[79,9.5,.5],[76,10,2],[74,12,1.5],[71,13.5,.5],[67,14,2],[69,16,1.5],[72,17.5,.5],[76,18,2],[77,20,1.5],[76,21.5,.5],[72,22,2],[74,24,1],[71,25,1],[72,26,2],[69,28,1],[72,29,3]] },
+  wedding3: { bpm: 92, beatsPerBar: 4, bars: 8, wave: 'triangle', bassWave: 'triangle',
+    chords: [[48,60,64,67],[43,55,59,62],[45,57,60,64],[41,53,57,60],[48,60,64,67],[43,55,59,62],[41,53,57,60],[43,55,59,62]],
+    melody: [[72,0,.5],[76,.5,.5],[79,1,.5],[84,1.5,.5],[79,2,1],[76,3,1],[74,4,.5],[79,4.5,.5],[79,5,1],[74,6,1],[76,7,1],[72,8,.5],[76,8.5,.5],[81,9,1],[79,10,1],[76,11,1],[77,12,.5],[81,12.5,.5],[84,13,1],[81,14,1],[77,15,1],[72,16,.5],[76,16.5,.5],[79,17,.5],[84,17.5,.5],[86,18,1],[84,19,1],[79,20,1],[74,21,1],[76,22,1],[72,23,1],[74,24,1],[71,25,1],[72,26,2],[76,28,1],[72,29,3]] },
+  wedding4: { bpm: 60, beatsPerBar: 4, bars: 8, wave: 'sine', bassWave: 'sine',
+    chords: [[48,60,64,67],[45,57,60,64],[41,53,57,60],[43,55,59,62],[48,60,64,67],[45,57,60,64],[41,53,57,60],[43,55,59,62]],
+    melody: [[79,0,1],[76,1,1],[72,2,2],[76,4,1],[81,5,1],[79,6,2],[76,8,1],[72,9,1],[69,10,2],[72,12,1],[77,13,1],[76,14,2],[74,16,1],[71,17,1],[67,18,2],[72,20,1],[76,21,1],[79,22,2],[81,24,1],[79,25,1],[76,26,2],[74,28,1],[71,29,1],[72,30,2]] },
+  wedding5: { bpm: 84, beatsPerBar: 3, bars: 8, wave: 'triangle', bassWave: 'sine',
+    chords: [[48,60,64,67],[43,55,59,62],[45,57,60,64],[41,53,57,60],[48,60,64,67],[43,55,59,62],[41,53,57,60],[43,55,59,62]],
+    melody: [[72,0,1],[76,1,1],[79,2,1],[74,3,1],[79,4,1],[74,5,1],[76,6,1],[81,7,1],[79,8,1],[77,9,1],[81,10,1],[77,11,1],[79,12,1],[84,13,1],[79,14,1],[74,15,1],[79,16,1],[74,17,1],[76,18,1],[72,19,1],[69,20,1],[74,21,1],[71,22,1],[72,23,1]] },
   birthday: { bpm: 132, beatsPerBar: 4, bars: 8, wave: 'triangle', bassWave: 'sine',
     chords: [[48,60,64,67],[43,55,59,62],[45,57,60,64],[41,53,57,60],[48,60,64,67],[43,55,59,62],[41,53,57,60],[43,55,59,62]],
     melody: [[72,.5,.5],[72,1,.5],[74,1.5,1],[72,2.5,1],[77,3.5,1],[76,4.5,1.5],[72,6.5,.5],[72,7,.5],[74,7.5,1],[72,8.5,1],[79,9.5,1],[77,10.5,1.5],[72,12.5,.5],[72,13,.5],[84,13.5,1],[81,14.5,1],[77,15.5,1],[76,16.5,1],[74,17.5,1.5],[82,19.5,.5],[82,20,.5],[81,20.5,1],[77,21.5,1],[79,22.5,1],[77,23.5,1.5],[72,25,.5],[76,25.5,.5],[79,26,1],[76,27,1],[72,28,3]] },
@@ -765,6 +779,59 @@ const MUSIC_TRACKS = {
     chords: [[48,60,64,67],[43,55,59,62],[45,57,60,64],[41,53,57,60],[48,60,64,67],[43,55,59,62],[45,57,60,64],[43,55,59,62]],
     melody: [[72,0,.5],[76,.5,.5],[79,1,1],[76,2,.5],[79,2.5,.5],[84,3,1],[79,4,.5],[76,4.5,.5],[74,5,1],[71,6,1],[67,7,1],[72,8,.5],[76,8.5,.5],[79,9,1],[81,10,1],[79,11,1],[76,12,1],[74,13,1],[72,14,2],[76,16,.5],[79,16.5,.5],[84,17,1],[81,18,1],[79,19,1],[77,20,1],[76,21,1],[74,22,1],[71,23,1],[72,24,1],[76,25,1],[79,26,1],[84,27,1],[79,28,2],[72,30,2]] }
 };
+
+/* ပွဲအမျိုးအစားတိုင်း တီးလုံး ၁၀ မျိုး — အားလုံး ကိုယ်တိုင်စပ်ထားသော မူရင်း Web Audio တီးလုံးများ (MP3 မလို) */
+const MUSIC_CHOICE_LABELS = {
+  wedding:['💍 မင်္ဂလာ ၁ — နူးညံ့သော စန္ဒယား','💍 မင်္ဂလာ ၂ — ရိုမန်တစ်ဆန်သော ကြိုးတပ်တီးလုံး','💍 မင်္ဂလာ ၃ — ပျော်ရွှင်မြူးကြွသော','💍 မင်္ဂလာ ၄ — အေးချမ်းသော စောင်း','💍 မင်္ဂလာ ၅ — ကျက်သရေရှိသော Waltz','💍 မင်္ဂလာ ၆ — ပန်းခင်းထဲက မနက်ခင်း','💍 မင်္ဂလာ ၇ — ရွှေရောင် အမှတ်တရ','💍 မင်္ဂလာ ၈ — ချစ်ခြင်းမေတ္တာ စီးဆင်းမှု','💍 မင်္ဂလာ ၉ — မင်္ဂလာခန်းမ အလင်းရောင်','💍 မင်္ဂလာ ၁၀ — ထာဝရ ကတိသစ္စာ'],
+  birthday:['🎂 မွေးနေ့ ၁ — ပျော်ရွှင်ဖွယ်','🎂 မွေးနေ့ ၂ — ဖယောင်းတိုင် အလင်းရောင်','🎂 မွေးနေ့ ၃ — ကိတ်မုန့် ပွဲတော်','🎂 မွေးနေ့ ၄ — ရယ်မောသံများ','🎂 မွေးနေ့ ၅ — လက်ဆောင် ဖွင့်ချိန်','🎂 မွေးနေ့ ၆ — ပန်းပွင့်လေးများ','🎂 မွေးနေ့ ၇ — ကြယ်ပွင့်လေး ဆုတောင်း','🎂 မွေးနေ့ ၈ — မိသားစု ပျော်ပွဲ','🎂 မွေးနေ့ ၉ — ရောင်စုံ ပူဖောင်းများ','🎂 မွေးနေ့ ၁၀ — အမှတ်တရ နေ့ရက်'],
+  party:['✨ ပါတီ ၁ — မြူးကြွသော','✨ ပါတီ ၂ — မီးရောင်စုံ ည','✨ ပါတီ ၃ — ကခုန်ပျော်ရွှင်','✨ ပါတီ ၄ — သူငယ်ချင်းများ စုဝေး','✨ ပါတီ ၅ — ကြယ်တာရာ အလင်း','✨ ပါတီ ၆ — ပျော်ပွဲရွှင်ပွဲ','✨ ပါတီ ၇ — ရွှေရောင် ညချမ်း','✨ ပါတီ ၈ — ဂီတလှိုင်းများ','✨ ပါတီ ၉ — အပြုံးများ ပြည့်နှက်','✨ ပါတီ ၁၀ — နောက်ဆုံး သီချင်း'],
+  graduation:['🎓 ဘွဲ့ရ ၁ — ဂုဏ်ယူဖွယ်','🎓 ဘွဲ့ရ ၂ — အောင်မြင်မှု ခရီး','🎓 ဘွဲ့ရ ၃ — အနာဂတ် အလင်းရောင်','🎓 ဘွဲ့ရ ၄ — ကျောင်းတော် အမှတ်တရ','🎓 ဘွဲ့ရ ၅ — ဆရာ့ဂုဏ်ကျေးဇူး','🎓 ဘွဲ့ရ ၆ — ရည်မှန်းချက် ပြည့်ဝ','🎓 ဘွဲ့ရ ၇ — မိဘတို့ ဂုဏ်ယူမှု','🎓 ဘွဲ့ရ ၈ — ဘဝသစ် အစ','🎓 ဘွဲ့ရ ၉ — ကြယ်ပွင့်တို့ လမ်းပြ','🎓 ဘွဲ့ရ ၁၀ — အောင်ပွဲ နေ့ရက်'],
+  donation:['🙏 အလှူ ၁ — အေးချမ်းသော','🙏 အလှူ ၂ — ကုသိုလ် အလင်းရောင်','🙏 အလှူ ၃ — မေတ္တာ ရေစင်','🙏 အလှူ ၄ — စေတနာ ပန်းပွင့်','🙏 အလှူ ၅ — ဓမ္မ အေးရိပ်','🙏 အလှူ ၆ — ကောင်းမှု အစုစု','🙏 အလှူ ၇ — သဒ္ဓါတရား','🙏 အလှူ ၈ — ငြိမ်းချမ်းသော စိတ်','🙏 အလှူ ၉ — အလှူရှင် ဆုတောင်း','🙏 အလှူ ၁၀ — ကုသိုလ် အမျှဝေ'],
+  housewarming:['🏠 အိမ်သစ် ၁ — နွေးထွေးသော','🏠 အိမ်သစ် ၂ — မင်္ဂလာ အိမ်ဂေဟာ','🏠 အိမ်သစ် ၃ — မိသားစု နွေးထွေးမှု','🏠 အိမ်သစ် ၄ — နံနက်ခင်း အလင်းရောင်','🏠 အိမ်သစ် ၅ — ပန်းခြံ အိမ်လေး','🏠 အိမ်သစ် ၆ — စည်းစိမ် တိုးပွား','🏠 အိမ်သစ် ၇ — အေးချမ်း သာယာ','🏠 အိမ်သစ် ၈ — ဧည့်သည်တော် ကြိုဆို','🏠 အိမ်သစ် ၉ — ပျော်ရွှင် နေထိုင်မှု','🏠 အိမ်သစ် ၁၀ — မင်္ဂလာ အစပြုခြင်း'],
+  shop:['🏪 ဆိုင်သစ် ၁ — မြူးကြွသော','🏪 ဆိုင်သစ် ၂ — ဖွင့်ပွဲ အောင်မြင်မှု','🏪 ဆိုင်သစ် ၃ — ဖောက်သည်များ ပြည့်နှက်','🏪 ဆိုင်သစ် ၄ — စီးပွား တိုးတက်','🏪 ဆိုင်သစ် ၅ — ရွှေရောင် အခွင့်အလမ်း','🏪 ဆိုင်သစ် ၆ — မင်္ဂလာ ဆိုင်ခန်း','🏪 ဆိုင်သစ် ၇ — အောင်မြင် ခရီးလမ်း','🏪 ဆိုင်သစ် ၈ — ယုံကြည်မှု တည်ဆောက်','🏪 ဆိုင်သစ် ၉ — ပျော်ရွှင် ဝယ်ယူမှု','🏪 ဆိုင်သစ် ၁၀ — ကြီးပွား ချမ်းသာ']
+};
+const MUSIC_CHOICES = {};
+Object.keys(MUSIC_CHOICE_LABELS).forEach(function(type){
+  MUSIC_CHOICES[type] = MUSIC_CHOICE_LABELS[type].map(function(label, i){
+    return [i === 0 ? type : type + (i + 1), label];
+  });
+});
+/* variant ၂–၁၀ အတွက် မတူသော စည်းချက်/အသံပုံစံများ — pattern = [beat, chordTone(1-3), octave, ကြာချိန်, semitoneOffset] */
+const MUSIC_VARIANT_PATTERNS = [
+  [[0,2,1,1,0],[1,3,1,1,0],[2,2,1,1,0],[3,1,1,1,0]],
+  [[0,3,1,2,0],[2,2,1,1,0],[3,1,1,1,0]],
+  [[0,1,1,.5,0],[.5,2,1,.5,0],[1,3,1,1,0],[2,2,1,.5,2],[2.5,3,1,.5,0],[3,2,1,1,0]],
+  [[0,1,1,.5,0],[.5,2,1,.5,0],[1,3,1,.5,0],[1.5,2,1,.5,0],[2,3,1,.5,0],[2.5,2,1,.5,0],[3,1,1,1,0]],
+  [[0,2,1,1.5,0],[1.5,3,1,.5,0],[2,2,1,2,0]],
+  [[0,3,1,1,0],[1,2,1,.5,2],[1.5,3,1,.5,0],[2,1,1,1,0],[3,2,1,1,0]],
+  [[0,1,1,1,0],[1,1,1,.5,4],[1.5,2,1,.5,0],[2,3,1,1,0],[3,2,1,1,0]],
+  [[0,2,1,.75,0],[.75,3,1,.25,0],[1,2,1,1,0],[2,3,1,.75,0],[2.75,2,1,.25,2],[3,1,1,1,0]],
+  [[0,3,1,1.5,0],[1.5,2,1,.5,0],[2,1,1,1,0],[3,2,1,1,0]]
+];
+const MUSIC_VARIANT_SPECS = [
+  {bpm:0.94, transpose:-2, wave:0}, {bpm:1.06, transpose:2, wave:1}, {bpm:0.9, transpose:0, wave:2},
+  {bpm:1.12, transpose:3, wave:1}, {bpm:0.97, transpose:-3, wave:0}, {bpm:1.03, transpose:1, wave:2},
+  {bpm:1.09, transpose:-1, wave:1}, {bpm:0.92, transpose:4, wave:0}, {bpm:1.0, transpose:0, wave:1}
+];
+Object.keys(MUSIC_CHOICES).forEach(function(type){
+  const base = MUSIC_TRACKS[type]; if(!base) return;
+  const waves = (type === 'donation' || type === 'wedding') ? ['sine','triangle','sine'] : ['triangle','sine','square'];
+  for(let n = 2; n <= 10; n++){
+    const key = type + n;
+    if(MUSIC_TRACKS[key]) continue; /* wedding ၂–၅ က သီးခြား စပ်ထားပြီး */
+    const spec = MUSIC_VARIANT_SPECS[n - 2], pattern = MUSIC_VARIANT_PATTERNS[n - 2];
+    const chords = base.chords.map(function(c){ return c.map(function(m){ return m + spec.transpose; }); });
+    const melody = [];
+    for(let bar = 0; bar < base.bars; bar++){
+      const chord = chords[bar % chords.length];
+      pattern.forEach(function(p){
+        melody.push([chord[p[1]] + 12 * p[2] + p[4], bar * base.beatsPerBar + p[0], p[3]]);
+      });
+    }
+    MUSIC_TRACKS[key] = { bpm: Math.round(base.bpm * spec.bpm), beatsPerBar: base.beatsPerBar, bars: base.bars,
+      wave: waves[spec.wave], bassWave: base.bassWave, chords: chords, melody: melody };
+  }
+});
 /* ဒီ function ကို export ဖိုင်ထဲလည်း ဒီအတိုင်း ထည့်သွင်းသည် (toString) */
 function createMusicPlayer(track, volume){
   var ctx = null, master = null, timer = null, nextBarTime = 0, bar = 0, playing = false;
@@ -824,13 +891,28 @@ function createMusicPlayer(track, volume){
 }
 let musicPreviewPlayer = null;
 const AUTO_MUSIC_NAMES = {wedding:'💍 မင်္ဂလာ — နူးညံ့သော စန္ဒယား',birthday:'🎂 မွေးနေ့ — ပျော်ရွှင်ဖွယ်',party:'✨ ပါတီ — မြူးကြွသော',graduation:'🎓 ဘွဲ့ရ — ဂုဏ်ယူဖွယ်',donation:'🙏 အလှူ — အေးချမ်းသော',housewarming:'🏠 အိမ်သစ် — နွေးထွေးသော',shop:'🏪 ဆိုင်သစ် — မြူးကြွသော'};
+function selectedMusicTrack(){
+  const sel = $('f-music-track');
+  const v = sel ? sel.value : 'auto';
+  if(v && v !== 'auto' && MUSIC_TRACKS[v] && (MUSIC_CHOICES[currentTemplate] || []).some(function(o){ return o[0] === v; })) return v;
+  return currentTemplate;
+}
 function musicChoice(){
-  return { enabled: $('f-music-on').checked, track: currentTemplate,
+  return { enabled: $('f-music-on').checked, track: selectedMusicTrack(),
     volume: Number($('f-music-volume').value) / 100 };
 }
 function refreshAutoMusicName(){
   const t = AUTO_MUSIC_NAMES[currentTemplate] || '';
   ['autoMusicName','wzAutoMusicName'].forEach(function(id){ const el=$(id); if(el) el.textContent=t; });
+  const keep = $('f-music-track') ? $('f-music-track').value : 'auto';
+  const opts = [['auto','✨ အလိုအလျောက် ရွေးပေးရန်']].concat(MUSIC_CHOICES[currentTemplate] || []);
+  const valid = opts.some(function(o){ return o[0] === keep; }) ? keep : 'auto';
+  ['f-music-track','w-music-track'].forEach(function(id){
+    const sel = $(id); if(!sel) return;
+    sel.innerHTML = '';
+    opts.forEach(function(o){ const op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op); });
+    sel.value = valid;
+  });
 }
 
 
@@ -2688,7 +2770,8 @@ function stopMusicPreview(){
   if(musicPreviewPlayer){ musicPreviewPlayer.stop(); musicPreviewPlayer = null; }
   $('musicPreviewBtn').textContent = '▶️ တီးလုံး စမ်းနားထောင်ရန်';
 }
-$('f-music-on').addEventListener('change', function(){ stopMusicPreview(); updatePreview(); });
+$('f-music-on').addEventListener('change', function(){ stopMusicPreview(); updatePreview(); wzSave(); });
+$('f-music-track').addEventListener('change', function(){ const w=$('w-music-track'); if(w) w.value=this.value; stopMusicPreview(); updatePreview(); wzSave(); });
 $('f-music-volume').addEventListener('input', function(){
   const v = Number(this.value) / 100;
   if(musicPreviewPlayer) musicPreviewPlayer.setVolume(v);
@@ -3348,7 +3431,7 @@ function wzSave(){
       const d = readForm(); delete d.gallery;
       localStorage.setItem(WZ_KEY, JSON.stringify({
         mode:wzMode, step:wzStep, cover:coverEnabled, opening:openingStyle, design:currentDesign,
-        fields:d, musicOn:$('f-music-on').checked,
+        fields:d, musicOn:$('f-music-on').checked, musicTrack:$('f-music-track').value,
         musicVolume:$('f-music-volume').value,
         photoUrl:$('f-photo-url').value, galleryUrls:$('f-gallery-urls').value,
         siteUrl:$('f-site-url').value, publicUrl:$('f-public-url').value, guestName:$('f-guest-name').value
@@ -3409,6 +3492,7 @@ function wzRenderDesigns(){
 function wzRenderMusic(){
   refreshAutoMusicName();
   $('w-music-on').checked = $('f-music-on').checked;
+  $('w-volume').value = $('f-music-volume').value;
 }
 function wzMiniPreview(id){
   if(id === 'doors' || id === 'curtain')
@@ -3542,6 +3626,9 @@ $('photoTestBtn').addEventListener('click', function(){ syncPhotoUrls('advanced'
 $('w-music-on').addEventListener('change', function(){
   $('f-music-on').checked = this.checked; stopMusicPreview(); updatePreview(); wzSave();
 });
+$('w-music-track').addEventListener('change', function(){
+  $('f-music-track').value = this.value; stopMusicPreview(); updatePreview(); wzSave();
+});
 $('w-volume').addEventListener('input', function(){
   $('f-music-volume').value = this.value;
   $('f-music-volume').dispatchEvent(new Event('input'));
@@ -3633,6 +3720,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
     $('f-opening').value = coverEnabled ? openingStyle : 'none';
     if(typeof saved.musicOn === 'boolean') $('f-music-on').checked = saved.musicOn;
     if(saved.musicVolume) $('f-music-volume').value = saved.musicVolume;
+    if(saved.musicTrack && $('f-music-track')) $('f-music-track').value = saved.musicTrack;
     if(saved.photoUrl) $('f-photo-url').value = saved.photoUrl;
     if(saved.galleryUrls) $('f-gallery-urls').value = saved.galleryUrls;
     if(saved.siteUrl){ $('f-site-url').value = saved.siteUrl; $('w-site-url').value = saved.siteUrl; }
