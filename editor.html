@@ -456,7 +456,7 @@ footer a{color:#f3d98b}
   <div class="preview-wrap">
     <h2>နမူနာ ကြည့်ရန် (Live Preview)</h2>
     <div class="phone"><iframe id="preview" title="ဖိတ်စာ နမူနာ"></iframe></div>
-    <p class="preview-note">ပြင်ဆင်ပြီးတာနဲ့ ဒီနေရာမှာ ဖိတ်စာပုံစံကို ကြည့်နိုင်ပါမယ်။ Countdown၊ RSVP ခလုတ်များနှင့် Calendar ခလုတ်လည်း စမ်းနှိပ်ကြည့်နိုင်ပါတယ်။</p>
+    <p class="preview-note">နမူနာတွင် ပြထားသော အမည်၊ ဓာတ်ပုံ၊ ရက်စွဲနှင့် လိပ်စာအားလုံးသည် နမူနာအတုများသာ ဖြစ်ပါသည်။ ပြင်ဆင်ပြီးတာနဲ့ ဒီနေရာမှာ ဖိတ်စာပုံစံကို ကြည့်နိုင်ပါမယ်။ Countdown၊ RSVP ခလုတ်များနှင့် Calendar ခလုတ်လည်း စမ်းနှိပ်ကြည့်နိုင်ပါတယ်။</p>
   </div>
 </div>
 
@@ -470,7 +470,7 @@ const THEMES = {
   wedding: {
     kicker: 'WEDDING INVITATION', photo: 'images/wedding.webp',
     vars: '--bg:#fdf6f3;--ink:#4a3436;--accent:#b3566e;--gold:#c9a227;--gold-light:#f3d98b;--card:#ffffff;--line:#f0dcd4;--muted:#8a6d6d;--shade:rgba(90,40,55,.72)',
-    defaults: { title:'မင်္ဂလာဖိတ်စာ', names:'မောင်အောင်အောင် နှင့် မမေမေ', date:'2027-02-27', time:'09:00', hours:'3',
+    defaults: { title:'မင်္ဂလာဖိတ်စာ', names:'မောင်အောင်အောင် နှင့် မမေမေ', date:'2028-01-15', time:'09:00', hours:'3',
       venue:'နမူနာ မင်္ဂလာခန်းမ', address:'အမှတ် ၁၂၃၊ နမူနာလမ်း၊ ရန်ကုန်မြို့',
       maps:'https://maps.google.com/?q=Yangon', phone:'09-123 456 789', viber:'09-123 456 789', messenger:'your.page.name',
       story1date:'၂၀၂၂ ခုနှစ်', story1:'မိတ်ဆွေတစ်ဦး၏ ပွဲတစ်ခုတွင် ပထမဆုံး တွေ့ဆုံခဲ့ကြပြီး စကားစမြည် ပြောရင်းမှ ရင်းနှီးလာခဲ့ကြပါတယ်။',
@@ -2408,8 +2408,8 @@ function buildInvitation(d, photoSrc, withCover, music){ /* withCover = download
   '  </div>\n' +
   '  <a class="btn" href="' + esc(maps) + '" target="_blank" rel="noopener">🗺️ Google Maps မှာ ကြည့်ရန်</a>\n</section>\n' +
   promoHtml + liveHtml + dressHtml +
-  (rsvpBtns ? '<section class="reveal">\n  <h2>💌 လာရောက်မည် / မလာနိုင်ပါ</h2>\n' +
-    '  <p class="muted">အဆင်ပြေမပြေ ကြိုတင် အကြောင်းကြားပေးရင် ကျေးဇူးတင်ပါတယ်။</p>\n  ' +
+  (rsvpBtns ? '<section class="reveal">\n  <h2>💌 သတင်းစကား / ဆက်သွယ်ရန် (ဆန္ဒရှိပါက)</h2>\n' +
+    '  <p class="muted">မဖြစ်မနေ မဟုတ်ပါ။ အဆင်မပြေမှုများရှိ၍ ကြိုတင် အကြောင်းကြားပေးချင်ပါက ဖြစ်စေ၊ အစီအစဉ်ပြီးနောက် သတင်းစကား ပေးပို့ချင်ပါက ဖြစ်စေ၊ အမှတ်တရ ဓာတ်ပုံများ ပြန်ပို့ပေးချင်ပါက ဖြစ်စေ အောက်က လင့်များမှ ဆက်သွယ်နိုင်ပါတယ်။</p>\n  ' +
     rsvpBtns + '\n</section>\n' : '') +
   hashtagHtml + wishesHtml + qrHtml +
   '<footer>\n  <p class="divider">✦ ✦ ✦</p>\n  <p>ကြွရောက်ပေးမှုအတွက် ကျေးဇူးအထူးတင်ရှိပါသည် 🙏</p>\n  <p style="margin-top:.6rem;font-size:.7rem;letter-spacing:.02em;line-height:1.5"><a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700">My eInvitation</a> · <a href="https://myeinvitation.github.io" target="_blank" rel="noopener" style="color:inherit">myeinvitation.github.io</a></p>\n</footer>\n' +
@@ -3132,8 +3132,7 @@ const WZ_OPENINGS = [
   ['rays','🌟','အလင်းတန်း'],['none','📄','အဖုံး မပါပါ']
 ];
 function wzCheckMp3(size){ return size <= 3 * 1024 * 1024; }
-const WZ_KEY = 'myeinvitation-wizard-v2';
-const WZ_KEY_OLD = 'tiplab-einvitation-wizard-v2';
+const WZ_KEY = 'myeinvitation-wizard-v3-sample'; /* v3: နမူနာအတုဖြင့် အသစ်စရန် — အဟောင်း autosave အစစ်ဒေတာ ပြန်မသုံးပါ */
 let wzSaveTimer = null;
 function wzSave(){
   if(window.__noAccViewerOk || location.hash.indexOf('#i=') === 0) return; /* ဧည့်သည် link ဖွင့်ရင် autosave မထိပါ */
@@ -3394,7 +3393,7 @@ document.querySelectorAll('#editorForm input, #editorForm textarea, #editorForm 
 /* သိမ်းထားတာ ပြန်ဖွင့်ရန် (ဓာတ်ပုံ/Gallery/custom အသံဖိုင် မပါ) */
 (function wzRestore(){
   try{
-    const raw = localStorage.getItem(WZ_KEY) || localStorage.getItem(WZ_KEY_OLD); if(!raw){ wzSetMode('wizard'); return; }
+    const raw = localStorage.getItem(WZ_KEY); if(!raw){ wzSetMode('wizard'); return; }
     const saved = JSON.parse(raw), d = saved.fields || {};
     if(d.template && THEMES[d.template]){
       currentTemplate = d.template;
